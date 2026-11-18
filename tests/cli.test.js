@@ -20,6 +20,7 @@ test('help exits 0 and names the commands', () => {
   assert.strictEqual(result.status, 0);
   assert.match(result.stdout, /mitti show/);
   assert.match(result.stdout, /mitti run/);
+  assert.match(result.stdout, /mitti audit --logins/);
 });
 
 test('login without credentials exits 1 and does not print a password', async () => {

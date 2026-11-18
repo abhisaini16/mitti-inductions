@@ -11,7 +11,7 @@ const cliPath = path.join(repoRoot, 'scripts', 'mitti-cli.js');
 function parseJobArgs(argv) {
   if (!argv.length) {
     return {
-      error: 'Cloud Run Job needs a command or script. Example: list, run <induction>, or scripts/run-<slug>.js',
+      error: 'Cloud Run Job needs a command or script. Example: list, audit --logins <file.json>, run <induction>, or scripts/run-<slug>.js',
     };
   }
   const [first, ...rest] = argv;

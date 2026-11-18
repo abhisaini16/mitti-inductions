@@ -2,7 +2,7 @@
 
 ## Current state
 
-Phase 1 is a read-only Node CLI. It can log in to Mitti and list, show, and plan every induction assigned to this cleaner. It does not answer quizzes, post progress, upload documents, or mark anything complete.
+Phase 1 is a read-only Node CLI. It can log in to Mitti and list, show, and plan every induction assigned to one cleaner, and it can audit every cleaner in a logins file. It does not answer quizzes, post progress, upload documents, or mark anything complete.
 
 Explored on 18 November 2026 from this cloud environment.
 
@@ -29,10 +29,14 @@ node scripts/mitti-cli.js login
 node scripts/mitti-cli.js list
 node scripts/mitti-cli.js show dimeo-induction-for-service-partners
 node scripts/mitti-cli.js run dimeo-induction-for-service-partners
+node scripts/mitti-cli.js audit --logins /path/to/mitti-logins.json
+node commands/cloud/run-job.js audit --logins /path/to/mitti-logins.json
 npm test
 ```
 
 `run` prints the slide plan and exits 0. The summary line says `not submitted`.
+
+`audit` is read-only. It logs in as each `{name, email, password}` with a new browser context, lists that cleaner's inductions, and prints `all complete`, `needs N`, or `login failed`. The last line is `✅` when every login worked, including cleaners who still need inductions. It is `❌` when any login fails. Set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` to send that same summary; leave either unset and Telegram is skipped. Do not commit a real logins file. `tests/data/mitti-logins.example.json` is fake.
 
 Chrome already installed:
 
@@ -85,6 +89,15 @@ gcloud run jobs execute mitti-induction \
   --args=scripts/run-jll-induction.js
 ```
 
+```bash
+gcloud run jobs execute mitti-induction \
+  --project cbr-automation-510513 \
+  --region australia-southeast1 \
+  --args=audit,--logins,/secrets/mitti-logins
+```
+
+Add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` as secrets or env vars when the audit summary should be delivered. The CLI skips Telegram when either value is missing.
+
 Secret Manager secret: `mitti-logins`, a JSON list of `{name, email, password}`. Mount it as a file and set `MITTI_LOGINS_FILE` to that path. Give the job at least 2Gi memory and a task timeout long enough for Playwright plus the course (15 minutes is a reasonable start). Logs are stdout. Exit 0 on success, 1 on failure. The last human line is `✅` or `❌` so a later Telegram step can forward it.
 
 This repo does not deploy the job. It only contains the container and the entry point.
@@ -108,7 +121,8 @@ Use the command that matches how the other CBR jobs mount secrets if that flag d
 
 - `login`, `list`, `show`, `profile`, and `certificates` against the live account.
 - `run <slug>` and `scripts/run-<slug>.js` build a read-only plan from the live lesson payloads.
-- `commands/cloud/run-job.js` dispatches a CLI command or one of those scripts.
+- `audit --logins <file.json>` and `commands/cloud/run-job.js audit --logins <file.json>` check each cleaner in a fresh browser context.
+- Optional Telegram delivery for the audit summary via `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
 - `--json` returns one object with `ok` and `summary`.
 
 ## What is blocked
@@ -144,4 +158,4 @@ Actual completion needs all of the following, and still must not run until someo
 3. Keep the POST guard until that player exists, then allow progress writes only for the in-progress course being driven.
 4. Stop if a step is an upload, signature, ID document, captcha, or 2FA.
 5. Mount `mitti-logins` and pass `MITTI_LOGIN` when more than one cleaner is in the file.
-6. Send the `✅` / `❌` stdout line to Telegram after the job exits.
+6. `audit` already sends its summary to Telegram when `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are set. A completion job can use the same pair.

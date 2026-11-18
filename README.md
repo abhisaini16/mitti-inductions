@@ -67,8 +67,13 @@ node scripts/mitti-cli.js show jll-induction
 node scripts/mitti-cli.js run jll-induction
 node scripts/mitti-cli.js profile
 node scripts/mitti-cli.js certificates
+node scripts/mitti-cli.js audit --logins tests/data/mitti-logins.example.json
 node scripts/mitti-cli.js --json list
 ```
+
+`audit` reads every `{name, email, password}` in the file. Each person gets a new browser context. It prints that person's inductions and one of `all complete`, `needs N`, or `login failed`, then a final `✅` or `❌` line. `❌` means a login failed or Telegram was configured and the send failed. Someone who still has inductions to finish is `needs N` and the audit itself still exits 0 when every login worked.
+
+If `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are both set, the same summary is sent to that chat. If either is unset, Telegram is skipped. The bot token is never printed.
 
 Each induction also has its own script:
 

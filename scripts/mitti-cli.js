@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 
+const { auditLogins } = require('./lib/audit');
 const { loadCatalog } = require('./lib/catalog');
 const { loadCredentials, publicIdentity } = require('./lib/credentials');
 const { formatCertificates, formatCourse, formatList, formatPlan, formatProfile } = require('./lib/format');
@@ -17,11 +18,13 @@ Usage:
   mitti run <induction>
   mitti profile
   mitti certificates
+  mitti audit --logins <file.json>
 
 Options:
   --json              Print one JSON document for agents
   --login <name>      Which entry to use from the logins file
-  --logins-file <path>  JSON list of {name, email, password}
+  --logins <path>     JSON list of {name, email, password} for audit
+  --logins-file <path>  Same as --logins
   --headed            Show the browser window
   --help              Show this help
 
@@ -46,7 +49,7 @@ function parseArgs(argv) {
     else if (arg === '--help' || arg === '-h') options.help = true;
     else if (arg === '--headed') options.headless = false;
     else if (arg === '--login') options.login = argv[++index];
-    else if (arg === '--logins-file') options.loginsFile = argv[++index];
+    else if (arg === '--logins' || arg === '--logins-file') options.loginsFile = argv[++index];
     else if (arg === '--status') rest.push(argv[++index]);
     else rest.push(arg);
   }
@@ -140,6 +143,23 @@ async function dispatch(command, args, options) {
     };
   }
 
+  if (command === 'audit') {
+    if (!options.loginsFile) throw new Error('audit needs --logins <file.json>.');
+    const report = await auditLogins(options.loginsFile, {
+      listCourses: (credentials) => withSession(
+        credentials,
+        options,
+        (page, session) => fetchAssignedCourses(page, session.origin),
+      ),
+    });
+    return {
+      ok: report.ok,
+      summary: report.summary,
+      payload: { cleaners: report.results, telegram: report.telegram },
+      text: report.text,
+    };
+  }
+
   if (command === 'certificates') {
     const credentials = loadCredentials(options);
     const courses = await withSession(credentials, options, (page, session) => fetchAssignedCourses(page, session.origin));
@@ -164,7 +184,7 @@ async function main(argv) {
   const { options, command, args } = parseArgs(argv);
   if (options.help || !command || command === 'help') {
     if (options.json) {
-      process.stdout.write(`${JSON.stringify({ ok: true, summary: 'mitti help', commands: ['login', 'list', 'show', 'run', 'profile', 'certificates'] }, null, 2)}\n`);
+      process.stdout.write(`${JSON.stringify({ ok: true, summary: 'mitti help', commands: ['login', 'list', 'show', 'run', 'profile', 'certificates', 'audit'] }, null, 2)}\n`);
     } else {
       process.stdout.write(HELP);
     }
@@ -172,7 +192,7 @@ async function main(argv) {
   }
   try {
     const result = await dispatch(command, args, options);
-    return writeResult(options, true, result.summary, { ...result.payload, text: options.json ? undefined : result.text });
+    return writeResult(options, result.ok !== false, result.summary, { ...result.payload, text: options.json ? undefined : result.text });
   } catch (error) {
     const message = error && error.message ? error.message : String(error);
     return writeResult(options, false, `mitti ${command} — ${message}`, { error: message, text: options.json ? undefined : `${message}\n` });
