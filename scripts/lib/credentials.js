@@ -61,16 +61,26 @@ function selectLogin(entries, selector) {
 function loadCredentials(options = {}) {
   const email = process.env.MITTI_EMAIL && process.env.MITTI_EMAIL.trim();
   const password = process.env.MITTI_PASSWORD;
+  const selector = options.login || options.loginName || process.env.MITTI_LOGIN || null;
+
+  if (options.loginsFile) {
+    if (!fs.existsSync(options.loginsFile)) {
+      throw new Error(`Logins file not found: ${options.loginsFile}`);
+    }
+    const selected = selectLogin(readLoginFile(options.loginsFile), selector);
+    return { ...selected, source: 'file' };
+  }
+
   if (email && password) {
     return {
-      name: options.login || process.env.MITTI_LOGIN || 'env',
+      name: selector || 'env',
       email,
       password,
       source: 'env',
     };
   }
 
-  const filePath = resolveLoginFile(options.loginsFile);
+  const filePath = resolveLoginFile(null);
   if (!filePath) {
     throw new Error(
       'Set MITTI_EMAIL and MITTI_PASSWORD, or mount the mitti-logins JSON and set MITTI_LOGINS_FILE.',
@@ -80,8 +90,7 @@ function loadCredentials(options = {}) {
     throw new Error(`Logins file not found: ${filePath}`);
   }
   const entries = readLoginFile(filePath);
-  const selector = options.login || process.env.MITTI_LOGIN || email || null;
-  const selected = selectLogin(entries, selector);
+  const selected = selectLogin(entries, selector || email || null);
   return { ...selected, source: 'file' };
 }
 

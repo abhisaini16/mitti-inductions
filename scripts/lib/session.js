@@ -120,9 +120,8 @@ async function installReadOnlyGuard(context) {
     const request = route.request();
     const method = request.method();
     const url = request.url();
-    const writesProgress = method !== 'GET' && method !== 'HEAD'
-      && /\/training\/hippo\/api\/(slide-progress|lesson-progress|courseprogress)\b/.test(url);
-    if (writesProgress) {
+    const writesTraining = method !== 'GET' && method !== 'HEAD' && /\/api\/v3\/training\//.test(url);
+    if (writesTraining) {
       await route.abort('blockedbyclient');
       return;
     }
@@ -143,9 +142,9 @@ async function withSession(credentials, options, fn) {
       timezoneId: 'Australia/Sydney',
       viewport: { width: 1280, height: 900 },
     });
+    await installReadOnlyGuard(context);
     const page = await context.newPage();
     const session = await login(page, credentials);
-    await installReadOnlyGuard(context);
     return await fn(page, session);
   } finally {
     await browser.close();
@@ -182,11 +181,16 @@ async function fetchAssignedCourses(page, origin) {
   }
   const progressById = new Map((progress.body.items || []).map((item) => [item.courseId, item]));
   const catalog = loadCatalog();
+  const usedSlugs = new Set();
   return courses.map((course) => {
     const itemProgress = progressById.get(course.courseId) || null;
+    const known = (catalog.inductions || []).find((item) => item.courseId === course.courseId);
+    let slug = known ? known.slug : slugify(course.title);
+    if (usedSlugs.has(slug)) slug = `${slugify(course.title)}-${String(course.courseId).slice(-6)}`;
+    usedSlugs.add(slug);
     return {
       ...course,
-      slug: slugify(course.title),
+      slug,
       client: clientFor(catalog, course),
       status: statusOf(itemProgress),
       score: itemProgress ? itemProgress.score : null,
@@ -234,7 +238,20 @@ async function whoAmI(page, origin) {
 
 function findCourse(courses, query) {
   const needle = slugify(query);
-  return courses.find((course) => course.slug === needle || course.courseId === query || slugify(course.title) === needle) || null;
+  const catalog = loadCatalog();
+  const known = (catalog.inductions || []).find((item) => item.slug === query || item.slug === needle);
+  if (known) {
+    const match = courses.find((course) => course.courseId === known.courseId);
+    if (match) return { ...match, slug: known.slug, title: known.title || match.title };
+  }
+  const matches = courses.filter((course) => course.slug === needle || course.courseId === query || slugify(course.title) === needle);
+  if (matches.length > 1) {
+    const slugs = (catalog.inductions || [])
+      .filter((item) => matches.some((course) => course.courseId === item.courseId))
+      .map((item) => item.slug);
+    throw new Error(`More than one induction matches ${query}. Use one of: ${slugs.join(', ') || query}`);
+  }
+  return matches[0] || null;
 }
 
 module.exports = {

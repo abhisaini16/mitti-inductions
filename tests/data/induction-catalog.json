@@ -704,6 +704,1028 @@
         "No captcha or 2FA was shown for this login.",
         "No video, document-upload, or signature slides on this course."
       ]
+    },
+    {
+      "slug": "battery-operated-equipment",
+      "title": "BATTERY-OPERATED EQUIPMENT",
+      "courseId": "6a94f20eaf4f72de581c2f1e",
+      "client": "Dimeo Cleaning Services (pre-use and post-use inspection)",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-11-05T23:25:18.4338940Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 10,
+      "stepBuckets": {
+        "reading": 7,
+        "interactive": 2,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "6a94f2105e735312712a0c68",
+          "title": "BATTERY-OPERATED EQUIPMENT",
+          "slideCount": 10,
+          "kinds": {
+            "reading": 7,
+            "interactive": 2,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "bathroom-and-shower-cleaning",
+      "title": "Bathroom and Shower Cleaning",
+      "courseId": "68b52c86194a563b36f11427",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:42.8024560Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 3,
+      "slideCount": 12,
+      "stepBuckets": {
+        "reading": 4,
+        "interactive": 5,
+        "exit": 3
+      },
+      "lessons": [
+        {
+          "id": "68b52c86194a563b36f1142a",
+          "title": "Bathroom Cleaning",
+          "slideCount": 4,
+          "kinds": {
+            "reading": 2,
+            "interactive": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        },
+        {
+          "id": "68b52c86194a563b36f11428",
+          "title": "Bathroom Refresh",
+          "slideCount": 4,
+          "kinds": {
+            "reading": 1,
+            "interactive": 2,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        },
+        {
+          "id": "68b52c86194a563b36f11429",
+          "title": "Shower Cleaning",
+          "slideCount": 4,
+          "kinds": {
+            "reading": 1,
+            "interactive": 2,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "battery-operated-machines",
+      "title": "Battery Operated Machines",
+      "courseId": "695b2d2bde4b0f774d82fb1b",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:43.2415030Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 6,
+      "stepBuckets": {
+        "reading": 2,
+        "interactive": 3,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "695b2d2bde4b0f774d82fb1c",
+          "title": "Battery Operated Machines",
+          "slideCount": 6,
+          "kinds": {
+            "reading": 2,
+            "interactive": 3,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "bendigo-bank-branch-security-and-safety-arming-and-disarming",
+      "title": "Bendigo Bank - Branch Security and Safety, Arming and Disarming",
+      "courseId": "6a8d37a8c358a25ee2196387",
+      "client": "Bendigo Bank, assigned by Dimeo Cleaning Services",
+      "status": "completed",
+      "overdueFlag": true,
+      "dueAt": "2026-10-01T05:47:20.1435820Z",
+      "score": 100,
+      "certificate": true,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 10,
+      "stepBuckets": {
+        "reading": 3,
+        "interactive": 3,
+        "quiz": 3,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "6a8d37a8c358a25ee2196388",
+          "title": "Branch Security and Safety, Arming and Disarming",
+          "slideCount": 10,
+          "kinds": {
+            "reading": 3,
+            "interactive": 3,
+            "quiz": 3,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course.",
+        "Includes quiz slides. Phase 1 does not answer them."
+      ]
+    },
+    {
+      "slug": "carpet-spot-cleaning",
+      "title": "Carpet Spot Cleaning",
+      "courseId": "65c5a7a1d07870439ea29071",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:42.8846610Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 4,
+      "stepBuckets": {
+        "reading": 2,
+        "interactive": 1,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "65c5a7a1d07870439ea29072",
+          "title": "Carpet Spot Cleaning",
+          "slideCount": 4,
+          "kinds": {
+            "reading": 2,
+            "interactive": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "chemical-and-hazardous-substance-handling",
+      "title": "Chemical and Hazardous Substance Handling",
+      "courseId": "65c5a7e0d44119b60c3186a3",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:42.7918100Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 8,
+      "stepBuckets": {
+        "reading": 2,
+        "interactive": 4,
+        "quiz": 1,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "65c5a7e0d44119b60c3186a4",
+          "title": "Chemical and Hazardous Substance Handling",
+          "slideCount": 8,
+          "kinds": {
+            "reading": 2,
+            "interactive": 4,
+            "quiz": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course.",
+        "Includes quiz slides. Phase 1 does not answer them."
+      ]
+    },
+    {
+      "slug": "cleaning-trolley-set-up",
+      "title": "Cleaning Trolley Set-up",
+      "courseId": "695b2dac5b4e705e896ed9b8",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:42.9569060Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 6,
+      "stepBuckets": {
+        "reading": 3,
+        "interactive": 2,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "695b2dac5b4e705e896ed9b9",
+          "title": "Cleaning Trolley Set-up",
+          "slideCount": 6,
+          "kinds": {
+            "reading": 3,
+            "interactive": 2,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "dusting",
+      "title": "Dusting",
+      "courseId": "6890029a3734f0ec44824ea3",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:42.9737390Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 4,
+      "stepBuckets": {
+        "reading": 1,
+        "interactive": 2,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "6890029a3734f0ec44824ea4",
+          "title": "Dusting",
+          "slideCount": 4,
+          "kinds": {
+            "reading": 1,
+            "interactive": 2,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "electrical-safety",
+      "title": "Electrical Safety",
+      "courseId": "68636b20343896f194bf4606",
+      "client": "Dimeo Cleaning Services (general practices, RCD testing, cord safety)",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:42.9661400Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 3,
+      "slideCount": 16,
+      "stepBuckets": {
+        "reading": 8,
+        "interactive": 5,
+        "exit": 3
+      },
+      "lessons": [
+        {
+          "id": "68636b20343896f194bf4607",
+          "title": "General Practices",
+          "slideCount": 5,
+          "kinds": {
+            "reading": 3,
+            "interactive": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        },
+        {
+          "id": "68636b20343896f194bf4608",
+          "title": "RCD Testing Procedure",
+          "slideCount": 6,
+          "kinds": {
+            "reading": 2,
+            "interactive": 3,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        },
+        {
+          "id": "68636b20343896f194bf4609",
+          "title": "Cord Safety",
+          "slideCount": 5,
+          "kinds": {
+            "reading": 3,
+            "interactive": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "elevator-and-lift-cleaning",
+      "title": "Elevator and Lift Cleaning",
+      "courseId": "62a97d15f2259f00b17bb2bb",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:42.8820320Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 6,
+      "stepBuckets": {
+        "reading": 1,
+        "interactive": 3,
+        "quiz": 1,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "62a97dd37720339719894a5e",
+          "title": "Elevator and Lift Cleaning",
+          "slideCount": 6,
+          "kinds": {
+            "reading": 1,
+            "interactive": 3,
+            "quiz": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course.",
+        "Includes quiz slides. Phase 1 does not answer them."
+      ]
+    },
+    {
+      "slug": "external-areas-with-air-blower-manual-equipment",
+      "title": "External areas with Air Blower & Manual equipment",
+      "courseId": "62aa7a88e371b2c45aa8ab9b",
+      "client": "Dimeo Cleaning Services (toolbox talk)",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:42.8786440Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 8,
+      "stepBuckets": {
+        "reading": 1,
+        "interactive": 6,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "62aa7addcb62c45cce5e02fd",
+          "title": "External areas with Air Blower & Manual equipment.",
+          "slideCount": 8,
+          "kinds": {
+            "reading": 1,
+            "interactive": 6,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "green-cleaning-2025",
+      "title": "Green Cleaning 2025",
+      "courseId": "692e1aef02526dc4b2334461",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:42.8006200Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 4,
+      "stepBuckets": {
+        "reading": 1,
+        "interactive": 2,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "692e1aef02526dc4b2334462",
+          "title": "Green Cleaning",
+          "slideCount": 4,
+          "kinds": {
+            "reading": 1,
+            "interactive": 2,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "heights-and-ladders",
+      "title": "Heights and Ladders",
+      "courseId": "678daf5d7416ada0141b7048",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:42.7903150Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 5,
+      "stepBuckets": {
+        "reading": 1,
+        "interactive": 3,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "678daf5d7416ada0141b7049",
+          "title": "Heights and Ladders",
+          "slideCount": 5,
+          "kinds": {
+            "reading": 1,
+            "interactive": 3,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "how-to-wear-the-vacuum-backpack-correctly",
+      "title": "How to wear the vacuum backpack correctly",
+      "courseId": "6890025d2b0bcb77443ab9bd",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:43.3200220Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 9,
+      "stepBuckets": {
+        "reading": 2,
+        "interactive": 6,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "6890025d2b0bcb77443ab9be",
+          "title": "Wearing a vacuum backpack correctly",
+          "slideCount": 9,
+          "kinds": {
+            "reading": 2,
+            "interactive": 6,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "internal-and-fire-stair-cleaning",
+      "title": "Internal and Fire Stair Cleaning",
+      "courseId": "62aa8f9c5241bfa26fb89702",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:42.8816100Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 6,
+      "stepBuckets": {
+        "reading": 2,
+        "interactive": 3,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "62aa90fe5241bfa26fb93fc4",
+          "title": "Internal and Fire Stair Cleaning",
+          "slideCount": 6,
+          "kinds": {
+            "reading": 2,
+            "interactive": 3,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "maintenance-reporting-practices",
+      "title": "Maintenance Reporting Practices",
+      "courseId": "68b52c11815fc442456c5df2",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:42.7895040Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 4,
+      "stepBuckets": {
+        "reading": 1,
+        "interactive": 2,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "68b52c11815fc442456c5df3",
+          "title": "Maintenance Reporting Practices",
+          "slideCount": 4,
+          "kinds": {
+            "reading": 1,
+            "interactive": 2,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "office-and-tenant",
+      "title": "Office and Tenant",
+      "courseId": "689002c0e5533fb2e9afb951",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:43.3128370Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 4,
+      "stepBuckets": {
+        "reading": 2,
+        "interactive": 1,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "689002c0e5533fb2e9afb952",
+          "title": "Office & Tenant",
+          "slideCount": 4,
+          "kinds": {
+            "reading": 2,
+            "interactive": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "sharps-handling",
+      "title": "Sharps Handling",
+      "courseId": "692e1affb12dfb0d4c5f9efe",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:43.0672650Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 6,
+      "stepBuckets": {
+        "reading": 2,
+        "interactive": 3,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "692e1affb12dfb0d4c5f9eff",
+          "title": "Sharps Handling",
+          "slideCount": 6,
+          "kinds": {
+            "reading": 2,
+            "interactive": 3,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "slip-trip-and-fall",
+      "title": "Slip, Trip and Fall",
+      "courseId": "689002f3db7d1c62c4456e4f",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:42.8851830Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 6,
+      "stepBuckets": {
+        "reading": 1,
+        "interactive": 4,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "689002f3db7d1c62c4456e50",
+          "title": "Slips, Trips and Falls",
+          "slideCount": 6,
+          "kinds": {
+            "reading": 1,
+            "interactive": 4,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "spill-response",
+      "title": "Spill Response",
+      "courseId": "692e1ad90e3b7c4d5ca7297f",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:43.2526880Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 6,
+      "stepBuckets": {
+        "reading": 1,
+        "interactive": 4,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "692e1ad90e3b7c4d5ca72980",
+          "title": "Spill Response",
+          "slideCount": 6,
+          "kinds": {
+            "reading": 1,
+            "interactive": 4,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "stainless-steel-cleaning",
+      "title": "Stainless Steel Cleaning",
+      "courseId": "65c5a7bc74264dae2147b5dc",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:43.2432820Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 4,
+      "stepBuckets": {
+        "reading": 1,
+        "interactive": 2,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "65c5a7bc74264dae2147b5dd",
+          "title": "Stainless Steel Cleaning",
+          "slideCount": 4,
+          "kinds": {
+            "reading": 1,
+            "interactive": 2,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "use-of-microfibre",
+      "title": "Use of Microfibre",
+      "courseId": "67abdd05656ac7a680d5240b",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:43.3919340Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 7,
+      "stepBuckets": {
+        "reading": 3,
+        "interactive": 3,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "67abdd05656ac7a680d5240c",
+          "title": "Use of Microfibre",
+          "slideCount": 7,
+          "kinds": {
+            "reading": 3,
+            "interactive": 3,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "use-of-microfibre-de",
+      "title": "Use of Microfibre (Reoccurring Courses DE)",
+      "courseId": "686372b5f93591c8568bded8",
+      "client": "Dimeo Cleaning Services, Reoccurring Courses (DE)",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:42.9570560Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 7,
+      "stepBuckets": {
+        "reading": 3,
+        "interactive": 3,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "686372b5f93591c8568bded9",
+          "title": "Use of Microfibre",
+          "slideCount": 7,
+          "kinds": {
+            "reading": 3,
+            "interactive": 3,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "waste-management",
+      "title": "Waste Management",
+      "courseId": "68eee92d57166b1617a2e847",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:43.3278000Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 7,
+      "stepBuckets": {
+        "reading": 2,
+        "interactive": 3,
+        "quiz": 1,
+        "exit": 1
+      },
+      "lessons": [
+        {
+          "id": "68eee92d57166b1617a2e848",
+          "title": "Waste Management",
+          "slideCount": 7,
+          "kinds": {
+            "reading": 2,
+            "interactive": 3,
+            "quiz": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course.",
+        "Includes quiz slides. Phase 1 does not answer them."
+      ]
+    },
+    {
+      "slug": "wet-mopping-and-wet-weather-cleaning",
+      "title": "Wet Mopping and Wet Weather Cleaning",
+      "courseId": "68b52c30815fc442456c6625",
+      "client": "Dimeo Cleaning Services",
+      "status": "assigned",
+      "overdueFlag": true,
+      "dueAt": "2026-10-18T04:55:43.0904620Z",
+      "score": 0,
+      "certificate": false,
+      "certificateExpiresAt": null,
+      "lessonCount": 2,
+      "slideCount": 10,
+      "stepBuckets": {
+        "reading": 3,
+        "interactive": 5,
+        "exit": 2
+      },
+      "lessons": [
+        {
+          "id": "68b52c30815fc442456c6627",
+          "title": "Wet Mopping of Floors",
+          "slideCount": 6,
+          "kinds": {
+            "reading": 2,
+            "interactive": 3,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        },
+        {
+          "id": "68b52c30815fc442456c6626",
+          "title": "Wet Weather Cleaning",
+          "slideCount": 4,
+          "kinds": {
+            "reading": 1,
+            "interactive": 2,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "Structure was read with GET lesson sync only. Progress timestamps were unchanged.",
+        "No video, document-upload, or signature slides on this course."
+      ]
     }
   ]
 }

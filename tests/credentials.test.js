@@ -54,15 +54,23 @@ function restoreEnv(previous) {
   else process.env.MITTI_LOGIN = previous.login;
 }
 
-test('env credentials win over a file', () => {
+test('an explicit logins file overrides env credentials', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mitti-logins-'));
+  const filePath = path.join(dir, 'logins.json');
+  fs.writeFileSync(filePath, JSON.stringify([
+    { name: 'ada', email: 'ada@example.com', password: 'one' },
+    { name: 'bea', email: 'bea@example.com', password: 'two' },
+  ]));
   const previousEmail = process.env.MITTI_EMAIL;
   const previousPassword = process.env.MITTI_PASSWORD;
   process.env.MITTI_EMAIL = 'env@example.com';
   process.env.MITTI_PASSWORD = 'env-secret';
   try {
-    const loaded = loadCredentials({ loginsFile: '/does/not/matter.json' });
-    assert.strictEqual(loaded.source, 'env');
-    assert.strictEqual(loaded.email, 'env@example.com');
+    assert.throws(() => loadCredentials({ loginsFile: '/does/not/matter.json' }), /not found/);
+    const loaded = loadCredentials({ loginsFile: filePath, login: 'bea' });
+    assert.strictEqual(loaded.source, 'file');
+    assert.strictEqual(loaded.email, 'bea@example.com');
+    assert.ok(!JSON.stringify({ name: loaded.name, email: loaded.email }).includes('two'));
   } finally {
     if (previousEmail == null) delete process.env.MITTI_EMAIL;
     else process.env.MITTI_EMAIL = previousEmail;

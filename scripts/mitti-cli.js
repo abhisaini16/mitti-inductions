@@ -23,7 +23,8 @@ Usage:
 Options:
   --json              Print one JSON document for agents
   --login <name>      Which entry to use from the logins file
-  --logins <path>     JSON list of {name, email, password} for audit
+  --login-name <name> Same as --login, used with --logins
+  --logins <path>     JSON list of {name, email, password}
   --logins-file <path>  Same as --logins
   --headed            Show the browser window
   --help              Show this help
@@ -48,7 +49,7 @@ function parseArgs(argv) {
     if (arg === '--json') options.json = true;
     else if (arg === '--help' || arg === '-h') options.help = true;
     else if (arg === '--headed') options.headless = false;
-    else if (arg === '--login') options.login = argv[++index];
+    else if (arg === '--login' || arg === '--login-name') options.login = argv[++index];
     else if (arg === '--logins' || arg === '--logins-file') options.loginsFile = argv[++index];
     else if (arg === '--status') rest.push(argv[++index]);
     else rest.push(arg);

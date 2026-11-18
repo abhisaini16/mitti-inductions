@@ -11,7 +11,7 @@ Explored on 18 November 2026 from this cloud environment.
 - The account is Abhi Abhi, role Cleaner, organisation Dimeo Cleaning Services.
 - Groups: Branch - Cleaner (SP), Dimeo DE Onboarding, Dimeo SPE Onboarding.
 - Credentials wallet is empty. Credential types visible in the API were Employee ID and SC Lite. Nothing was uploaded.
-- The native Inductions player has zero assignments. Inductions for this account are eight EdApp training courses, and all eight are already completed.
+- The native Inductions player has zero assignments. The CLI now has a read-only `run` command for 33 Dimeo course types. Eight were completed on the original cleaner login. The other 25, including both Use of Microfibre assignments, were read with GET requests from other Dimeo assignments. Progress timestamps were the same before and after those reads.
 - Training manage is permission denied for this role.
 - Home showed 12 inspections remaining. They were not opened. They are not induction courses.
 - Lesson structure was read with `GET /api/v3/training/hippo/api/lessons/sync?ids=<one id>`. A sample lesson progress record was unchanged after those reads (same completed timestamp).
@@ -30,6 +30,7 @@ node scripts/mitti-cli.js list
 node scripts/mitti-cli.js show dimeo-induction-for-service-partners
 node scripts/mitti-cli.js run dimeo-induction-for-service-partners
 node scripts/mitti-cli.js audit --logins /path/to/mitti-logins.json
+node scripts/mitti-cli.js list --logins /path/to/mitti-logins.json --login-name "Example Cleaner"
 node commands/cloud/run-job.js audit --logins /path/to/mitti-logins.json
 npm test
 ```
@@ -143,25 +144,52 @@ gcloud run jobs execute mitti-induction --project cbr-automation-510513 --region
 
 ## What is blocked
 
-- Phase 1 refuses to submit. The browser aborts POST requests to lesson progress, slide progress, and course progress.
+- Phase 1 refuses to submit. The browser aborts every non-GET request under `/api/v3/training/`, so lesson, slide, and course progress cannot be posted.
 - There is no in-progress or not-started induction on this account, so a completion run has nothing new to finish unless someone is assigned a new course or an existing one is reset. Resetting would change the account and was not done.
 - Interactive and quiz slides (multiple choice, true/false, survey, comparison, categorise, drag-to-match, and the others in the table) only advance inside the lesson player. Answer keys were not stored.
 - Two completed courses have score 0 and still have certificates (Code of Conduct 2026, Dental Syringe Disposal). Completion is lesson progress, not a high score. That is an observation, not a licence to skip the slides.
-- No upload, signature, ID check, captcha, or 2FA on these eight courses. If a later course adds a credential upload, stop. The wallet is empty and was not changed.
+- No upload, signature, ID check, captcha, or 2FA on the mapped courses. If a later course adds a credential upload, stop. The original cleaner's wallet is empty and was not changed.
 - Training manage is denied, so the other organisation courses (the library response showed 384) are not commands.
 
 ## Induction table
 
-| Induction | Client / site | Status for this account | Steps | Step types | CLI command | Blockers |
-| --- | --- | --- | --- | --- | --- | --- |
-| Dimeo Induction for Service Partners | Dimeo Cleaning Services (service partners) | Completed. Score 49.5. Certificate expires 2027-07-29. Due 2026-10-05, still flagged overdue. | 13 lessons, 96 slides | reading 50, interactive 27, quiz 6, exit 13, certificate | `node scripts/mitti-cli.js run dimeo-induction-for-service-partners` | No captcha, 2FA, upload, or signature. Phase 1 does not submit. |
-| JLL - Modern Slavery Express Training | JLL, assigned by Dimeo Cleaning Services | Completed. Score 100. Certificate, no expiry. Due 2026-06-21, still flagged overdue. | 1 lesson, 4 slides | reading 3, exit 1, certificate | `node scripts/mitti-cli.js run jll-modern-slavery-express-training` | No quiz slides. Phase 1 does not submit. |
-| Code of Conduct 2026 | Dimeo Cleaning Services | Completed. Score 0. Certificate, no expiry. Due 2026-11-13, still flagged overdue. | 1 lesson, 17 slides | reading 6, interactive 10, exit 1, certificate | `node scripts/mitti-cli.js run code-of-conduct-2026` | Certificate issued with score 0. Phase 1 does not submit. |
-| Policies and Procedures 2026 | Dimeo Cleaning Services | Completed. Score 42.9. Certificate, no expiry. Due 2026-11-13, still flagged overdue. | 7 lessons, 60 slides | reading 33, interactive 10, quiz 10, exit 7, certificate | `node scripts/mitti-cli.js run policies-and-procedures-2026` | Includes a survey slide. Phase 1 does not submit. |
-| Safety Induction Modules 2026 | Dimeo Cleaning Services | Completed. Score 75. Certificate, no expiry. Due 2026-11-13, still flagged overdue. | 4 lessons, 43 slides | reading 22, interactive 16, quiz 1, exit 4, certificate | `node scripts/mitti-cli.js run safety-induction-modules-2026` | Phase 1 does not submit. |
-| Staff Attendance System - Cleaner | Dimeo Cleaning Services (internal) | Completed. Score 100. Certificate, no expiry. Due 2025-06-02, still flagged overdue. | 1 lesson, 9 slides | reading 8, exit 1, certificate | `node scripts/mitti-cli.js run staff-attendance-system-cleaner` | No quiz slides. Phase 1 does not submit. |
-| Dental Syringe Disposal | Dimeo Cleaning Services (no site name on the course) | Completed. Score 0. Certificate, no expiry. No due date. | 1 lesson, 6 slides | reading 3, interactive 1, quiz 1, exit 1, certificate | `node scripts/mitti-cli.js run dental-syringe-disposal` | Certificate issued with score 0. Phase 1 does not submit. |
-| JLL INDUCTION | JLL, assigned by Dimeo Cleaning Services | Completed. Score 100. Certificate, no expiry. No due date. | 1 lesson, 23 slides | reading 22, exit 1, certificate | `node scripts/mitti-cli.js run jll-induction` | Reading and exit only. Phase 1 does not submit. |
+33 courses. The first eight were on the original cleaner account. The rest were read from other Dimeo assignments with GET lesson sync only. `use-of-microfibre-de` is the second Use of Microfibre assignment, in Reoccurring Courses (DE).
+
+| Induction | Steps | Step types | CLI command | Blockers |
+| --- | --- | --- | --- | --- |
+| Dimeo Induction for Service Partners | 13 lessons, 96 slides | reading 50, interactive 27, quiz 6, exit 13 | `node scripts/mitti-cli.js run dimeo-induction-for-service-partners` | Phase 1 does not submit. Quiz slides: 6. No video, upload, or signature. A certificate was already issued on a completed attempt. |
+| JLL - Modern Slavery Express Training | 1 lesson, 4 slides | reading 3, exit 1 | `node scripts/mitti-cli.js run jll-modern-slavery-express-training` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. A certificate was already issued on a completed attempt. |
+| Code of Conduct 2026 | 1 lesson, 17 slides | reading 6, interactive 10, exit 1 | `node scripts/mitti-cli.js run code-of-conduct-2026` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. A certificate was already issued on a completed attempt. |
+| Policies and Procedures 2026 | 7 lessons, 60 slides | reading 33, interactive 10, quiz 10, exit 7 | `node scripts/mitti-cli.js run policies-and-procedures-2026` | Phase 1 does not submit. Quiz slides: 10. No video, upload, or signature. A certificate was already issued on a completed attempt. |
+| Safety Induction Modules 2026 | 4 lessons, 43 slides | reading 22, interactive 16, quiz 1, exit 4 | `node scripts/mitti-cli.js run safety-induction-modules-2026` | Phase 1 does not submit. Quiz slides: 1. No video, upload, or signature. A certificate was already issued on a completed attempt. |
+| Staff Attendance System - Cleaner | 1 lesson, 9 slides | reading 8, exit 1 | `node scripts/mitti-cli.js run staff-attendance-system-cleaner` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. A certificate was already issued on a completed attempt. |
+| Dental Syringe Disposal | 1 lesson, 6 slides | reading 3, interactive 1, quiz 1, exit 1 | `node scripts/mitti-cli.js run dental-syringe-disposal` | Phase 1 does not submit. Quiz slides: 1. No video, upload, or signature. A certificate was already issued on a completed attempt. |
+| JLL INDUCTION | 1 lesson, 23 slides | reading 22, exit 1 | `node scripts/mitti-cli.js run jll-induction` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. A certificate was already issued on a completed attempt. |
+| BATTERY-OPERATED EQUIPMENT | 1 lesson, 10 slides | reading 7, interactive 2, exit 1 | `node scripts/mitti-cli.js run battery-operated-equipment` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| Bathroom and Shower Cleaning | 3 lessons, 12 slides | reading 4, interactive 5, exit 3 | `node scripts/mitti-cli.js run bathroom-and-shower-cleaning` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| Battery Operated Machines | 1 lesson, 6 slides | reading 2, interactive 3, exit 1 | `node scripts/mitti-cli.js run battery-operated-machines` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| Bendigo Bank - Branch Security and Safety, Arming and Disarming | 1 lesson, 10 slides | reading 3, interactive 3, quiz 3, exit 1 | `node scripts/mitti-cli.js run bendigo-bank-branch-security-and-safety-arming-and-disarming` | Phase 1 does not submit. Quiz slides: 3. No video, upload, or signature. A certificate was already issued on a completed attempt. |
+| Carpet Spot Cleaning | 1 lesson, 4 slides | reading 2, interactive 1, exit 1 | `node scripts/mitti-cli.js run carpet-spot-cleaning` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| Chemical and Hazardous Substance Handling | 1 lesson, 8 slides | reading 2, interactive 4, quiz 1, exit 1 | `node scripts/mitti-cli.js run chemical-and-hazardous-substance-handling` | Phase 1 does not submit. Quiz slides: 1. No video, upload, or signature. |
+| Cleaning Trolley Set-up | 1 lesson, 6 slides | reading 3, interactive 2, exit 1 | `node scripts/mitti-cli.js run cleaning-trolley-set-up` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| Dusting | 1 lesson, 4 slides | reading 1, interactive 2, exit 1 | `node scripts/mitti-cli.js run dusting` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| Electrical Safety | 3 lessons, 16 slides | reading 8, interactive 5, exit 3 | `node scripts/mitti-cli.js run electrical-safety` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| Elevator and Lift Cleaning | 1 lesson, 6 slides | reading 1, interactive 3, quiz 1, exit 1 | `node scripts/mitti-cli.js run elevator-and-lift-cleaning` | Phase 1 does not submit. Quiz slides: 1. No video, upload, or signature. |
+| External areas with Air Blower & Manual equipment | 1 lesson, 8 slides | reading 1, interactive 6, exit 1 | `node scripts/mitti-cli.js run external-areas-with-air-blower-manual-equipment` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| Green Cleaning 2025 | 1 lesson, 4 slides | reading 1, interactive 2, exit 1 | `node scripts/mitti-cli.js run green-cleaning-2025` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| Heights and Ladders | 1 lesson, 5 slides | reading 1, interactive 3, exit 1 | `node scripts/mitti-cli.js run heights-and-ladders` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| How to wear the vacuum backpack correctly | 1 lesson, 9 slides | reading 2, interactive 6, exit 1 | `node scripts/mitti-cli.js run how-to-wear-the-vacuum-backpack-correctly` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| Internal and Fire Stair Cleaning | 1 lesson, 6 slides | reading 2, interactive 3, exit 1 | `node scripts/mitti-cli.js run internal-and-fire-stair-cleaning` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| Maintenance Reporting Practices | 1 lesson, 4 slides | reading 1, interactive 2, exit 1 | `node scripts/mitti-cli.js run maintenance-reporting-practices` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| Office and Tenant | 1 lesson, 4 slides | reading 2, interactive 1, exit 1 | `node scripts/mitti-cli.js run office-and-tenant` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| Sharps Handling | 1 lesson, 6 slides | reading 2, interactive 3, exit 1 | `node scripts/mitti-cli.js run sharps-handling` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| Slip, Trip and Fall | 1 lesson, 6 slides | reading 1, interactive 4, exit 1 | `node scripts/mitti-cli.js run slip-trip-and-fall` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| Spill Response | 1 lesson, 6 slides | reading 1, interactive 4, exit 1 | `node scripts/mitti-cli.js run spill-response` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| Stainless Steel Cleaning | 1 lesson, 4 slides | reading 1, interactive 2, exit 1 | `node scripts/mitti-cli.js run stainless-steel-cleaning` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| Use of Microfibre | 1 lesson, 7 slides | reading 3, interactive 3, exit 1 | `node scripts/mitti-cli.js run use-of-microfibre` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| Use of Microfibre (Reoccurring Courses DE) | 1 lesson, 7 slides | reading 3, interactive 3, exit 1 | `node scripts/mitti-cli.js run use-of-microfibre-de` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
+| Waste Management | 1 lesson, 7 slides | reading 2, interactive 3, quiz 1, exit 1 | `node scripts/mitti-cli.js run waste-management` | Phase 1 does not submit. Quiz slides: 1. No video, upload, or signature. |
+| Wet Mopping and Wet Weather Cleaning | 2 lessons, 10 slides | reading 3, interactive 5, exit 2 | `node scripts/mitti-cli.js run wet-mopping-and-wet-weather-cleaning` | Phase 1 does not submit. No quiz slides. No video, upload, or signature. |
 
 Per-induction scripts are `scripts/run-<slug>.js`. The cloud entry point accepts that path or `run <slug>`.
 
