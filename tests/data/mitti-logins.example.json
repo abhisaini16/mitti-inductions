@@ -1,0 +1,7 @@
+[
+  {
+    "name": "example-cleaner",
+    "email": "cleaner@example.com",
+    "password": "replace-with-secret-manager-value"
+  }
+]

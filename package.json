@@ -1,0 +1,20 @@
+{
+  "name": "mitti-induction",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Read-only CLI for the Mitti (SafetyCulture) induction portal, shaped for a Cloud Run Job.",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "mitti": "./scripts/mitti-cli.js"
+  },
+  "scripts": {
+    "mitti": "node scripts/mitti-cli.js",
+    "start": "node commands/cloud/run-job.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}

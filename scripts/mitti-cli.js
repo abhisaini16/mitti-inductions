@@ -1,0 +1,186 @@
+#!/usr/bin/env node
+'use strict';
+
+const { loadCatalog } = require('./lib/catalog');
+const { loadCredentials, publicIdentity } = require('./lib/credentials');
+const { formatCertificates, formatCourse, formatList, formatPlan, formatProfile } = require('./lib/format');
+const { buildRunPlan } = require('./lib/plan');
+const { fetchAssignedCourses, fetchLessonStructure, findCourse, whoAmI, withSession } = require('./lib/session');
+const { writeResult } = require('./lib/summary');
+
+const HELP = `mitti — read-only CLI for the Mitti induction portal
+
+Usage:
+  mitti login
+  mitti list [completed|assigned|in-progress|available]
+  mitti show <induction>
+  mitti run <induction>
+  mitti profile
+  mitti certificates
+
+Options:
+  --json              Print one JSON document for agents
+  --login <name>      Which entry to use from the logins file
+  --logins-file <path>  JSON list of {name, email, password}
+  --headed            Show the browser window
+  --help              Show this help
+
+Credentials come from MITTI_EMAIL and MITTI_PASSWORD, or from the
+mitti-logins JSON file (MITTI_LOGINS_FILE). The password is never printed.
+
+Phase 1 run maps a course and stops before any answer, upload, or completion.
+`;
+
+function parseArgs(argv) {
+  const options = {
+    json: false,
+    help: false,
+    login: null,
+    loginsFile: null,
+    headless: process.env.MITTI_HEADLESS !== '0',
+  };
+  const rest = [];
+  for (let index = 0; index < argv.length; index += 1) {
+    const arg = argv[index];
+    if (arg === '--json') options.json = true;
+    else if (arg === '--help' || arg === '-h') options.help = true;
+    else if (arg === '--headed') options.headless = false;
+    else if (arg === '--login') options.login = argv[++index];
+    else if (arg === '--logins-file') options.loginsFile = argv[++index];
+    else if (arg === '--status') rest.push(argv[++index]);
+    else rest.push(arg);
+  }
+  return { options, command: rest[0] || null, args: rest.slice(1) };
+}
+
+function requireQuery(args, command) {
+  const query = args[0];
+  if (!query) throw new Error(`${command} needs an induction slug or title.`);
+  return query;
+}
+
+async function enrich(page, origin, course) {
+  const lessons = [];
+  for (const lesson of course.lessons) {
+    const structure = await fetchLessonStructure(page, origin, lesson.id);
+    lessons.push({ ...lesson, ...structure, title: lesson.title || structure.title });
+  }
+  return { ...course, lessons };
+}
+
+async function dispatch(command, args, options) {
+  if (command === 'login') {
+    const credentials = loadCredentials(options);
+    const identity = await withSession(credentials, options, async (page, session) => {
+      const profile = await whoAmI(page, session.origin);
+      return { ...publicIdentity(credentials), ...profile, origin: session.origin };
+    });
+    return {
+      summary: `mitti login — ${identity.firstName} ${identity.lastName} at ${identity.origin}`.trim(),
+      payload: { identity },
+      text: `Logged in as ${identity.firstName} ${identity.lastName} (${identity.email})\norigin: ${identity.origin}\n`,
+    };
+  }
+
+  if (command === 'list') {
+    const filter = args[0] || null;
+    const credentials = loadCredentials(options);
+    const courses = await withSession(credentials, options, (page, session) => fetchAssignedCourses(page, session.origin));
+    const shown = filter ? courses.filter((course) => course.status === filter) : courses;
+    const counts = courses.reduce((acc, course) => {
+      acc[course.status] = (acc[course.status] || 0) + 1;
+      return acc;
+    }, {});
+    const countText = Object.entries(counts).map(([key, value]) => `${value} ${key}`).join(', ') || '0';
+    return {
+      summary: `mitti list — ${shown.length} inductions (${countText})`,
+      payload: { filter, counts, inductions: shown },
+      text: formatList(shown),
+    };
+  }
+
+  if (command === 'show' || command === 'run') {
+    const query = requireQuery(args, command);
+    const credentials = loadCredentials(options);
+    const result = await withSession(credentials, options, async (page, session) => {
+      const courses = await fetchAssignedCourses(page, session.origin);
+      const course = findCourse(courses, query);
+      if (!course) {
+        const known = courses.map((item) => item.slug).join(', ');
+        throw new Error(`No assigned induction matches ${query}. Assigned: ${known || 'none'}`);
+      }
+      const detailed = await enrich(page, session.origin, course);
+      if (command === 'show') return { kind: 'show', course: detailed };
+      return { kind: 'run', course: detailed, plan: buildRunPlan(detailed) };
+    });
+    if (result.kind === 'show') {
+      return {
+        summary: `mitti show ${result.course.slug} — ${result.course.status}, ${result.course.lessons.length} lessons`,
+        payload: { induction: result.course },
+        text: formatCourse(result.course, result.course.lessons),
+      };
+    }
+    const lessonWord = result.plan.lessonCount === 1 ? 'lesson' : 'lessons';
+    const slideWord = result.plan.slideCount === 1 ? 'slide' : 'slides';
+    return {
+      summary: `mitti run ${result.plan.slug} — read-only, ${result.plan.lessonCount} ${lessonWord}, ${result.plan.slideCount} ${slideWord}, not submitted`,
+      payload: { plan: result.plan, induction: result.course },
+      text: formatPlan(result.plan),
+    };
+  }
+
+  if (command === 'profile') {
+    const credentials = loadCredentials(options);
+    const catalog = loadCatalog();
+    const profile = await withSession(credentials, options, (page, session) => whoAmI(page, session.origin));
+    return {
+      summary: `mitti profile — ${profile.firstName} ${profile.lastName}, ${catalog.account.organisation}`.trim(),
+      payload: { profile, account: catalog.account },
+      text: formatProfile(profile, catalog.account),
+    };
+  }
+
+  if (command === 'certificates') {
+    const credentials = loadCredentials(options);
+    const courses = await withSession(credentials, options, (page, session) => fetchAssignedCourses(page, session.origin));
+    const withCertificate = courses.filter((course) => course.certificate);
+    return {
+      summary: `mitti certificates — ${withCertificate.length} of ${courses.length}`,
+      payload: { certificates: courses.map((course) => ({
+        slug: course.slug,
+        title: course.title,
+        certificate: course.certificate,
+        certificateExpiresAt: course.certificateExpiresAt,
+        status: course.status,
+      })) },
+      text: formatCertificates(courses),
+    };
+  }
+
+  throw new Error(`Unknown command ${command}. Run mitti --help.`);
+}
+
+async function main(argv) {
+  const { options, command, args } = parseArgs(argv);
+  if (options.help || !command || command === 'help') {
+    if (options.json) {
+      process.stdout.write(`${JSON.stringify({ ok: true, summary: 'mitti help', commands: ['login', 'list', 'show', 'run', 'profile', 'certificates'] }, null, 2)}\n`);
+    } else {
+      process.stdout.write(HELP);
+    }
+    return 0;
+  }
+  try {
+    const result = await dispatch(command, args, options);
+    return writeResult(options, true, result.summary, { ...result.payload, text: options.json ? undefined : result.text });
+  } catch (error) {
+    const message = error && error.message ? error.message : String(error);
+    return writeResult(options, false, `mitti ${command} — ${message}`, { error: message, text: options.json ? undefined : `${message}\n` });
+  }
+}
+
+if (require.main === module) {
+  main(process.argv.slice(2)).then((code) => process.exit(code));
+}
+
+module.exports = { HELP, main, parseArgs };

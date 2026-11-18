@@ -1,0 +1,709 @@
+{
+  "exploredAt": "2026-11-18",
+  "appOrigin": "https://app.au.safetyculture.com",
+  "loginStart": "https://app.mitti.com/",
+  "backend": "Playwright drives the Auth0 login, then reads the EdApp training API at /api/v3/training/hippo using the browser session. The public api.mitti.com token API was not used.",
+  "account": {
+    "displayName": "Abhi Abhi",
+    "organisation": "Dimeo Cleaning Services",
+    "role": "Cleaner",
+    "groups": [
+      "Branch - Cleaner (SP)",
+      "Dimeo DE Onboarding",
+      "Dimeo SPE Onboarding"
+    ],
+    "credentialsOnFile": 0,
+    "credentialTypesSeen": [
+      "Employee ID",
+      "SC Lite"
+    ],
+    "nativeInductionAssignments": 0,
+    "inspectionsRemainingSeen": 12
+  },
+  "inductions": [
+    {
+      "slug": "dimeo-induction-for-service-partners",
+      "title": "Dimeo Induction for Service Partners",
+      "courseId": "6a6955bdaf3858bfb35dffb4",
+      "client": "Dimeo Cleaning Services (service partners)",
+      "status": "completed",
+      "overdueFlag": true,
+      "dueAt": "2026-10-05T01:48:35.5082630Z",
+      "score": 49.53846153846154,
+      "certificate": true,
+      "certificateExpiresAt": "2027-07-29T01:48:34.3140000Z",
+      "lessonCount": 13,
+      "slideCount": 96,
+      "stepBuckets": {
+        "reading": 50,
+        "interactive": 27,
+        "exit": 13,
+        "quiz": 6
+      },
+      "templates": {
+        "image-slider/vertical series": 15,
+        "comparison/comparison": 12,
+        "text-sequence/sequence": 15,
+        "image-gallery/horizontal series": 13,
+        "categorise/categorize": 5,
+        "reveal/reveal": 4,
+        "expandable-list/expandable list": 3,
+        "exit/exit lesson": 13,
+        "game-true-or-false/left or right": 1,
+        "multiple-choice-game/multiple choice": 3,
+        "connect/connect": 1,
+        "image-collection/image collection": 4,
+        "scrolling-media/scrolling mix": 1,
+        "circle-the-answer/circle the answer": 2,
+        "scratch-to-reveal/scratch to reveal": 2,
+        "title/title": 1,
+        "scrollable/scrolling text": 1
+      },
+      "lessons": [
+        {
+          "id": "6a6955bdaf3858bfb35dffc1",
+          "title": "Code of Conduct",
+          "slideCount": 14,
+          "kinds": {
+            "reading": 6,
+            "comparison": 4,
+            "categorise": 1,
+            "reveal": 1,
+            "expandable-list": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 1,
+          "containsSurvey": false
+        },
+        {
+          "id": "6a6955bdaf3858bfb35dffb5",
+          "title": "Emergency Safety and Evacuation",
+          "slideCount": 7,
+          "kinds": {
+            "reading": 3,
+            "comparison": 1,
+            "reveal": 1,
+            "game-true-or-false": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 11,
+          "containsSurvey": false
+        },
+        {
+          "id": "6a6955bdaf3858bfb35dffb9",
+          "title": "Incident Reporting",
+          "slideCount": 6,
+          "kinds": {
+            "reading": 1,
+            "reveal": 1,
+            "quiz": 1,
+            "connect": 1,
+            "expandable-list": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 3,
+          "containsSurvey": false
+        },
+        {
+          "id": "6a6955bdaf3858bfb35dffb7",
+          "title": "Hazard Identification",
+          "slideCount": 8,
+          "kinds": {
+            "reading": 5,
+            "comparison": 1,
+            "reveal": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        },
+        {
+          "id": "6a6955bdaf3858bfb35dffbb",
+          "title": "Personal Protective Equipment",
+          "slideCount": 6,
+          "kinds": {
+            "reading": 3,
+            "expandable-list": 1,
+            "categorise": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 1,
+          "containsSurvey": false
+        },
+        {
+          "id": "6a6955bdaf3858bfb35dffb6",
+          "title": "Safe Lifting",
+          "slideCount": 9,
+          "kinds": {
+            "reading": 6,
+            "categorise": 1,
+            "comparison": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 1,
+          "containsSurvey": false
+        },
+        {
+          "id": "6a6955bdaf3858bfb35dffbc",
+          "title": "Site and Staff Security",
+          "slideCount": 6,
+          "kinds": {
+            "reading": 3,
+            "comparison": 1,
+            "circle-the-answer": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 1,
+          "containsSurvey": false
+        },
+        {
+          "id": "6a6955bdaf3858bfb35dffbd",
+          "title": "Customer Courtesy",
+          "slideCount": 4,
+          "kinds": {
+            "reading": 2,
+            "quiz": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 1,
+          "containsSurvey": false
+        },
+        {
+          "id": "6a6955bdaf3858bfb35dffba",
+          "title": "Harassment and Bullying Procedure",
+          "slideCount": 12,
+          "kinds": {
+            "reading": 5,
+            "scratch-to-reveal": 2,
+            "comparison": 2,
+            "categorise": 1,
+            "circle-the-answer": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 2,
+          "containsSurvey": false
+        },
+        {
+          "id": "6a6955bdaf3858bfb35dffb8",
+          "title": "Grievance Reporting Procedure",
+          "slideCount": 7,
+          "kinds": {
+            "reading": 4,
+            "categorise": 1,
+            "comparison": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 1,
+          "containsSurvey": false
+        },
+        {
+          "id": "6a6955bdaf3858bfb35dffbe",
+          "title": "Modern Slavery Toolbox",
+          "slideCount": 6,
+          "kinds": {
+            "reading": 5,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        },
+        {
+          "id": "6a6955bdaf3858bfb35dffc0",
+          "title": "Speak Up (Whistleblower) Policy",
+          "slideCount": 6,
+          "kinds": {
+            "reading": 3,
+            "quiz": 1,
+            "comparison": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 1,
+          "containsSurvey": false
+        },
+        {
+          "id": "6a6955bdaf3858bfb35dffbf",
+          "title": "Labour and Employment Policy",
+          "slideCount": 5,
+          "kinds": {
+            "reading": 4,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "No captcha or 2FA was shown for this login.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "jll-modern-slavery-express-training",
+      "title": "JLL - Modern Slavery Express Training",
+      "courseId": "69fd2a9947619751d1586b74",
+      "client": "JLL, assigned by Dimeo Cleaning Services",
+      "status": "completed",
+      "overdueFlag": true,
+      "dueAt": "2026-06-21T05:49:14.6181450Z",
+      "score": 100,
+      "certificate": true,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 4,
+      "stepBuckets": {
+        "reading": 3,
+        "exit": 1
+      },
+      "templates": {
+        "title/title": 1,
+        "scrollable/scrolling text": 1,
+        "image-gallery/horizontal series": 1,
+        "exit/exit lesson": 1
+      },
+      "lessons": [
+        {
+          "id": "69fd2b47c22b9abd9a0a240b",
+          "title": "Modern Slavery Express Training for JLL & Supply Partners",
+          "slideCount": 4,
+          "kinds": {
+            "reading": 3,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "No captcha or 2FA was shown for this login.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "code-of-conduct-2026",
+      "title": "Code of Conduct 2026",
+      "courseId": "698528fed15869c6ef83ccdb",
+      "client": "Dimeo Cleaning Services",
+      "status": "completed",
+      "overdueFlag": true,
+      "dueAt": "2026-11-13T11:49:27.0075630Z",
+      "score": 0,
+      "certificate": true,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 17,
+      "stepBuckets": {
+        "reading": 6,
+        "interactive": 10,
+        "exit": 1
+      },
+      "templates": {
+        "image-slider/vertical series": 1,
+        "comparison/comparison": 4,
+        "text-sequence/sequence": 2,
+        "image-gallery/horizontal series": 3,
+        "drag-to-match/drag to match": 1,
+        "list/bulleted list": 2,
+        "categorise/categorize": 1,
+        "reveal/reveal": 1,
+        "expandable-list/expandable list": 1,
+        "exit/exit lesson": 1
+      },
+      "lessons": [
+        {
+          "id": "698528fed15869c6ef83ccdc",
+          "title": "Code of Conduct",
+          "slideCount": 17,
+          "kinds": {
+            "reading": 6,
+            "comparison": 4,
+            "drag-to-match": 1,
+            "list": 2,
+            "categorise": 1,
+            "reveal": 1,
+            "expandable-list": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 5,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "No captcha or 2FA was shown for this login.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "policies-and-procedures-2026",
+      "title": "Policies and Procedures 2026",
+      "courseId": "698528f4050108d1b9e698c0",
+      "client": "Dimeo Cleaning Services",
+      "status": "completed",
+      "overdueFlag": true,
+      "dueAt": "2026-11-13T11:49:26.9205520Z",
+      "score": 42.857142857142854,
+      "certificate": true,
+      "certificateExpiresAt": null,
+      "lessonCount": 7,
+      "slideCount": 60,
+      "stepBuckets": {
+        "reading": 33,
+        "interactive": 10,
+        "quiz": 10,
+        "exit": 7
+      },
+      "templates": {
+        "image-slider/vertical series": 10,
+        "comparison/comparison": 6,
+        "image-gallery/horizontal series": 10,
+        "text-sequence/sequence": 10,
+        "circle-the-answer/circle the answer": 3,
+        "exit/exit lesson": 7,
+        "chat/chat": 1,
+        "multiple-choice-game/multiple choice": 5,
+        "scratch-to-reveal/scratch to reveal": 2,
+        "categorise/categorize": 1,
+        "image-collection/image collection": 2,
+        "missing-word/missing words": 1,
+        "multiple-choice-survey/survey": 1,
+        "scrollable/scrolling text": 1
+      },
+      "lessons": [
+        {
+          "id": "698528f4050108d1b9e698c1",
+          "title": "Site and Staff Security",
+          "slideCount": 6,
+          "kinds": {
+            "reading": 3,
+            "comparison": 1,
+            "circle-the-answer": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 1,
+          "containsSurvey": false
+        },
+        {
+          "id": "698528f4050108d1b9e698c2",
+          "title": "Customer Courtesy",
+          "slideCount": 6,
+          "kinds": {
+            "reading": 2,
+            "circle-the-answer": 1,
+            "chat": 1,
+            "quiz": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 3,
+          "containsSurvey": false
+        },
+        {
+          "id": "698528f4050108d1b9e698c3",
+          "title": "Harassment and Bullying Procedure",
+          "slideCount": 12,
+          "kinds": {
+            "reading": 5,
+            "scratch-to-reveal": 2,
+            "comparison": 2,
+            "categorise": 1,
+            "circle-the-answer": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 2,
+          "containsSurvey": false
+        },
+        {
+          "id": "698528f4050108d1b9e698c4",
+          "title": "Grievance Reporting Procedure",
+          "slideCount": 7,
+          "kinds": {
+            "reading": 4,
+            "comparison": 1,
+            "quiz": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 1,
+          "containsSurvey": false
+        },
+        {
+          "id": "698528f4050108d1b9e698c5",
+          "title": "Modern Slavery",
+          "slideCount": 8,
+          "kinds": {
+            "reading": 5,
+            "quiz": 2,
+            "exit": 1
+          },
+          "quizQuestionFields": 2,
+          "containsSurvey": false
+        },
+        {
+          "id": "698528f4050108d1b9e698c6",
+          "title": "Speak Up (Whistleblower) Policy",
+          "slideCount": 6,
+          "kinds": {
+            "reading": 2,
+            "comparison": 1,
+            "missing-word": 1,
+            "quiz": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 2,
+          "containsSurvey": true
+        },
+        {
+          "id": "698528f4050108d1b9e698c7",
+          "title": "Labour and Employment Policy",
+          "slideCount": 15,
+          "kinds": {
+            "reading": 12,
+            "quiz": 1,
+            "comparison": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 1,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "No captcha or 2FA was shown for this login.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "safety-induction-modules-2026",
+      "title": "Safety Induction Modules 2026",
+      "courseId": "698528c4ec32f96e1019e423",
+      "client": "Dimeo Cleaning Services",
+      "status": "completed",
+      "overdueFlag": true,
+      "dueAt": "2026-11-13T11:49:26.9122070Z",
+      "score": 75,
+      "certificate": true,
+      "certificateExpiresAt": null,
+      "lessonCount": 4,
+      "slideCount": 43,
+      "stepBuckets": {
+        "reading": 22,
+        "interactive": 16,
+        "exit": 4,
+        "quiz": 1
+      },
+      "templates": {
+        "image-slider/vertical series": 6,
+        "image-gallery/horizontal series": 5,
+        "comparison/comparison": 7,
+        "reveal/reveal": 3,
+        "text-sequence/sequence": 3,
+        "exit/exit lesson": 4,
+        "image-collection/image collection": 3,
+        "expandable-list/expandable list": 3,
+        "categorise/categorize": 2,
+        "scrolling-media/scrolling mix": 3,
+        "title/title": 1,
+        "scratch-to-reveal/scratch to reveal": 1,
+        "image-waypoints/image waypoints": 1,
+        "multiple-choice-game/multiple choice": 1
+      },
+      "lessons": [
+        {
+          "id": "698528c4ec32f96e1019e424",
+          "title": "Emergency Safety and Evacuation",
+          "slideCount": 7,
+          "kinds": {
+            "reading": 4,
+            "comparison": 1,
+            "reveal": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        },
+        {
+          "id": "698528c4ec32f96e1019e425",
+          "title": "Personal Protective Equipment",
+          "slideCount": 6,
+          "kinds": {
+            "reading": 3,
+            "expandable-list": 1,
+            "categorise": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 1,
+          "containsSurvey": false
+        },
+        {
+          "id": "698528c4ec32f96e1019e426",
+          "title": "Safe Lifting",
+          "slideCount": 16,
+          "kinds": {
+            "reading": 7,
+            "categorise": 1,
+            "comparison": 5,
+            "expandable-list": 1,
+            "scratch-to-reveal": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 1,
+          "containsSurvey": false
+        },
+        {
+          "id": "698528c4ec32f96e1019e427",
+          "title": "Hazard Identification and Incident Reporting",
+          "slideCount": 14,
+          "kinds": {
+            "reading": 8,
+            "comparison": 1,
+            "reveal": 2,
+            "quiz": 1,
+            "expandable-list": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 1,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "No captcha or 2FA was shown for this login.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "staff-attendance-system-cleaner",
+      "title": "Staff Attendance System - Cleaner",
+      "courseId": "66f5f716427988d56b07e76d",
+      "client": "Dimeo Cleaning Services (internal)",
+      "status": "completed",
+      "overdueFlag": true,
+      "dueAt": "2025-06-02T00:54:16.5955030Z",
+      "score": 100,
+      "certificate": true,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 9,
+      "stepBuckets": {
+        "reading": 8,
+        "exit": 1
+      },
+      "templates": {
+        "title/title": 1,
+        "image-gallery/horizontal series": 6,
+        "speech-bubble/quote": 1,
+        "exit/exit lesson": 1
+      },
+      "lessons": [
+        {
+          "id": "66f5f718b17c82d0c8a46e34",
+          "title": "Staff Attendance System",
+          "slideCount": 9,
+          "kinds": {
+            "reading": 8,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "No captcha or 2FA was shown for this login.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "dental-syringe-disposal",
+      "title": "Dental Syringe Disposal",
+      "courseId": "65d67f1a3220435db03fa6cb",
+      "client": "Dimeo Cleaning Services (site not named on the course)",
+      "status": "completed",
+      "overdueFlag": false,
+      "dueAt": null,
+      "score": 0,
+      "certificate": true,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 6,
+      "stepBuckets": {
+        "reading": 3,
+        "interactive": 1,
+        "quiz": 1,
+        "exit": 1
+      },
+      "templates": {
+        "title/title": 1,
+        "scrolling-media/scrolling mix": 1,
+        "list/bulleted list": 1,
+        "multiple-choice-game/multiple choice": 1,
+        "speech-bubble/quote": 1,
+        "exit/exit lesson": 1
+      },
+      "lessons": [
+        {
+          "id": "65d67f1a3220435db03fa6e1",
+          "title": "Proper disposal of flowable composite syringes",
+          "slideCount": 6,
+          "kinds": {
+            "reading": 3,
+            "list": 1,
+            "quiz": 1,
+            "exit": 1
+          },
+          "quizQuestionFields": 1,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "No captcha or 2FA was shown for this login.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    },
+    {
+      "slug": "jll-induction",
+      "title": "JLL INDUCTION",
+      "courseId": "6541d40d1f5c9f0823629ad6",
+      "client": "JLL, assigned by Dimeo Cleaning Services",
+      "status": "completed",
+      "overdueFlag": false,
+      "dueAt": null,
+      "score": 100,
+      "certificate": true,
+      "certificateExpiresAt": null,
+      "lessonCount": 1,
+      "slideCount": 23,
+      "stepBuckets": {
+        "reading": 22,
+        "exit": 1
+      },
+      "templates": {
+        "title/title": 1,
+        "scrollable/scrolling text": 10,
+        "text-sequence/sequence": 3,
+        "scrolling-media/scrolling mix": 7,
+        "speech-bubble/quote": 1,
+        "exit/exit lesson": 1
+      },
+      "lessons": [
+        {
+          "id": "6541d43d2415a71aba81451a",
+          "title": "JLL Induction",
+          "slideCount": 23,
+          "kinds": {
+            "reading": 22,
+            "exit": 1
+          },
+          "quizQuestionFields": 0,
+          "containsSurvey": false
+        }
+      ],
+      "blockers": [
+        "Phase 1 run is read-only and does not submit answers, progress, uploads, or completion.",
+        "No captcha or 2FA was shown for this login.",
+        "No video, document-upload, or signature slides on this course."
+      ]
+    }
+  ]
+}

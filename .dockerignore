@@ -1,0 +1,12 @@
+node_modules
+.git
+.env
+.env.*
+secrets
+*.log
+playwright-report
+test-results
+.auth
+storage-state.json
+README.md
+HANDOFF.md
