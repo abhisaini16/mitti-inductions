@@ -1,0 +1,6 @@
+{
+  "name": "mitti-telegram-bot",
+  "private": true,
+  "main": "webhook.js",
+  "engines": { "node": ">=20" }
+}

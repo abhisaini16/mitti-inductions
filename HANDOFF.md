@@ -100,9 +100,7 @@ Add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` as secrets or env vars when the 
 
 Secret Manager secret: `mitti-logins`, a JSON list of `{name, email, password}`. Mount it as a file and set `MITTI_LOGINS_FILE` to that path. Give the job at least 2Gi memory and a task timeout long enough for Playwright plus the course (15 minutes is a reasonable start). Logs are stdout. Exit 0 on success, 1 on failure. The last human line is `✅` or `❌` so a later Telegram step can forward it.
 
-This repo does not deploy the job. It only contains the container and the entry point.
-
-Suggested shape, not executed here:
+Deployed on 19 November 2026 (see "Live deployment" below). The original suggested shape was:
 
 ```bash
 gcloud run jobs deploy mitti-induction \
@@ -116,6 +114,24 @@ gcloud run jobs deploy mitti-induction \
 ```
 
 Use the command that matches how the other CBR jobs mount secrets if that flag differs.
+
+## Live deployment (19 November 2026)
+
+- Cloud Run Job `mitti-induction`, image `australia-southeast1-docker.pkg.dev/cbr-automation-510513/mitti/mitti-induction:<commit>`, 1 vCPU / 2Gi, task timeout 45m, no retries, service account `mitti-runner`. On demand only, no Cloud Scheduler. Default args `list --login Abhi`.
+- Mounts: secret `mitti-logins` at `/secrets/mitti-logins` (`MITTI_LOGINS_FILE` points there). `TELEGRAM_BOT_TOKEN` = secret `mitti-telegram-token` (@Inductions_dimeo_bot). `TELEGRAM_CHAT_ID` = the existing secret `telegram-chat-id` (Abhi's Telegram account, same as the Dimeo bot).
+- `commands/cloud/run-job.js` runs the command, prints its output, then posts the same output to Telegram (`REPLY_TO_CHAT_ID` if the bot set one, else `TELEGRAM_CHAT_ID`). The child CLI never sees the token, so `audit` doesn't double-post and a Telegram failure doesn't change the exit code.
+- Cloud Run service `mitti-bot` (`cloud/telegram-bot/`, node:20-slim, 256Mi, min instances 0, max 2), service account `mitti-bot` (reads the three secrets, `roles/run.developer` on the job only). Webhook protected by secret `mitti-webhook-secret` and the allowed chat id. Buttons: "Audit all cleaners" (`audit --logins /secrets/mitti-logins`) and "List my inductions" (`list --login Abhi`); also `/audit`, `/list`, `/menu`.
+- `mitti-logins` was built from sheet `Inductions` of `Anshika_Mitchell_Inductions.xlsx` (rows without a usable password skipped) plus Abhi's own login. Add a cleaner: download the JSON to a private temp file, edit, `gcloud secrets versions add mitti-logins --data-file=<file>`, delete the file.
+- Redeploy: `bash cloud/deploy.sh`. Webhook: `TELEGRAM_BOT_TOKEN=... WEBHOOK_SECRET=... node cloud/telegram-bot/set-webhook.js <service-url>` (values from Secret Manager, never on the command line).
+
+Trigger by hand:
+
+```bash
+gcloud run jobs execute mitti-induction --project cbr-automation-510513 --region australia-southeast1 \
+  --args=audit,--logins,/secrets/mitti-logins
+gcloud run jobs execute mitti-induction --project cbr-automation-510513 --region australia-southeast1 \
+  --args=list,--login,Abhi
+```
 
 ## What works
 

@@ -10,4 +10,5 @@ COPY . .
 ENV NODE_ENV=production
 ENV MITTI_HEADLESS=1
 
-CMD ["node", "commands/cloud/run-job.js"]
+# ENTRYPOINT (not CMD) so Cloud Run --args / container overrides become run-job.js arguments.
+ENTRYPOINT ["node", "commands/cloud/run-job.js"]
