@@ -129,3 +129,45 @@ test('cloud run job accepts audit as a cli command', () => {
   assert.strictEqual(parsed.type, 'cli');
   assert.deepStrictEqual(parsed.args, ['audit', '--logins', 'tests/data/mitti-logins.example.json']);
 });
+
+test('audit pauses between logins with jitter, not before the first', async () => {
+  const filePath = writeLogins([
+    { name: 'ada', email: 'ada@example.com', password: FAKE_PASSWORD },
+    { name: 'bea', email: 'bea@example.com', password: FAKE_PASSWORD },
+    { name: 'cara', email: 'cara@example.com', password: FAKE_PASSWORD },
+  ]);
+  const pauses = [];
+  await auditLogins(filePath, {
+    listCourses: async () => [],
+    telegramConfig: () => null,
+    delayMs: 5000,
+    jitterMs: 2000,
+    random: () => 0.5,
+    sleep: async (ms) => { pauses.push(ms); },
+  });
+  assert.deepStrictEqual(pauses, [6000, 6000]);
+});
+
+test('audit delay defaults to about 5 seconds and is configurable', () => {
+  const { resolveDelay } = require('../scripts/lib/audit');
+  assert.deepStrictEqual(resolveDelay({}, {}), { delayMs: 5000, jitterMs: 2000 });
+  assert.deepStrictEqual(resolveDelay({}, { MITTI_AUDIT_DELAY: '8', MITTI_AUDIT_JITTER: '0' }), { delayMs: 8000, jitterMs: 0 });
+  assert.deepStrictEqual(resolveDelay({ delay: '1.5', jitter: '1' }, { MITTI_AUDIT_DELAY: '8' }), { delayMs: 1500, jitterMs: 1000 });
+  assert.deepStrictEqual(resolveDelay({ delay: 'x' }, {}), { delayMs: 5000, jitterMs: 2000 });
+});
+
+test('audit --login-name keeps only the named cleaners', async () => {
+  const filePath = writeLogins([
+    { name: 'ada', email: 'ada@example.com', password: FAKE_PASSWORD },
+    { name: 'Bea Two', email: 'bea@example.com', password: FAKE_PASSWORD },
+    { name: 'cara', email: 'cara@example.com', password: FAKE_PASSWORD },
+  ]);
+  const seen = [];
+  await auditLogins(filePath, {
+    only: 'bea two, cara',
+    listCourses: async (credentials) => { seen.push(credentials.name); return []; },
+    telegramConfig: () => null,
+  });
+  assert.deepStrictEqual(seen, ['Bea Two', 'cara']);
+  await assert.rejects(auditLogins(filePath, { only: 'nobody', listCourses: async () => [], telegramConfig: () => null }), /No login named nobody/);
+});

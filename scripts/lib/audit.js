@@ -71,13 +71,47 @@ function auditSummary(results) {
   return { ok, summary: `mitti audit — ${parts.join(', ')}` };
 }
 
+const DEFAULT_DELAY_MS = 5000;
+const DEFAULT_JITTER_MS = 2000;
+
+// Pause between cleaner logins so Auth0 doesn't throttle a long audit. Seconds from
+// --delay or MITTI_AUDIT_DELAY (default 5), plus 0..MITTI_AUDIT_JITTER seconds (default 2).
+function resolveDelay(options = {}, env = process.env) {
+  const seconds = (value, fallback) => {
+    if (value == null || value === '') return fallback;
+    const n = Number(value);
+    return Number.isFinite(n) && n >= 0 ? Math.round(n * 1000) : fallback;
+  };
+  return {
+    delayMs: seconds(options.delay != null ? options.delay : env.MITTI_AUDIT_DELAY, DEFAULT_DELAY_MS),
+    jitterMs: seconds(options.jitter != null ? options.jitter : env.MITTI_AUDIT_JITTER, DEFAULT_JITTER_MS),
+  };
+}
+
+// Keep only the entries named in `only` (comma-separated names or emails), in file order.
+function filterEntries(entries, only) {
+  if (!only) return entries;
+  const wanted = String(only).split(',').map((item) => item.trim().toLowerCase()).filter(Boolean);
+  const picked = entries.filter((entry) => wanted.includes(entry.name.toLowerCase()) || wanted.includes(entry.email.toLowerCase()));
+  const missing = wanted.filter((item) => !picked.some((entry) => entry.name.toLowerCase() === item || entry.email.toLowerCase() === item));
+  if (missing.length) throw new Error(`No login named ${missing.join(', ')} in the logins file.`);
+  return picked;
+}
+
+const defaultSleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 async function auditLogins(filePath, deps = {}) {
-  const entries = readLoginFile(filePath);
+  const entries = filterEntries(readLoginFile(filePath), deps.only);
   if (!entries.length) throw new Error(`Logins file ${filePath} has no cleaners.`);
   const listCourses = deps.listCourses;
   if (!listCourses) throw new Error('audit requires a course lister.');
+  const delayMs = deps.delayMs || 0;
+  const jitterMs = deps.jitterMs || 0;
+  const sleep = deps.sleep || defaultSleep;
+  const random = deps.random || Math.random;
   const results = [];
-  for (const entry of entries) {
+  for (const [index, entry] of entries.entries()) {
+    if (index > 0 && (delayMs || jitterMs)) await sleep(delayMs + Math.round(random() * jitterMs));
     try {
       const courses = await listCourses({
         name: entry.name,
@@ -114,7 +148,11 @@ async function auditLogins(filePath, deps = {}) {
 }
 
 module.exports = {
+  DEFAULT_DELAY_MS,
+  DEFAULT_JITTER_MS,
   auditLogins,
+  filterEntries,
+  resolveDelay,
   auditSummary,
   cleanerResult,
   formatCleaner,

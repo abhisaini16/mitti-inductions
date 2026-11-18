@@ -134,6 +134,13 @@ gcloud run jobs execute mitti-induction --project cbr-automation-510513 --region
   --args=list,--login,Abhi
 ```
 
+Audit pacing and filtering: `audit` waits about 5 seconds plus 0–2 seconds of random jitter between cleaner logins (`--delay <s>` / `--jitter <s>`, or env `MITTI_AUDIT_DELAY` / `MITTI_AUDIT_JITTER`). `--login-name "Name One,Name Two"` (or `--login`) limits an audit to those cleaners. Quick check of two cleaners without messaging Abhi:
+
+```bash
+gcloud run jobs execute mitti-induction --project cbr-automation-510513 --region australia-southeast1 \
+  --args='^;^audit;--logins;/secrets/mitti-logins;--login-name;Ugyen Zeppa,Tenzin Zangpo' --update-env-vars REPLY_TO_CHAT_ID=0
+```
+
 ## What works
 
 - `login`, `list`, `show`, `profile`, and `certificates` against the live account.

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 
-const { auditLogins } = require('./lib/audit');
+const { auditLogins, resolveDelay } = require('./lib/audit');
 const { loadCatalog } = require('./lib/catalog');
 const { loadCredentials, publicIdentity } = require('./lib/credentials');
 const { formatCertificates, formatCourse, formatList, formatPlan, formatProfile } = require('./lib/format');
@@ -23,7 +23,9 @@ Usage:
 Options:
   --json              Print one JSON document for agents
   --login <name>      Which entry to use from the logins file
-  --login-name <name> Same as --login, used with --logins
+  --login-name <name> Same as --login, used with --logins (audit: comma-separated names)
+  --delay <seconds>   audit: pause between logins (default 5, or MITTI_AUDIT_DELAY)
+  --jitter <seconds>  audit: extra random pause up to this (default 2, or MITTI_AUDIT_JITTER)
   --logins <path>     JSON list of {name, email, password}
   --logins-file <path>  Same as --logins
   --headed            Show the browser window
@@ -50,6 +52,8 @@ function parseArgs(argv) {
     else if (arg === '--help' || arg === '-h') options.help = true;
     else if (arg === '--headed') options.headless = false;
     else if (arg === '--login' || arg === '--login-name') options.login = argv[++index];
+    else if (arg === '--delay') options.delay = argv[++index];
+    else if (arg === '--jitter') options.jitter = argv[++index];
     else if (arg === '--logins' || arg === '--logins-file') options.loginsFile = argv[++index];
     else if (arg === '--status') rest.push(argv[++index]);
     else rest.push(arg);
@@ -146,7 +150,11 @@ async function dispatch(command, args, options) {
 
   if (command === 'audit') {
     if (!options.loginsFile) throw new Error('audit needs --logins <file.json>.');
+    const { delayMs, jitterMs } = resolveDelay(options);
     const report = await auditLogins(options.loginsFile, {
+      only: options.login,
+      delayMs,
+      jitterMs,
       listCourses: (credentials) => withSession(
         credentials,
         options,
