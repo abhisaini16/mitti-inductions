@@ -45,6 +45,22 @@ async function pageText(page) {
   }
 }
 
+// app.mitti.com, app.au.mitti.com, app.safetyculture.com, app.au.safetyculture.com, and other short regional prefixes.
+const APP_HOST_RE = /^app(?:\.[a-z]{2,3})?\.(?:mitti|safetyculture)\.com$/i;
+const LOGIN_PATH_RE = /(?:^|\/)(?:u\/)?login(?:\/|$)/i;
+
+function isSuccessfulLoginUrl(url) {
+  try {
+    const parsed = url instanceof URL ? url : new URL(String(url || ''));
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+    if (!APP_HOST_RE.test(parsed.hostname)) return false;
+    if (LOGIN_PATH_RE.test(parsed.pathname)) return false;
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
 function classifyLoginText(text) {
   const value = text.toLowerCase();
   if (value.includes('captcha') || value.includes('recaptcha') || value.includes("i'm not a robot") || value.includes('verify you are')) {
@@ -100,7 +116,7 @@ async function login(page, credentials) {
   }
   if (!clicked) await password.press('Enter');
   try {
-    await page.waitForURL(/app\.(au\.)?safetyculture\.com|app\.mitti\.com\/(?!.*login)/, { timeout: 45000 });
+    await page.waitForURL(isSuccessfulLoginUrl, { timeout: 45000 });
   } catch (error) {
     const text = await pageText(page);
     const blocker = classifyLoginText(text) || 'still_on_login';
@@ -109,7 +125,7 @@ async function login(page, credentials) {
   await page.waitForTimeout(1500);
   const text = await pageText(page);
   const blocker = classifyLoginText(text);
-  if (page.url().includes('/u/login') || blocker === 'captcha' || blocker === '2fa' || blocker === 'bad_credentials') {
+  if (!isSuccessfulLoginUrl(page.url()) || blocker === 'captcha' || blocker === '2fa' || blocker === 'bad_credentials') {
     throw new Error(`Login failed (${blocker || 'still_on_login'}). URL: ${page.url()}`);
   }
   return { url: page.url(), origin: new URL(page.url()).origin };
@@ -257,6 +273,7 @@ function findCourse(courses, query) {
 module.exports = {
   LOGIN_URL,
   classifyLoginText,
+  isSuccessfulLoginUrl,
   fetchAssignedCourses,
   fetchLessonStructure,
   findCourse,

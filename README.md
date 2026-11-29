@@ -8,7 +8,7 @@ The command shape follows [CLI-Anything](https://github.com/HKUDS/CLI-Anything):
 
 ## What it talks to
 
-Login starts at `https://app.mitti.com/` and goes through Auth0 at `auth.safetyculture.com`. The session then lands on `https://app.au.safetyculture.com`.
+Login starts at `https://app.mitti.com/` and goes through Auth0 at `auth.safetyculture.com`. The session then lands on a regional app host such as `https://app.au.safetyculture.com` or `https://app.au.mitti.com/home`.
 
 Playwright only performs that login. After the session exists, the CLI reads Mitti's training API in the browser:
 

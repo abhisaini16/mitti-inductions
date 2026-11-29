@@ -6,7 +6,7 @@ Phase 1 is a read-only Node CLI. It can log in to Mitti and list, show, and plan
 
 Explored on 18 November 2026 from this cloud environment.
 
-- Login works. Email and password go through Auth0 at `auth.safetyculture.com`, then the app is `https://app.au.safetyculture.com`. `https://mitti.com.au` is the marketing site and redirects to `https://mitti.com/`.
+- Login works. Email and password go through Auth0 at `auth.safetyculture.com`, then the app lands on a regional host such as `https://app.au.safetyculture.com` or `https://app.au.mitti.com/home`. `https://mitti.com.au` is the marketing site and redirects to `https://mitti.com/`.
 - No captcha and no 2FA appeared.
 - The account is Abhi Abhi, role Cleaner, organisation Dimeo Cleaning Services.
 - Groups: Branch - Cleaner (SP), Dimeo DE Onboarding, Dimeo SPE Onboarding.
