@@ -65,6 +65,97 @@ def _has_video(data: Any) -> bool:
     return bool(re.search(r"(youtube|vimeo|\.mp4|\.m3u8|video)", json.dumps(data), re.I)) if data else False
 
 
+_URL_ONLY = re.compile(r"^\s*https?://\S+\s*$")
+
+
+def _plain(v: Any) -> list[str]:
+    """HTML/markdown text → learner-visible lines (images become [image])."""
+    if not isinstance(v, str) or not v.strip():
+        return []
+    if _URL_ONLY.match(v):
+        return ["[image]"]
+    t = re.sub(r"(?i)<br\s*/?>|</p>|</h\d>|</li>|<hr\s*/?>|</div>", "\n", v)
+    t = re.sub(r"(?i)<li[^>]*>", "• ", t)
+    t = html.unescape(re.sub(r"<[^>]+>", "", t))
+    lines = []
+    for ln in t.split("\n"):
+        ln = re.sub(r"^\s*#{1,6}\s*", "", ln).strip()
+        ln = re.sub(r"^[*-]\s+", "• ", ln)
+        if ln and ln not in ("**", "*") and not re.fullmatch(r"[-–—_*\s]{3,}", ln):
+            lines.append(ln)
+    return lines
+
+
+def _media(block: Any) -> list[str]:
+    if not isinstance(block, dict):
+        return _plain(block) if isinstance(block, str) else []
+    out = []
+    if block.get("contentType") == "image" or (isinstance(block.get("content"), str) and _URL_ONLY.match(block.get("content") or "")):
+        if block.get("content"):
+            out.append("[image]")
+    else:
+        out += _plain(block.get("content"))
+    for k in ("caption", "label", "title", "description"):
+        out += _plain(block.get(k))
+    return out
+
+
+# Fields that hold answers, answer keys, feedback or explanations: never read for content.
+ANSWER_FIELDS = {"answer", "answers", "categories", "pairs", "words", "statements", "additionalContent", "reject", "correct", "isCorrect", "takeaway"}
+SAFE_SURVEY = {"multiple-choice-survey"}  # declarations/surveys: options are not graded
+
+
+def slide_content(slide: dict) -> dict:
+    """Full learner-visible text of a slide. Quiz/game slides: question text only — never options' correctness,
+    answer keys, feedback or explanations."""
+    d = slide.get("data") if isinstance(slide.get("data"), dict) else {}
+    t = slide.get("type") or ""
+    kind = bucket(t)
+    head = _plain(d.get("title")) + _plain(d.get("subtitle"))
+    if t in SAFE_SURVEY:
+        q = d.get("question") or {}
+        return {"text": _plain(q.get("content")) or head, "options": [x for a in (d.get("answers") or []) for x in _plain(a.get("content"))]}
+    scored = kind == "quiz" or d.get("game") is not None or "answer" in d
+    if scored:
+        meta_q = [(q.get("question") or {}).get("content") for q in (slide.get("metadata") or {}).get("questions") or []]
+        meta_q = [m for m in meta_q if isinstance(m, str) and m.strip()]
+        if t == "missing-word":
+            sentence = " ".join(head)
+            for w in sorted(set(meta_q) | set(x for x in (d.get("words") or []) if isinstance(x, str)), key=len, reverse=True):
+                sentence = re.sub(rf"\b{re.escape(w)}\b", "____", sentence, flags=re.I)
+            return {"questions": [sentence] if sentence else []}
+        qs = list(head)
+        if t in ("game-true-or-false", "drag-to-match", "chat", "connect"):
+            items = [x for m in meta_q for x in _plain(m)]
+            if t in ("game-true-or-false", "drag-to-match"):
+                items = sorted(set(items), key=items.index)
+                return {"questions": qs, "statements": items}
+            qs += [x for x in items if x not in qs]
+        return {"questions": [q for q in qs if q]}
+    out: list[str] = list(head)
+    c = d.get("content")
+    if isinstance(c, str):
+        out += _plain(c)
+    elif isinstance(c, list):
+        for b in c:
+            out += _media(b)
+    for li in d.get("list") or []:
+        if isinstance(li, dict):
+            tt, cc = _plain(li.get("title")), _plain(li.get("content"))
+            out += ([f"• {tt[0]}"] + tt[1:] if tt else []) + [f"  {x}" for x in cc]
+        else:
+            out += [f"• {x}" if i == 0 and not x.startswith("•") else x for i, x in enumerate(_plain(li))]
+    for key in ("images", "items", "waypoints"):
+        for b in d.get(key) or []:
+            out += _media(b) if key != "images" or not isinstance(b, dict) else (["[image]"] if b.get("image") else []) + _plain(b.get("caption")) + _plain(b.get("content"))
+    for key in ("before", "after"):
+        if isinstance(d.get(key), dict):
+            out += _media(d[key])
+    out += _plain(d.get("author")) + _plain(d.get("message"))
+    dedup = [x for i, x in enumerate(out) if i == 0 or x != out[i - 1]]
+    return {"text": dedup}
+
+
 def slide_step(slide: dict) -> dict:
     d = slide.get("data") if isinstance(slide.get("data"), dict) else {}
     kind = bucket(slide.get("type", ""))
@@ -92,6 +183,9 @@ def slide_step(slide: dict) -> dict:
         step["questions"] = max(len(qs), 1)  # count only, never the answers
     if d.get("narration"):
         step["narration"] = True
+    step["content"] = slide_content(slide)
+    if slide.get("type") == "missing-word":  # the raw title contains the missing words: show the blanked sentence
+        step["title"] = _text((step["content"].get("questions") or [""])[0]) or "Missing words"
     blob = " ".join(filter(None, [step.get("title"), _text(d.get("content"), 400), _text(d.get("subtitle"), 200)]))
     if re.search(r"\b(acknowledg|i agree|agree to|declar|confirm that i)", blob, re.I):
         step["acknowledgement"] = True
@@ -190,6 +284,17 @@ def flow_markdown(f: dict) -> str:
                 ctl = "; ".join(f"{c['role']}: \"{c['label']}\"" for c in s.get("controls", [])) or "-"
                 extra = (f" · {s['questions']} question(s)" if s.get("questions") else "") + (" · ACKNOWLEDGEMENT" if s.get("acknowledgement") else "")
                 out.append(f"{n}. `{s['type']}` ({s.get('template')}) — {s['kind']}{extra}. {s.get('title') or ''} · controls: {ctl} · records via {', '.join(s['recordedVia'])}")
+                cn = s.get("content") or {}
+                for ln in cn.get("text") or []:
+                    out.append(f"    > {ln}")
+                for ln in cn.get("questions") or []:
+                    out.append(f"    > **Question:** {ln}")
+                if cn.get("statements"):
+                    out.append("    > Statements shown (learner judges each; answers not recorded):")
+                    out += [f"    > - {x}" for x in cn["statements"]]
+                if cn.get("options"):
+                    out.append("    > Options (declaration/survey, not graded):")
+                    out += [f"    > - {x}" for x in cn["options"]]
         elif l.get("kinds"):
             out.append(f"- {l.get('slideCount')} slides: " + ", ".join(f"{k} {v}" for k, v in l["kinds"].items()) + " (per-slide controls not observed)")
     c = f.get("completion", {})

@@ -27,7 +27,14 @@
       "recordedVia": [
        "api/Interactions/batch (view events)"
       ],
-      "narration": true
+      "narration": true,
+      "content": {
+       "text": [
+        "BATTERY-OPERATED EQUIPMENT",
+        "Pre-Use & Post-Use Safety Inspection",
+        "This training MUST be completed in paid time, please discuss this with your Manager."
+       ]
+      }
      },
      {
       "type": "speech-bubble",
@@ -44,7 +51,13 @@
       "learnerAction": "Read / swipe through content, then tap the continue control",
       "recordedVia": [
        "api/Interactions/batch (view events)"
-      ]
+      ],
+      "content": {
+       "text": [
+        "To ensure all battery-operated cleaning equipment is inspected before and after each use to identify potential battery leaks, damage or equipment faults before they create a safety risk or cause damage to client property.",
+        "Purpose:"
+       ]
+      }
      },
      {
       "type": "scrollable",
@@ -66,7 +79,26 @@
       "recordedVia": [
        "api/Interactions/batch (view events)"
       ],
-      "narration": true
+      "narration": true,
+      "content": {
+       "text": [
+        "1.\tPRE-USE CHECK – BEFORE OPERATING",
+        "Before using any battery-operated equipment, the operator must complete a visual inspection.",
+        "Machine condition",
+        "• Check the machine for visible damage.",
+        "• Check underneath and around the machine for any liquid, residue or signs of leakage.",
+        "• Check hoses, tanks and accessible components for damage or leaks.",
+        "• Confirm there are no warning lights or fault indicators.",
+        "• Check wheels, squeegees, pads/brushes and other operating components.",
+        "Battery area",
+        "• Visually check the battery compartment where this can be done safely and without dismantling the machine.",
+        "• Look for signs of liquid or moisture around or underneath the battery area.",
+        "• Check for corrosion, white/coloured residue, swelling, cracking or other visible battery damage.",
+        "• Check for unusual or strong odours.",
+        "• For wet-cell/lead-acid batteries, ensure battery maintenance and water topping-up is only completed by trained/authorized personnel and in accordance with the manufacturer's instructions.",
+        "IMPORTANT: Never assume that clear liquid underneath a machine is only water."
+       ]
+      }
      },
      {
       "type": "scrollable",
@@ -88,7 +120,23 @@
       "recordedVia": [
        "api/Interactions/batch (view events)"
       ],
-      "narration": true
+      "narration": true,
+      "content": {
+       "text": [
+        "2. DURING OPERATION",
+        "Operators must remain alert while using the equipment.",
+        "STOP THE MACHINE IMMEDIATELY if you notice:",
+        "•\tUnexplained liquid or a trail behind the machine.",
+        "•\tWhite marks, staining or discolouration appearing on the floor.",
+        "•\tUnusual smells.",
+        "•\tSmoke, excessive heat or unusual noises.",
+        "•\tBattery or machine warning indicators.",
+        "•\tAny change in the normal operation of the equipment.",
+        "Do not continue using the machine to investigate whether the problem disappears.",
+        "STOP – ISOLATE – REPORT",
+        "If a leak is suspected, isolate the equipment and immediately notify your Supervisor/Manager. Do not touch or attempt to clean an unidentified liquid unless you are trained, authorised and have the appropriate PPE and spill-response procedure."
+       ]
+      }
      },
      {
       "type": "list",
@@ -107,7 +155,20 @@
        "api/Interactions/batch",
        "api/game (scored games)"
       ],
-      "narration": true
+      "narration": true,
+      "content": {
+       "text": [
+        "3. POST-USE CHECK – AFTER EVERY USE",
+        "Once cleaning is completed:",
+        "• Park the machine in its designated area.",
+        "• Inspect the floor where the machine has been parked.",
+        "• Check underneath the machine for leaks or residue.",
+        "• Check around the battery compartment for visible leakage, corrosion or abnormalities.",
+        "• Check whether any unusual marks or trails appeared on the floor during operation.",
+        "• Report any damage, fault, leak or unusual behaviour immediately.",
+        "• Do not connect damaged or suspected faulty equipment to a charger."
+       ]
+      }
      },
      {
       "type": "list",
@@ -126,7 +187,19 @@
        "api/Interactions/batch",
        "api/game (scored games)"
       ],
-      "narration": true
+      "narration": true,
+      "content": {
+       "text": [
+        "4. CHARGING",
+        "• Charge equipment only in the designated charging area.",
+        "• Follow the manufacturer's charging instructions.",
+        "• Ensure the charging area is appropriately ventilated where required for the battery type.",
+        "• Inspect the charger, plug and cable before use.",
+        "• Do not use damaged chargers or leads.",
+        "• Keep the charging area clear of inappropriate materials and ignition sources where required.",
+        "• Report overheating, unusual smells, swelling or other abnormalities immediately."
+       ]
+      }
      },
      {
       "type": "scrollable",
@@ -148,7 +221,19 @@
       "recordedVia": [
        "api/Interactions/batch (view events)"
       ],
-      "narration": true
+      "narration": true,
+      "content": {
+       "text": [
+        "5. BATTERY TYPES",
+        "Operators should be aware of the type of battery installed in their equipment:",
+        "☐ Wet-cell / Lead-acid",
+        "☐ AGM",
+        "☐ Gel",
+        "☐ Lithium-ion",
+        "☐ Other: __________________",
+        "Different battery types have different maintenance and safety requirements. Do not add distilled water to a battery unless it is a serviceable wet-cell battery and you have been trained and authorised to perform this task."
+       ]
+      }
      },
      {
       "type": "scrollable",
@@ -170,7 +255,14 @@
       "recordedVia": [
        "api/Interactions/batch (view events)"
       ],
-      "narration": true
+      "narration": true,
+      "content": {
+       "text": [
+        "GOLDEN RULE",
+        "If you see a leak, unexplained liquid, unusual floor marks or anything abnormal:",
+        "STOP THE MACHINE → ISOLATE IT → REPORT IT → DO NOT CONTINUE OPERATING"
+       ]
+      }
      },
      {
       "type": "speech-bubble",
@@ -188,6 +280,11 @@
       "recordedVia": [
        "api/Interactions/batch (view events)"
       ],
+      "content": {
+       "text": [
+        "By selecting continue and completing this lesson you acknowledge you have understood and agree to the contents."
+       ]
+      },
       "acknowledgement": true
      },
      {
@@ -207,7 +304,13 @@
        "api/lesson-progress",
        "api/slide-progress",
        "api/stars"
-      ]
+      ],
+      "content": {
+       "text": [
+        "That's it!",
+        "Nice work. You've completed this lesson."
+       ]
+      }
      }
     ]
    }
@@ -241,7 +344,13 @@
       "recordedVia": [
        "api/Interactions/batch (view events)"
       ],
-      "narration": true
+      "narration": true,
+      "content": {
+       "text": [
+        "Bendigo Bank - Branch Security and Safety, Arming and Disarming",
+        "The safety of yourself and others lies with you to ensure you are always securing the bank branch when arriving, entering, and exiting."
+       ]
+      }
      },
      {
       "type": "list",
@@ -260,7 +369,18 @@
        "api/Interactions/batch",
        "api/game (scored games)"
       ],
-      "narration": true
+      "narration": true,
+      "content": {
+       "text": [
+        "Securing a Bank Branch",
+        "• Once you have entered the branch you must lock the door from the inside and dis-arm the alarm.",
+        "• Never under any circumstances leave an object or piece of equipment obstructing the entrance unattended to disarm the alarm.",
+        "• Once you have entered the branch you must ensure the door is locked — under no circumstances should you unlock the door or leave the door open whilst you are inside.",
+        "• If you leave the branch for any reason the branch must be secured, including going to your vehicle to get more equipment or leaving to clean the external area.",
+        "• When re-entering on multiple occasions, ensure you bring all required equipment on first entry and clean external areas last — eliminating the need to re-enter.",
+        "• Do not under any circumstances use a chair or piece of equipment to prop any doors open."
+       ]
+      }
      },
      {
       "type": "list",
@@ -279,7 +399,16 @@
        "api/Interactions/batch",
        "api/game (scored games)"
       ],
-      "narration": true
+      "narration": true,
+      "content": {
+       "text": [
+        "Exiting a Bank Branch and Approved Cleaning Times",
+        "• You must re-arm the alarm prior to exiting the branch.",
+        "• Branches must be locked and you must double check the doors are secure upon completion and exiting the branch.",
+        "• Approved cleaning times are:                                    Monday - Friday 6pm-6am Saturday 1pm-11pm",
+        "• You can not attend site outside of these times, failure to comply with this requirement may result in your employment being terminated."
+       ]
+      }
      },
      {
       "type": "multiple-choice-game",
@@ -303,7 +432,12 @@
        "api/game",
        "api/lesson-progress/{id}/attempt"
       ],
-      "questions": 1
+      "questions": 1,
+      "content": {
+       "questions": [
+        "Is it ok to leave a Branch unsecured to get cleaning equipment?"
+       ]
+      }
      },
      {
       "type": "image-gallery",
@@ -325,7 +459,13 @@
       "recordedVia": [
        "api/Interactions/batch (view events)"
       ],
-      "narration": true
+      "narration": true,
+      "content": {
+       "text": [
+        "[image]",
+        "Failure to follow the above processes and procedures may result in immediate termination of employment."
+       ]
+      }
      },
      {
       "type": "list",
@@ -339,7 +479,18 @@
        "api/Interactions/batch",
        "api/game (scored games)"
       ],
-      "narration": true
+      "narration": true,
+      "content": {
+       "text": [
+        "Responsibilities of Key Holders",
+        "• Take measures to protect and safeguard any facility keys",
+        "• Use lanyards, safety chains and hooks to hold keys",
+        "• Keys must not be labeled or identifiable to Bendigo in any way",
+        "• All keys remain the property of the facility",
+        "• Under NO circumstances should anyone who isn't authorised and inducted attend site with you",
+        "• Keys and codes should NEVER be shared or transferred between cleaners"
+       ]
+      }
      },
      {
       "type": "image-gallery",
@@ -361,7 +512,21 @@
       "recordedVia": [
        "api/Interactions/batch (view events)"
       ],
-      "narration": true
+      "narration": true,
+      "content": {
+       "text": [
+        "[image]",
+        "⚠️ Incident Alert --- Keys",
+        "Leaving a key in a door lock, even briefly, creates a serious security and safety risk. It may allow unauthorised access, theft, vandalism, or other security breaches that could place personnel at risk. This is unacceptable and must never occur under any circumstances.",
+        "[image]",
+        "Why Keys Must NEVER Be Left in Door Locks",
+        "Physical security risk: A key left in an exterior lock allows anyone to enter the branch without authorisation.",
+        "Robbery exposure: An unsecured branch is a primary target — criminals actively monitor for unlocked access points.",
+        "Regulatory breach: Banks must maintain controlled access at all times. A breach may trigger an audit, penalty, or licence review.",
+        "Staff safety: An unsecured branch puts any person inside at serious personal risk.",
+        "Insurance implications: Security breaches resulting from negligence (e.g. key left in lock) may void insurance claims for theft or damage."
+       ]
+      }
      },
      {
       "type": "multiple-choice-game",
@@ -385,7 +550,12 @@
        "api/game",
        "api/lesson-progress/{id}/attempt"
       ],
-      "questions": 1
+      "questions": 1,
+      "content": {
+       "questions": [
+        "When should you give your branch key to another cleaner?"
+       ]
+      }
      },
      {
       "type": "multiple-choice-game",
@@ -409,7 +579,12 @@
        "api/game",
        "api/lesson-progress/{id}/attempt"
       ],
-      "questions": 1
+      "questions": 1,
+      "content": {
+       "questions": [
+        "What should you do if you are unable to securely lock the branch when exiting?"
+       ]
+      }
      },
      {
       "type": "exit",
@@ -428,7 +603,13 @@
        "api/lesson-progress",
        "api/slide-progress",
        "api/stars"
-      ]
+      ],
+      "content": {
+       "text": [
+        "Lesson Complete",
+        "You've completed Branch Security and Safety training. Remember: every door locked, every key accounted for, and every procedure followed keeps your branch, your colleagues, and your customers safe."
+       ]
+      }
      }
     ]
    }

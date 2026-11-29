@@ -209,3 +209,24 @@ def test_observed_flows_have_no_answers():
             for st in l["steps"]:
                 assert not ({"answers", "correct", "isCorrect", "correctAnswer"} & set(st))
     assert '"correct"' not in raw and '"answers"' not in raw
+
+
+def test_slide_content_quiz_has_question_only():
+    mw = {"type": "missing-word", "data": {"title": "A false report may lead to dismissal.", "words": ["false", "dismissal", "true"],
+                                            "answer": {"text": "explanation reveals false"}, "game": {}},
+          "metadata": {"questions": [{"question": {"content": "false"}, "answers": [{"content": "false", "correct": True}]},
+                                     {"question": {"content": "dismissal"}, "answers": [{"content": "dismissal", "correct": True}]}]}}
+    st = flows.slide_step(mw)
+    blob = json.dumps(st)
+    assert "dismissal" not in blob and "explanation" not in blob and "____" in blob
+    mc = {"type": "multiple-choice-game", "data": {"title": "<p>Where do syringes go?</p>", "answers": [{"content": "General waste", "correct": True}],
+                                                    "answer": {"text": "General waste because", "correct": "That's correct!"}, "game": {}},
+          "metadata": {"questions": [{"question": {"content": "Where do syringes go?"}, "answers": [{"content": "General waste", "correct": True}]}]}}
+    st = flows.slide_step(mc)
+    assert st["content"] == {"questions": ["Where do syringes go?"]}
+    assert "General waste" not in json.dumps(st)
+
+
+def test_slide_content_reading_full_text():
+    sl = {"type": "list", "data": {"title": "Securing", "list": ["Lock the door", "Arm the alarm"]}}
+    assert flows.slide_step(sl)["content"]["text"] == ["Securing", "• Lock the door", "• Arm the alarm"]
