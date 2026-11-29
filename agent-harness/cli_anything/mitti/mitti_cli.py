@@ -60,6 +60,33 @@ def main():
     cli()
 
 
+# ── run (SIMULATION ONLY) ─────────────────────────────────────────────────
+@cli.command("run")
+@click.option("--all", "all_accounts", is_flag=True, help="Every login on file (otherwise --as / default Abhi).")
+@click.option("--course", "course_filter", help="Only courses whose title contains this text (or a course id).")
+@click.option("--workers", default=4, show_default=True, help="Parallel accounts with --all.")
+def run_cmd(all_accounts, course_filter, workers):
+    """SIMULATION: log in, check every assigned course, and dry-run the remaining slides of incomplete ones.
+
+    Read phase is GET-only under a strict guard; the walkthrough is offline (no HTTP client) and never picks,
+    submits or reveals an answer. There is no live mode."""
+    from concurrent.futures import ThreadPoolExecutor
+    from cli_anything.mitti.core import dryrun, runplan
+
+    def one(login):
+        try:
+            return dryrun.simulate(runplan.collect(MittiClient(login), course_filter))
+        except (AuthError, MittiError) as e:
+            return {"account": login.name, "error": str(e)}
+
+    def go():
+        logins = _logins() if all_accounts else [lg.pick(_logins(), STATE["as"])]
+        with ThreadPoolExecutor(max(1, min(workers, len(logins)))) as ex:
+            reps = list(ex.map(one, logins))
+        o.out(reps if all_accounts else reps[0], lambda d: "\n\n".join((f"=== {r['account']} — could not read: {r['error']}" if r.get("error") else dryrun.render(r)) for r in (d if isinstance(d, list) else [d])))
+    _run(go)
+
+
 # ── status / profile ──────────────────────────────────────────────────────
 @cli.command()
 def status():

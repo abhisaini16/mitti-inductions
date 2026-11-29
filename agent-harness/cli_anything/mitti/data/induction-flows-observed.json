@@ -21,6 +21,7 @@
     },
     "steps": [
      {
+      "slideId": "7699da16-f79e-45dc-9f6e-5a1994ef9b6f",
       "type": "title",
       "template": "Title",
       "what": "Introduce your lesson",
@@ -46,6 +47,7 @@
       }
      },
      {
+      "slideId": "5275f82b-0a07-6c50-9911-4bff4e5f07f7",
       "type": "speech-bubble",
       "template": "Quote",
       "what": "Display a quote",
@@ -69,6 +71,7 @@
       }
      },
      {
+      "slideId": "80c6844c-78da-aab9-35fc-126d7935c454",
       "type": "scrollable",
       "template": "Scrolling text",
       "what": "Display a long amount of content",
@@ -110,6 +113,7 @@
       }
      },
      {
+      "slideId": "c4292706-b314-6b9b-c390-7d5e488ba05e",
       "type": "scrollable",
       "template": "Scrolling text",
       "what": "Display a long amount of content",
@@ -148,6 +152,7 @@
       }
      },
      {
+      "slideId": "7f3c9474-28e1-fafe-1add-865038ce73c2",
       "type": "list",
       "template": "Bulleted list",
       "what": "Display a list of bullet points",
@@ -180,6 +185,7 @@
       }
      },
      {
+      "slideId": "bc29ab4d-41ef-84c7-9d4a-07e2cf97fc0d",
       "type": "list",
       "template": "Bulleted list",
       "what": "Display a list of bullet points",
@@ -211,6 +217,7 @@
       }
      },
      {
+      "slideId": "d1b14d9d-c7e9-9a19-20c1-6f3223e86286",
       "type": "scrollable",
       "template": "Scrolling text",
       "what": "Display a long amount of content",
@@ -245,6 +252,7 @@
       }
      },
      {
+      "slideId": "e4c8546d-6b15-92c8-542e-f6b791ea7ae7",
       "type": "scrollable",
       "template": "Scrolling text",
       "what": "Display a long amount of content",
@@ -274,6 +282,7 @@
       }
      },
      {
+      "slideId": "f694990f-2735-58d1-f776-a631a71fb369",
       "type": "speech-bubble",
       "template": "Quote",
       "what": "Display a quote",
@@ -297,6 +306,7 @@
       "acknowledgement": true
      },
      {
+      "slideId": "9af7e1db-631b-425f-999b-3c0adb9d38a2",
       "type": "exit",
       "template": "Exit Lesson",
       "what": null,
@@ -347,6 +357,7 @@
     },
     "steps": [
      {
+      "slideId": "90ab48f0-63a1-41e1-bad4-e607fc6db76e",
       "type": "title",
       "template": "Title",
       "what": "Introduce your lesson",
@@ -371,6 +382,7 @@
       }
      },
      {
+      "slideId": "7a414e7f-faf1-4b2d-b23f-f8d00c7c2106",
       "type": "list",
       "template": "Bulleted list",
       "what": "Display a list of bullet points",
@@ -401,6 +413,7 @@
       }
      },
      {
+      "slideId": "e75a894c-00b1-4efb-9601-47ea7c958fa2",
       "type": "list",
       "template": "Bulleted list",
       "what": "Display a list of bullet points",
@@ -429,6 +442,7 @@
       }
      },
      {
+      "slideId": "080f47e9-6f3e-4d9a-b6f9-0ab8a3a6ef3d",
       "type": "multiple-choice-game",
       "template": "Multiple Choice",
       "what": "Select the correct answer(s)",
@@ -483,6 +497,7 @@
       }
      },
      {
+      "slideId": "ee055656-cf5c-459b-978d-c436da050972",
       "type": "image-gallery",
       "template": "Horizontal series",
       "what": "Swipe through a gallery of images",
@@ -511,6 +526,7 @@
       }
      },
      {
+      "slideId": "82c9f1bf-86f6-48f6-bb7a-ce2ee4217735",
       "type": "list",
       "template": "Bulleted list",
       "what": "Display a list of bullet points",
@@ -536,6 +552,7 @@
       }
      },
      {
+      "slideId": "6927eb7f-3ca7-4fff-801d-74b62e815920",
       "type": "image-gallery",
       "template": "Horizontal series",
       "what": "Swipe through a gallery of images",
@@ -572,6 +589,7 @@
       }
      },
      {
+      "slideId": "42436903-acc3-44ae-b293-d4875d3ff143",
       "type": "multiple-choice-game",
       "template": "Multiple Choice",
       "what": "Select the correct answer(s)",
@@ -627,6 +645,7 @@
       }
      },
      {
+      "slideId": "61bd3deb-730c-4547-87e1-c0b4b8ff9ae4",
       "type": "multiple-choice-game",
       "template": "Multiple Choice",
       "what": "Select the correct answer(s)",
@@ -682,6 +701,7 @@
       }
      },
      {
+      "slideId": "7c833c6b-5ad7-4beb-b5fe-45e9b7210857",
       "type": "exit",
       "template": "Exit Lesson",
       "what": null,

@@ -273,6 +273,7 @@ def slide_step(slide: dict) -> dict:
         controls.append({"label": "Back", "role": "go to previous step"})
     qs = (slide.get("metadata") or {}).get("questions") or (slide.get("data") or {}).get("questions") or []
     step = {
+        "slideId": slide.get("id"),
         "type": slide.get("type"),
         "template": slide.get("templateName"),
         "what": slide.get("templateDescription") or None,

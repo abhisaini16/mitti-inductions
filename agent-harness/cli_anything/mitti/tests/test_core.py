@@ -272,3 +272,98 @@ def test_observed_file_no_correctness():
     import os
     if os.path.exists(flows.OBSERVED_FILE):
         _no_correctness(json.load(open(flows.OBSERVED_FILE, encoding="utf-8")))
+
+
+# ── mitti run: SIMULATION ONLY ───────────────────────────────────────────
+class _Resp:
+    def __init__(self, data, status=200):
+        self.status_code = status
+        self._data = data
+        self.content = json.dumps(data).encode()
+        self.text = self.content.decode()
+        self.headers = {}
+
+    def json(self):
+        return self._data
+
+
+class _RecordingHTTP:
+    """Fake requests.Session that records every request the CLI makes during `mitti run`."""
+    def __init__(self):
+        self.headers = {}
+        self.calls = []
+        cid, lid = "c1", "l1"
+        slides = [
+            {"id": "s1", "type": "title", "templateName": "Title", "data": {"title": "Battery", "buttonText": "Ok, let's go!"}},
+            {"id": "s2", "type": "scrollable", "templateName": "Scrolling text", "data": {"title": "Pre-use", "content": "Check the cord", "prompt": "Scroll to see more", "doneText": "Continue"}},
+            {"id": "s3", "type": "multiple-choice-game", "templateName": "Multiple Choice", "data": {"title": "Is it ok?", "prompt": "Select the correct answer", "doneText": "Continue", "selectable": 1, "randomize": True,
+                                                                                                 "answers": [{"content": "Yes", "correct": False}, {"content": "No", "correct": True}], "answer": {"text": "SECRET-EXPLANATION", "correct": "That's correct!", "incorrect": "Not quite..."}, "game": {}},
+             "metadata": {"questions": [{"question": {"content": "Is it ok?"}, "answers": [{"content": "No", "correct": True}]}]}},
+            {"id": "s4", "type": "exit", "templateName": "Exit Lesson", "data": {"title": "That's it!", "buttonText": "Exit Lesson"}},
+        ]
+        self.routes = {
+            "course-collections/sync": {"items": [{"title": "Col", "courses": [{"courseId": cid, "title": "BATTERY-OPERATED EQUIPMENT", "lessons": [1], "dueBy": {"date": "2026-11-05T00:00:00Z"}}]}]},
+            "courseprogress/sync": {"items": [{"courseId": cid, "completed": False, "percentageCompleted": 0.0}]},
+            f"course/{cid}/lessons": [{"lessonId": lid, "title": "Battery lesson", "lessonType": "Lesson"}],
+            "lessons/sync": {"items": [{"isScoringEnabled": False, "features": {}, "configuration": {"slides": slides}}]},
+            "lesson-progress/attempts": {lid: {"attemptId": "a", "slides": ["s1"]}},
+            "lesson-progress": [{"lessonId": lid, "opened": True, "completed": False}],
+        }
+
+    def post(self, url, **kw):
+        self.calls.append(("POST", url))
+        return _Resp({"access_token": "tok_fake_123456"})
+
+    def request(self, method, url, **kw):
+        self.calls.append((method.upper(), url))
+        path = url.split("/hippo/api/")[-1]
+        for k in sorted(self.routes, key=len, reverse=True):
+            if path == k or path.endswith(k):
+                return _Resp(self.routes[k])
+        return _Resp({}, 404)
+
+
+def test_mitti_run_makes_no_writes(logins_file, monkeypatch, tmp_path):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    http = _RecordingHTTP()
+    monkeypatch.setattr(mitti_cli, "MittiClient", lambda login: cl.MittiClient(login, http=http, use_cache=False))
+    r = CliRunner().invoke(mitti_cli.cli, ["--as", "Shikha", "run"])
+    assert r.exit_code == 0, r.output
+    # every request: GET, except the one login POST to /auth
+    non_get = [(m, u) for m, u in http.calls if m != "GET"]
+    assert non_get == [("POST", "https://api.safetyculture.io/auth")], non_get
+    assert not any("Interactions" in u or "slide-progress" in u or "/game" in u or "/attempt" == u[-8:] or "stars" in u for _, u in http.calls)
+    out = r.output
+    assert "SIMULATION" in out and "resume at slide 2 of 4" in out
+    assert "would: select an answer → submit → feedback → 'Continue'" in out
+    assert "would: Exit Lesson" in out and "writes: 0" in out
+    assert "SECRET-EXPLANATION" not in out and "correct" not in out.replace("Select the correct answer", "")
+    assert "Sup3rSecret" not in out and "tok_fake" not in out
+    rj = CliRunner().invoke(mitti_cli.cli, ["--json", "--as", "Shikha", "run"])
+    _no_correctness(json.loads(rj.output))
+
+
+def test_dryrun_engine_has_no_network():
+    import inspect
+    from cli_anything.mitti.core import dryrun
+    src = inspect.getsource(dryrun)
+    for bad in ("import requests", "MittiClient", "import socket", "urllib", "http.client", "core.client", "core import client"):
+        assert bad not in src, bad
+    assert not any(getattr(v, "__name__", "") in ("requests", "socket") for v in vars(dryrun).values())
+
+
+def test_strict_mode_blocks_every_write():
+    with guard.strict_read_only():
+        for m, u in [("POST", "https://app.mitti.com/api/v2/passwordreset"), ("POST", "https://api.safetyculture.io/users/search"),
+                     ("POST", H + "Interactions/batch"), ("POST", H + "lesson-progress/l1/attempt"), ("POST", H + "slide-progress"),
+                     ("POST", H + "game"), ("POST", H + "stars"), ("PUT", H + "lesson-progress")]:
+            with pytest.raises(guard.ReadOnlyError):
+                guard.allow(m, u)
+        guard.allow("GET", H + "lesson-progress")
+        guard.allow("POST", "https://api.safetyculture.io/auth")
+    guard.allow("POST", "https://app.mitti.com/api/v2/passwordreset")  # normal mode unchanged
+
+
+def test_run_has_no_live_flag():
+    names = {p.name for p in mitti_cli.run_cmd.params}
+    assert names == {"all_accounts", "course_filter", "workers"}

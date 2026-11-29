@@ -16,10 +16,36 @@ class ReadOnlyError(PermissionError):
     pass
 
 
+# Strict mode (used by `mitti run`): only GET/HEAD, the login POST and read-named RPCs. Even the password-reset
+# POST and the users/search POST are refused while it is on. It cannot be switched off from the CLI.
+STRICT = False
+
+
+class strict_read_only:
+    def __enter__(self):
+        global STRICT
+        self._prev, STRICT = STRICT, True
+        return self
+
+    def __exit__(self, *exc):
+        global STRICT
+        STRICT = self._prev
+        return False
+
+
 def allow(method: str, url: str, rpc: str | None = None, internal: bool = False) -> None:
     """internal=True lets the CLI's own code call token-minting getters (e.g. the notifications feed token),
     which are never exposed through `mitti rpc` and whose results are never printed."""
     m = method.upper()
+    if STRICT:
+        base = url.split("?")[0]
+        if rpc is not None:
+            if READ_RPC.match(rpc) and not RPC_DENY.search(rpc.split("/", 1)[1]):
+                return
+            raise ReadOnlyError(f"{rpc} refused: strict read-only mode (mitti run).")
+        if m in ("GET", "HEAD") or (m == "POST" and base in ("https://api.safetyculture.io/auth", "https://api.mitti.com/auth")):
+            return
+        raise ReadOnlyError(f"{m} {base} refused: strict read-only mode (mitti run).")
     if rpc is not None:
         if not READ_RPC.match(rpc) or (not internal and RPC_DENY.search(rpc.split("/", 1)[1])):
             raise ReadOnlyError(f"{rpc} is not a read-only method; the mitti CLI won't call it.")

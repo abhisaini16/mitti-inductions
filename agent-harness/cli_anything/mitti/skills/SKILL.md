@@ -29,6 +29,7 @@ Default account is Abhi; `--as <name|email>` picks another login from the `mitti
 | `org info/groups/sites/users`, `actions [--mine]`, `templates`, `inspections`, `schedules`, `analytics` | Org-wide reads |
 | `get <path> [--api hippo/public/app]`, `rpc <s12 method> [--field N=V] [--me N]` | Raw read escape hatches (guarded) |
 | `endpoints` | Where the endpoint map lives |
+| `run [--all] [--course TYPE]` | **Simulation only.** Logs in (GET-only, strict guard), checks every assigned course (done / not started / part-way from lesson-progress + current attempt), and prints an offline walkthrough of the remaining slides: `would: <action> — button '<label>'`, quiz question + options + `would: select an answer → submit → feedback → 'Continue'` (no answer chosen), `would: Exit Lesson`, and a summary (lessons/slides/quizzes/minutes). Zero writes; no live mode exists. |
 | `reset-password <who> --dry-run/--yes` | Ask Mitti to email a reset link (only write; never test on a real cleaner) |
 
 ## Rules for agents

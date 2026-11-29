@@ -48,6 +48,8 @@ mitti inductions who "JLL INDUCTION" --owed
 mitti inductions flow --all --markdown > ../docs/induction-flows.md
 mitti accounts check          # which logins work (~10 s for 30)
 mitti reset-password Shikha --dry-run   # preview; --yes really emails the cleaner
+mitti --as "Shikha Saini" run           # SIMULATION: what's left and how it would be clicked through (no writes)
+mitti run --all --course battery        # same, every login, one course type
 ```
 Logins: `gcloud secrets versions access latest --secret=mitti-logins --project=cbr-automation-510513` is read
 automatically when gcloud is on PATH.
@@ -55,3 +57,13 @@ automatically when gcloud is on PATH.
 ## Phase 5 — limits found (learner role)
 Training admin (`/training/manage`) denied; `/feed/issues` and `/feed/assets` 403; slide metadata 403 for courses not
 assigned to the caller (23 of 33 induction types → structure-only flow docs; BATTERY-OPERATED EQUIPMENT and Bendigo Bank were read via `--as` a cleaner who has them assigned and recorded with `inductions flow … --record`); inspections/schedules/attendance empty.
+
+## `mitti run` — simulation only
+- Read phase (`core/runplan.py`) runs inside `guard.strict_read_only()`: only GET/HEAD, the login POST and read RPCs
+  pass; even the password-reset POST is refused. Reads: course-collections/sync, courseprogress/sync,
+  course/{id}/lessons, lessons/sync, `GET lesson-progress?lessonIds[n]=` (per-lesson opened/completed) and
+  `GET lesson-progress/attempts?lessonIds[n]=` (slide ids of the unfinished attempt → resume position).
+- Walkthrough (`core/dryrun.py`) has no HTTP client and imports nothing that can reach the network; it works only on
+  the read-phase data, never chooses or reveals an answer, and there is no flag that makes it live.
+- `tests/test_core.py::test_mitti_run_makes_no_writes` drives `mitti run` through a recording fake session and asserts
+  the only non-GET request is the login POST.
