@@ -140,8 +140,8 @@ Downloads that are reads but not wrapped: `HIPPO/briefcase-document/{id}/downloa
 
 - **Training admin** (`/training/manage/*`): "you don't have access" — no course editing, reports, or other users' progress.
 - **Public feeds `issues` and `assets`**: 403.
-- **Slide-level metadata for courses not assigned to Abhi** (`lessons/sync` 403): 25 of the 33 induction types show
-  structure only (lesson list + slide kinds from the 2026-11-18 snapshot), marked "not observed" per slide.
+- **Slide-level metadata for courses not assigned to Abhi** (`lessons/sync` 403): 23 of the 33 induction types show
+  structure only (lesson list + slide kinds from the 2026-11-18 snapshot), marked "not observed" per slide. Exception: BATTERY-OPERATED EQUIPMENT and Bendigo Bank were read on 2026-11-30 via one assigned cleaner login each (GET metadata only) and are fully mapped; 23 remain structure-only.
 - Inspections, schedules, attendance, companies, uploaded documents: reachable but empty for Abhi.
 - Admin pages (/users, /groups, /sites, /permissions, /integrations, /credentials): render empty for a cleaner; the
   public feeds above give the same directory data read-only.

@@ -54,4 +54,4 @@ automatically when gcloud is on PATH.
 
 ## Phase 5 — limits found (learner role)
 Training admin (`/training/manage`) denied; `/feed/issues` and `/feed/assets` 403; slide metadata 403 for courses not
-assigned to the caller (25 of 33 induction types → structure-only flow docs); inspections/schedules/attendance empty.
+assigned to the caller (23 of 33 induction types → structure-only flow docs; BATTERY-OPERATED EQUIPMENT and Bendigo Bank were read via `--as` a cleaner who has them assigned and recorded with `inductions flow … --record`); inspections/schedules/attendance empty.

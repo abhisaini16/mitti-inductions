@@ -246,7 +246,8 @@ def inductions_who(type_query, owed, only_done, source):
 @click.argument("type_query", metavar="TYPE", default="")
 @click.option("--all", "all_types", is_flag=True, help="Every induction type.")
 @click.option("--markdown", is_flag=True, help="Markdown (for docs/induction-flows.md).")
-def inductions_flow(type_query, all_types, markdown):
+@click.option("--record", is_flag=True, help="Save a full flow read via --as <cleaner who has it assigned> into the package data, so later runs as Abhi show it.")
+def inductions_flow(type_query, all_types, markdown, record):
     """Documented completion steps for an induction (from read-only metadata; nothing is started)."""
     def go():
         c = _client()
@@ -268,6 +269,10 @@ def inductions_flow(type_query, all_types, markdown):
                 raise LookupError(f'"{type_query}" matches {len(hits)} types' + (": " + "; ".join(h[1] for h in hits[:10]) if hits else ""))
             targets = hits
         fl = [flows.course_flow(c, cid, title, lib) for cid, title in targets]
+        if record:
+            for f in fl:
+                if f["coverage"].startswith("full (every lesson's slides from live metadata)"):
+                    flows.record_observed(f)
         if markdown:
             print("\n".join(flows.flow_markdown(f) for f in fl))
             return

@@ -195,3 +195,17 @@ def test_cli_status_json(logins_file, monkeypatch):
     d = json.loads(r.output)
     assert d["overdue"] == ["Code of Conduct 2026"] and d["headsUps"] == 2
     assert FAKE_PW not in r.output and "should-vanish" not in r.output
+
+
+def test_observed_flows_have_no_answers():
+    import os
+    p = flows.OBSERVED_FILE
+    if not os.path.exists(p):
+        pytest.skip("no recorded flows")
+    raw = open(p, encoding="utf-8").read()
+    data = json.loads(raw)
+    for v in data.values():
+        for l in v["lessons"]:
+            for st in l["steps"]:
+                assert not ({"answers", "correct", "isCorrect", "correctAnswer"} & set(st))
+    assert '"correct"' not in raw and '"answers"' not in raw

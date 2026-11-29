@@ -1,0 +1,437 @@
+{
+ "6a94f20eaf4f72de581c2f1e": {
+  "title": "BATTERY-OPERATED EQUIPMENT",
+  "observedAs": "Chencho Pelzom",
+  "observedAt": "2026-11-30",
+  "lessons": [
+   {
+    "lessonId": "6a94f2105e735312712a0c68",
+    "title": "BATTERY-OPERATED EQUIPMENT",
+    "type": "Lesson",
+    "scoring": false,
+    "containsSurvey": false,
+    "steps": [
+     {
+      "type": "title",
+      "template": "Title",
+      "what": "Introduce your lesson",
+      "kind": "reading",
+      "title": "BATTERY-OPERATED EQUIPMENT",
+      "controls": [
+       {
+        "label": "Ok, let's go!",
+        "role": "button"
+       }
+      ],
+      "learnerAction": "Read / swipe through content, then tap the continue control",
+      "recordedVia": [
+       "api/Interactions/batch (view events)"
+      ],
+      "narration": true
+     },
+     {
+      "type": "speech-bubble",
+      "template": "Quote",
+      "what": "Display a quote",
+      "kind": "reading",
+      "title": "To ensure all battery-operated cleaning equipment is inspected before and after each use …",
+      "controls": [
+       {
+        "label": "Continue",
+        "role": "done button"
+       }
+      ],
+      "learnerAction": "Read / swipe through content, then tap the continue control",
+      "recordedVia": [
+       "api/Interactions/batch (view events)"
+      ]
+     },
+     {
+      "type": "scrollable",
+      "template": "Scrolling text",
+      "what": "Display a long amount of content",
+      "kind": "reading",
+      "title": "1. PRE-USE CHECK – BEFORE OPERATING",
+      "controls": [
+       {
+        "label": "Scroll to see more",
+        "role": "instruction"
+       },
+       {
+        "label": "Continue",
+        "role": "done button"
+       }
+      ],
+      "learnerAction": "Read / swipe through content, then tap the continue control",
+      "recordedVia": [
+       "api/Interactions/batch (view events)"
+      ],
+      "narration": true
+     },
+     {
+      "type": "scrollable",
+      "template": "Scrolling text",
+      "what": "Display a long amount of content",
+      "kind": "reading",
+      "title": "2. DURING OPERATION",
+      "controls": [
+       {
+        "label": "Scroll to see more",
+        "role": "instruction"
+       },
+       {
+        "label": "Continue",
+        "role": "done button"
+       }
+      ],
+      "learnerAction": "Read / swipe through content, then tap the continue control",
+      "recordedVia": [
+       "api/Interactions/batch (view events)"
+      ],
+      "narration": true
+     },
+     {
+      "type": "list",
+      "template": "Bulleted list",
+      "what": "Display a list of bullet points",
+      "kind": "interactive",
+      "title": "3. POST-USE CHECK – AFTER EVERY USE Once cleaning is completed:",
+      "controls": [
+       {
+        "label": "Continue",
+        "role": "done button"
+       }
+      ],
+      "learnerAction": "Interact (drag, reveal, compare, categorise) until the slide unlocks, then continue",
+      "recordedVia": [
+       "api/Interactions/batch",
+       "api/game (scored games)"
+      ],
+      "narration": true
+     },
+     {
+      "type": "list",
+      "template": "Bulleted list",
+      "what": "Display a list of bullet points",
+      "kind": "interactive",
+      "title": "4. CHARGING",
+      "controls": [
+       {
+        "label": "Continue",
+        "role": "done button"
+       }
+      ],
+      "learnerAction": "Interact (drag, reveal, compare, categorise) until the slide unlocks, then continue",
+      "recordedVia": [
+       "api/Interactions/batch",
+       "api/game (scored games)"
+      ],
+      "narration": true
+     },
+     {
+      "type": "scrollable",
+      "template": "Scrolling text",
+      "what": "Display a long amount of content",
+      "kind": "reading",
+      "title": "5. BATTERY TYPES",
+      "controls": [
+       {
+        "label": "Scroll to see more",
+        "role": "instruction"
+       },
+       {
+        "label": "Continue",
+        "role": "done button"
+       }
+      ],
+      "learnerAction": "Read / swipe through content, then tap the continue control",
+      "recordedVia": [
+       "api/Interactions/batch (view events)"
+      ],
+      "narration": true
+     },
+     {
+      "type": "scrollable",
+      "template": "Scrolling text",
+      "what": "Display a long amount of content",
+      "kind": "reading",
+      "title": "GOLDEN RULE",
+      "controls": [
+       {
+        "label": "Scroll to see more",
+        "role": "instruction"
+       },
+       {
+        "label": "Continue",
+        "role": "done button"
+       }
+      ],
+      "learnerAction": "Read / swipe through content, then tap the continue control",
+      "recordedVia": [
+       "api/Interactions/batch (view events)"
+      ],
+      "narration": true
+     },
+     {
+      "type": "speech-bubble",
+      "template": "Quote",
+      "what": "Display a quote",
+      "kind": "reading",
+      "title": "By selecting continue and completing this lesson you acknowledge you have understood and …",
+      "controls": [
+       {
+        "label": "Continue",
+        "role": "done button"
+       }
+      ],
+      "learnerAction": "Read / swipe through content, then tap the continue control",
+      "recordedVia": [
+       "api/Interactions/batch (view events)"
+      ],
+      "acknowledgement": true
+     },
+     {
+      "type": "exit",
+      "template": "Exit Lesson",
+      "what": null,
+      "kind": "exit",
+      "title": "That's it!",
+      "controls": [
+       {
+        "label": "Exit Lesson",
+        "role": "button"
+       }
+      ],
+      "learnerAction": "Lesson end screen: tap the finish button to close the lesson",
+      "recordedVia": [
+       "api/lesson-progress",
+       "api/slide-progress",
+       "api/stars"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "6a8d37a8c358a25ee2196387": {
+  "title": "Bendigo Bank - Branch Security and Safety, Arming and Disarming",
+  "observedAs": "Rinzin Wangmo",
+  "observedAt": "2026-11-30",
+  "lessons": [
+   {
+    "lessonId": "6a8d37a8c358a25ee2196388",
+    "title": "Branch Security and Safety, Arming and Disarming ",
+    "type": "Lesson",
+    "scoring": false,
+    "containsSurvey": false,
+    "steps": [
+     {
+      "type": "title",
+      "template": "Title",
+      "what": "Introduce your lesson",
+      "kind": "reading",
+      "title": "Bendigo Bank - Branch Security and Safety, Arming and Disarming",
+      "controls": [
+       {
+        "label": "Ok, let's go!",
+        "role": "button"
+       }
+      ],
+      "learnerAction": "Read / swipe through content, then tap the continue control",
+      "recordedVia": [
+       "api/Interactions/batch (view events)"
+      ],
+      "narration": true
+     },
+     {
+      "type": "list",
+      "template": "Bulleted list",
+      "what": "Display a list of bullet points",
+      "kind": "interactive",
+      "title": "Securing a Bank Branch",
+      "controls": [
+       {
+        "label": "Continue",
+        "role": "done button"
+       }
+      ],
+      "learnerAction": "Interact (drag, reveal, compare, categorise) until the slide unlocks, then continue",
+      "recordedVia": [
+       "api/Interactions/batch",
+       "api/game (scored games)"
+      ],
+      "narration": true
+     },
+     {
+      "type": "list",
+      "template": "Bulleted list",
+      "what": "Display a list of bullet points",
+      "kind": "interactive",
+      "title": "Exiting a Bank Branch and Approved Cleaning Times",
+      "controls": [
+       {
+        "label": "Continue",
+        "role": "done button"
+       }
+      ],
+      "learnerAction": "Interact (drag, reveal, compare, categorise) until the slide unlocks, then continue",
+      "recordedVia": [
+       "api/Interactions/batch",
+       "api/game (scored games)"
+      ],
+      "narration": true
+     },
+     {
+      "type": "multiple-choice-game",
+      "template": "Multiple Choice",
+      "what": "Select the correct answer(s)",
+      "kind": "quiz",
+      "title": "Is it ok to leave a Branch unsecured to get cleaning equipment?",
+      "controls": [
+       {
+        "label": "Select the correct answer",
+        "role": "instruction"
+       },
+       {
+        "label": "Continue",
+        "role": "done button"
+       }
+      ],
+      "learnerAction": "Answer question(s); the player scores the attempt (answers are not documented here)",
+      "recordedVia": [
+       "api/Interactions/batch",
+       "api/game",
+       "api/lesson-progress/{id}/attempt"
+      ],
+      "questions": 1
+     },
+     {
+      "type": "image-gallery",
+      "template": "Horizontal series",
+      "what": "Swipe through a gallery of images",
+      "kind": "reading",
+      "title": "Failure to follow the above processes and procedures may result in immediate termination …",
+      "controls": [
+       {
+        "label": "Swipe to continue",
+        "role": "instruction"
+       },
+       {
+        "label": "Continue",
+        "role": "done button"
+       }
+      ],
+      "learnerAction": "Read / swipe through content, then tap the continue control",
+      "recordedVia": [
+       "api/Interactions/batch (view events)"
+      ],
+      "narration": true
+     },
+     {
+      "type": "list",
+      "template": "Bulleted list",
+      "what": "Display a list of bullet points",
+      "kind": "interactive",
+      "title": "Responsibilities of Key Holders",
+      "controls": [],
+      "learnerAction": "Interact (drag, reveal, compare, categorise) until the slide unlocks, then continue",
+      "recordedVia": [
+       "api/Interactions/batch",
+       "api/game (scored games)"
+      ],
+      "narration": true
+     },
+     {
+      "type": "image-gallery",
+      "template": "Horizontal series",
+      "what": "Swipe through a gallery of images",
+      "kind": "reading",
+      "title": "⚠️ Incident Alert --- Keys Leaving a key in a door lock, even briefly, creates a serious …",
+      "controls": [
+       {
+        "label": "Swipe to continue",
+        "role": "instruction"
+       },
+       {
+        "label": "Continue",
+        "role": "done button"
+       }
+      ],
+      "learnerAction": "Read / swipe through content, then tap the continue control",
+      "recordedVia": [
+       "api/Interactions/batch (view events)"
+      ],
+      "narration": true
+     },
+     {
+      "type": "multiple-choice-game",
+      "template": "Multiple Choice",
+      "what": "Select the correct answer(s)",
+      "kind": "quiz",
+      "title": "When should you give your branch key to another cleaner?",
+      "controls": [
+       {
+        "label": "Select the correct answer",
+        "role": "instruction"
+       },
+       {
+        "label": "Continue",
+        "role": "done button"
+       }
+      ],
+      "learnerAction": "Answer question(s); the player scores the attempt (answers are not documented here)",
+      "recordedVia": [
+       "api/Interactions/batch",
+       "api/game",
+       "api/lesson-progress/{id}/attempt"
+      ],
+      "questions": 1
+     },
+     {
+      "type": "multiple-choice-game",
+      "template": "Multiple Choice",
+      "what": "Select the correct answer(s)",
+      "kind": "quiz",
+      "title": "What should you do if you are unable to securely lock the branch when exiting?",
+      "controls": [
+       {
+        "label": "Select the correct answer",
+        "role": "instruction"
+       },
+       {
+        "label": "Continue",
+        "role": "done button"
+       }
+      ],
+      "learnerAction": "Answer question(s); the player scores the attempt (answers are not documented here)",
+      "recordedVia": [
+       "api/Interactions/batch",
+       "api/game",
+       "api/lesson-progress/{id}/attempt"
+      ],
+      "questions": 1
+     },
+     {
+      "type": "exit",
+      "template": "Exit Lesson",
+      "what": null,
+      "kind": "exit",
+      "title": "Lesson Complete",
+      "controls": [
+       {
+        "label": "Exit Lesson",
+        "role": "button"
+       }
+      ],
+      "learnerAction": "Lesson end screen: tap the finish button to close the lesson",
+      "recordedVia": [
+       "api/lesson-progress",
+       "api/slide-progress",
+       "api/stars"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

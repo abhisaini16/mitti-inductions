@@ -106,6 +106,29 @@ def _snapshot() -> dict:
         return {"inductions": []}
 
 
+OBSERVED_FILE = os.path.join(_HERE, "data", "induction-flows-observed.json")
+
+
+def _observed() -> dict:
+    try:
+        with open(OBSERVED_FILE, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
+
+
+def record_observed(flow: dict) -> None:
+    """Keep a fully observed flow (metadata only, no answers) so `--all` as Abhi can show it later."""
+    if not flow.get("coverage", "").startswith("full"):
+        raise ValueError("only full (live) flows are recorded")
+    import datetime as _dt
+    data = _observed()
+    data[flow["courseId"]] = {"title": flow.get("title"), "observedAs": flow.get("account"), "observedAt": _dt.date.today().isoformat(),
+                              "lessons": [{k: v for k, v in l.items() if k in ("lessonId", "title", "type", "scoring", "containsSurvey", "steps")} for l in flow["lessons"]]}
+    with open(OBSERVED_FILE, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, indent=1, ensure_ascii=False)
+
+
 def course_flow(c: MittiClient, course_id: str, title: str | None = None, library: dict | None = None, assigned: bool | None = None) -> dict:
     lib = (library or {}).get(course_id, {})
     flow: dict[str, Any] = {"courseId": course_id, "title": title or lib.get("title"), "account": c.login.name, "rules": {k: lib.get(k) for k in ("isMandatory", "isRecurring", "dueBy", "status") if k in lib}, "lessons": [], "coverage": "not observed"}
@@ -115,6 +138,8 @@ def course_flow(c: MittiClient, course_id: str, title: str | None = None, librar
         lessons = []
     snap = next((i for i in _snapshot().get("inductions", []) if i["courseId"] == course_id), None)
     observed = 0
+    rec = _observed().get(course_id) or {}
+    rec_lessons = {x.get("lessonId"): x for x in rec.get("lessons", [])}
     for l in lessons:
         entry: dict[str, Any] = {"lessonId": l.get("lessonId"), "title": l.get("title"), "type": l.get("lessonType")}
         try:
@@ -125,6 +150,10 @@ def course_flow(c: MittiClient, course_id: str, title: str | None = None, librar
         if item:
             slides = sorted((item.get("configuration") or {}).get("slides") or [], key=lambda s: s.get("displayIndex") or 0)
             entry.update({"source": "live lesson metadata", "scoring": item.get("isScoringEnabled"), "containsSurvey": item.get("doesContainSurvey"), "steps": [slide_step(s) for s in slides]})
+            observed += 1
+        elif rec_lessons.get(l.get("lessonId"), {}).get("steps"):
+            r = rec_lessons[l.get("lessonId")]
+            entry.update({"source": f"live lesson metadata read as {rec.get('observedAs')} on {rec.get('observedAt')} (course assigned to that login)", "scoring": r.get("scoring"), "containsSurvey": r.get("containsSurvey"), "steps": r["steps"]})
             observed += 1
         else:
             sl = next((x for x in (snap or {}).get("lessons", []) if x.get("id") == l.get("lessonId")), None)
@@ -137,7 +166,7 @@ def course_flow(c: MittiClient, course_id: str, title: str | None = None, librar
         flow["lessons"] = [{"lessonId": x.get("id"), "title": x.get("title"), "source": "structure snapshot (slide kinds only)", "slideCount": x.get("slideCount"), "kinds": x.get("kinds")} for x in snap.get("lessons", [])]
     total = len(flow["lessons"])
     snapped = sum(1 for x in flow["lessons"] if str(x.get("source", "")).startswith("structure"))
-    flow["coverage"] = "full (every lesson's slides from live metadata)" if total and observed == total else (f"partial: {observed}/{total} lessons live, {snapped} from snapshot kinds" if total and observed else ("structure only: slide kinds from 2026-11-18 snapshot; per-slide controls not observed (course not assigned to Abhi)" if snapped else "not observed"))
+    flow["coverage"] = ("full (every lesson's slides from live metadata" + (f"; read as {rec.get('observedAs')} {rec.get('observedAt')})" if any(str(x.get("source", "")).startswith("live lesson metadata read as") for x in flow["lessons"]) else ")")) if total and observed == total else (f"partial: {observed}/{total} lessons live, {snapped} from snapshot kinds" if total and observed else ("structure only: slide kinds from 2026-11-18 snapshot; per-slide controls not observed (course not assigned to Abhi)" if snapped else "not observed"))
     flow["completion"] = {
         "end": "After the last lesson's exit screen the course completes when the required lessons are done" + (f" (pass mark {lib.get('percentageRequired')}%)" if lib.get("percentageRequired") else ""),
         "certificate": "Certificate issued on completion (download: GET api/user-course-certificates/{id}/download-link)",

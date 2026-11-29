@@ -405,15 +405,24 @@
 ### BATTERY-OPERATED EQUIPMENT
 
 - Course ID: `6a94f20eaf4f72de581c2f1e`
-- Coverage: **structure only: slide kinds from 2026-11-18 snapshot; per-slide controls not observed (course not assigned to Abhi)**
+- Coverage: **full (every lesson's slides from live metadata; read as Chencho Pelzom 2026-11-30)**
 - Rules: isMandatory=True, isRecurring=False, dueBy={'type': 'relative', 'days': 30}, status=Published
 
-**Lesson 1: BATTERY-OPERATED EQUIPMENT** — structure snapshot 2026-11-18 (slide kinds only)
-- 10 slides: reading 7, interactive 2, exit 1 (per-slide controls not observed)
+**Lesson 1: BATTERY-OPERATED EQUIPMENT** — live lesson metadata read as Chencho Pelzom on 2026-11-30 (course assigned to that login)
+1. `title` (Title) — reading. BATTERY-OPERATED EQUIPMENT · controls: button: "Ok, let's go!" · records via api/Interactions/batch (view events)
+2. `speech-bubble` (Quote) — reading. To ensure all battery-operated cleaning equipment is inspected before and after each use … · controls: done button: "Continue" · records via api/Interactions/batch (view events)
+3. `scrollable` (Scrolling text) — reading. 1. PRE-USE CHECK – BEFORE OPERATING · controls: instruction: "Scroll to see more"; done button: "Continue" · records via api/Interactions/batch (view events)
+4. `scrollable` (Scrolling text) — reading. 2. DURING OPERATION · controls: instruction: "Scroll to see more"; done button: "Continue" · records via api/Interactions/batch (view events)
+5. `list` (Bulleted list) — interactive. 3. POST-USE CHECK – AFTER EVERY USE Once cleaning is completed: · controls: done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
+6. `list` (Bulleted list) — interactive. 4. CHARGING · controls: done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
+7. `scrollable` (Scrolling text) — reading. 5. BATTERY TYPES · controls: instruction: "Scroll to see more"; done button: "Continue" · records via api/Interactions/batch (view events)
+8. `scrollable` (Scrolling text) — reading. GOLDEN RULE · controls: instruction: "Scroll to see more"; done button: "Continue" · records via api/Interactions/batch (view events)
+9. `speech-bubble` (Quote) — reading · ACKNOWLEDGEMENT. By selecting continue and completing this lesson you acknowledge you have understood and … · controls: done button: "Continue" · records via api/Interactions/batch (view events)
+10. `exit` (Exit Lesson) — exit. That's it! · controls: button: "Exit Lesson" · records via api/lesson-progress, api/slide-progress, api/stars
 
 - End: After the last lesson's exit screen the course completes when the required lessons are done (pass mark 100%)
 - Videos: 0 · Quiz slides: 0
-- Acknowledgement: not observed
+- Acknowledgement: Acknowledgement wording on: By selecting continue and completing this lesson you acknowledge you have understood and …
 - Certificate: Certificate issued on completion (download: GET api/user-course-certificates/{id}/download-link)
 
 ### Bathroom and Shower Cleaning
@@ -453,15 +462,24 @@
 ### Bendigo Bank - Branch Security and Safety, Arming and Disarming
 
 - Course ID: `6a8d37a8c358a25ee2196387`
-- Coverage: **structure only: slide kinds from 2026-11-18 snapshot; per-slide controls not observed (course not assigned to Abhi)**
+- Coverage: **full (every lesson's slides from live metadata; read as Rinzin Wangmo 2026-11-30)**
 - Rules: isMandatory=True, isRecurring=False, dueBy={'type': 'relative', 'days': 30}, status=Published
 
-**Lesson 1: Branch Security and Safety, Arming and Disarming ** — structure snapshot 2026-11-18 (slide kinds only)
-- 10 slides: reading 3, interactive 3, quiz 3, exit 1 (per-slide controls not observed)
+**Lesson 1: Branch Security and Safety, Arming and Disarming ** — live lesson metadata read as Rinzin Wangmo on 2026-11-30 (course assigned to that login)
+1. `title` (Title) — reading. Bendigo Bank - Branch Security and Safety, Arming and Disarming · controls: button: "Ok, let's go!" · records via api/Interactions/batch (view events)
+2. `list` (Bulleted list) — interactive. Securing a Bank Branch · controls: done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
+3. `list` (Bulleted list) — interactive. Exiting a Bank Branch and Approved Cleaning Times · controls: done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
+4. `multiple-choice-game` (Multiple Choice) — quiz · 1 question(s). Is it ok to leave a Branch unsecured to get cleaning equipment? · controls: instruction: "Select the correct answer"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
+5. `image-gallery` (Horizontal series) — reading. Failure to follow the above processes and procedures may result in immediate termination … · controls: instruction: "Swipe to continue"; done button: "Continue" · records via api/Interactions/batch (view events)
+6. `list` (Bulleted list) — interactive. Responsibilities of Key Holders · controls: - · records via api/Interactions/batch, api/game (scored games)
+7. `image-gallery` (Horizontal series) — reading. ⚠️ Incident Alert --- Keys Leaving a key in a door lock, even briefly, creates a serious … · controls: instruction: "Swipe to continue"; done button: "Continue" · records via api/Interactions/batch (view events)
+8. `multiple-choice-game` (Multiple Choice) — quiz · 1 question(s). When should you give your branch key to another cleaner? · controls: instruction: "Select the correct answer"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
+9. `multiple-choice-game` (Multiple Choice) — quiz · 1 question(s). What should you do if you are unable to securely lock the branch when exiting? · controls: instruction: "Select the correct answer"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
+10. `exit` (Exit Lesson) — exit. Lesson Complete · controls: button: "Exit Lesson" · records via api/lesson-progress, api/slide-progress, api/stars
 
 - End: After the last lesson's exit screen the course completes when the required lessons are done (pass mark 100%)
-- Videos: 0 · Quiz slides: 6
-- Acknowledgement: not observed
+- Videos: 0 · Quiz slides: 3
+- Acknowledgement: No acknowledgement/signature step in the observed slides
 - Certificate: Certificate issued on completion (download: GET api/user-course-certificates/{id}/download-link)
 
 ### Carpet Spot Cleaning
