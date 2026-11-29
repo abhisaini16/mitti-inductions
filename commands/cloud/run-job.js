@@ -44,7 +44,8 @@ function childEnv(env = process.env) {
   return copy;
 }
 
-function telegramTarget(env = process.env) {
+function telegramTarget(env = process.env, argv = []) {
+  if (env.MITTI_NOTIFY === '0' || argv.includes('--no-notify')) return null;
   const token = env.TELEGRAM_BOT_TOKEN;
   const chatId = env.REPLY_TO_CHAT_ID || env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) return null;
@@ -76,7 +77,7 @@ async function run() {
     ? { status: 1, output: `❌ mitti job — ${parsed.error}\n` }
     : execute(parsed);
   process.stdout.write(result.output);
-  const target = telegramTarget();
+  const target = telegramTarget(process.env, argv);
   if (target) {
     const header = `Mitti: ${argv.filter((a) => !a.startsWith('/secrets/')).join(' ') || '(no command)'}\n\n`;
     try {

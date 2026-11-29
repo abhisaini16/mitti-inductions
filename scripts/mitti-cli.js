@@ -28,6 +28,9 @@ Options:
   --jitter <seconds>  audit: extra random pause up to this (default 2, or MITTI_AUDIT_JITTER)
   --logins <path>     JSON list of {name, email, password}
   --logins-file <path>  Same as --logins
+  --no-notify         audit: never send Telegram (also MITTI_NOTIFY=0)
+  --push              audit: PUT the results to MITTI_PUSH_URL with bearer MITTI_PUSH_TOKEN
+                      (the Master Portal's /api/compliance/snapshot/mitti)
   --headed            Show the browser window
   --help              Show this help
 
@@ -44,6 +47,8 @@ function parseArgs(argv) {
     login: null,
     loginsFile: null,
     headless: process.env.MITTI_HEADLESS !== '0',
+    notify: process.env.MITTI_NOTIFY !== '0',
+    push: process.env.MITTI_PUSH === '1',
   };
   const rest = [];
   for (let index = 0; index < argv.length; index += 1) {
@@ -51,6 +56,8 @@ function parseArgs(argv) {
     if (arg === '--json') options.json = true;
     else if (arg === '--help' || arg === '-h') options.help = true;
     else if (arg === '--headed') options.headless = false;
+    else if (arg === '--no-notify') options.notify = false;
+    else if (arg === '--push') options.push = true;
     else if (arg === '--login' || arg === '--login-name') options.login = argv[++index];
     else if (arg === '--delay') options.delay = argv[++index];
     else if (arg === '--jitter') options.jitter = argv[++index];
@@ -59,6 +66,26 @@ function parseArgs(argv) {
     else rest.push(arg);
   }
   return { options, command: rest[0] || null, args: rest.slice(1) };
+}
+
+// PUT the audit to the Master Portal. The token is never printed.
+async function pushResults(report, fetchImpl, env = process.env) {
+  const url = env.MITTI_PUSH_URL;
+  const token = env.MITTI_PUSH_TOKEN;
+  if (!url || !token) return { ok: false, error: 'MITTI_PUSH_URL and MITTI_PUSH_TOKEN must be set for --push' };
+  const body = { source: 'mitti', syncedAt: new Date().toISOString(), ok: report.ok, summary: report.summary, results: report.results };
+  try {
+    const res = await fetchImpl(url, {
+      method: 'PUT',
+      headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json', 'user-agent': 'mitti-audit-job' },
+      body: JSON.stringify(body),
+    });
+    const text = await res.text();
+    if (!res.ok) return { ok: false, status: res.status, error: `HTTP ${res.status}: ${text.slice(0, 200).split(token).join('***')}` };
+    return { ok: true, status: res.status };
+  } catch (error) {
+    return { ok: false, error: String(error && error.message ? error.message : error).split(token).join('***') };
+  }
 }
 
 function requireQuery(args, command) {
@@ -155,17 +182,23 @@ async function dispatch(command, args, options) {
       only: options.login,
       delayMs,
       jitterMs,
+      notify: options.notify,
       listCourses: (credentials) => withSession(
         credentials,
         options,
         (page, session) => fetchAssignedCourses(page, session.origin),
       ),
     });
+    let push = null;
+    if (options.push) {
+      push = await pushResults(report, options.fetch || globalThis.fetch);
+    }
     return {
-      ok: report.ok,
-      summary: report.summary,
-      payload: { cleaners: report.results, telegram: report.telegram },
-      text: report.text,
+      // a failed login is reported in the data, not a job failure; a failed push is
+      ok: push ? push.ok : report.ok,
+      summary: push ? `${report.summary}; portal push ${push.ok ? 'ok' : 'FAILED'}` : report.summary,
+      payload: { cleaners: report.results, telegram: report.telegram, push },
+      text: `${report.text}${push ? `portal push: ${push.ok ? 'ok' : `failed (${push.error})`}\n` : ''}`,
     };
   }
 
@@ -212,4 +245,4 @@ if (require.main === module) {
   main(process.argv.slice(2)).then((code) => process.exit(code));
 }
 
-module.exports = { HELP, main, parseArgs };
+module.exports = { HELP, main, parseArgs, pushResults };

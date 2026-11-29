@@ -171,3 +171,54 @@ test('audit --login-name keeps only the named cleaners', async () => {
   assert.deepStrictEqual(seen, ['Bea Two', 'cara']);
   await assert.rejects(auditLogins(filePath, { only: 'nobody', listCourses: async () => [], telegramConfig: () => null }), /No login named nobody/);
 });
+
+test('audit keeps Mitti due/completed dates and progress per course', () => {
+  const r = cleanerResult({
+    name: 'dee',
+    email: 'dee@example.com',
+    courses: [
+      { slug: 'a', title: 'A', status: 'completed', client: 'JLL', completedDate: '2026-11-01T00:00:00Z', percentageCompleted: 100, certificateExpiresAt: '2027-11-01T00:00:00Z' },
+      { slug: 'b', title: 'B', status: 'assigned', client: 'Dimeo', dueAt: '2026-12-01T00:00:00Z', percentageCompleted: 0, overdueFlag: true },
+    ],
+  });
+  assert.deepStrictEqual(r.inductions[0], { slug: 'a', title: 'A', status: 'completed', client: 'JLL', completedAt: '2026-11-01T00:00:00Z', expiresAt: '2027-11-01T00:00:00Z', percent: 100 });
+  assert.deepStrictEqual(r.inductions[1], { slug: 'b', title: 'B', status: 'assigned', client: 'Dimeo', dueAt: '2026-12-01T00:00:00Z', percent: 0, overdue: true });
+});
+
+test('audit with notify:false never calls Telegram even when configured', async () => {
+  const filePath = writeLogins([{ name: 'ada', email: 'ada@example.com', password: FAKE_PASSWORD }]);
+  let sent = 0;
+  const report = await auditLogins(filePath, {
+    notify: false,
+    listCourses: async () => [],
+    telegramConfig: () => ({ token: 't', chatId: 'c' }),
+    sendTelegram: async () => { sent += 1; },
+  });
+  assert.strictEqual(sent, 0);
+  assert.deepStrictEqual(report.telegram, { sent: false, skipped: true, disabled: true });
+});
+
+test('run-job skips Telegram with --no-notify or MITTI_NOTIFY=0', () => {
+  const { telegramTarget } = require('../commands/cloud/run-job');
+  const env = { TELEGRAM_BOT_TOKEN: 't', TELEGRAM_CHAT_ID: 'c' };
+  assert.ok(telegramTarget(env, ['audit']));
+  assert.strictEqual(telegramTarget(env, ['audit', '--no-notify']), null);
+  assert.strictEqual(telegramTarget({ ...env, MITTI_NOTIFY: '0' }, ['audit']), null);
+});
+
+test('--push PUTs results to the portal with the bearer token and never leaks it', async () => {
+  const { pushResults, parseArgs } = require('../scripts/mitti-cli');
+  assert.strictEqual(parseArgs(['audit', '--no-notify', '--push']).options.notify, false);
+  assert.strictEqual(parseArgs(['audit', '--push']).options.push, true);
+  const calls = [];
+  const env = { MITTI_PUSH_URL: 'https://portal.test/api/compliance/snapshot/mitti', MITTI_PUSH_TOKEN: 'push-secret-123' };
+  const ok = await pushResults({ ok: true, summary: 's', results: [{ name: 'a' }] }, async (url, init) => { calls.push({ url, init }); return new Response('{}', { status: 200 }); }, env);
+  assert.deepStrictEqual(ok, { ok: true, status: 200 });
+  assert.strictEqual(calls[0].init.method, 'PUT');
+  assert.strictEqual(calls[0].init.headers.authorization, 'Bearer push-secret-123');
+  assert.strictEqual(JSON.parse(calls[0].init.body).results.length, 1);
+  const bad = await pushResults({ ok: true, summary: 's', results: [] }, async () => new Response('token push-secret-123 rejected', { status: 401 }), env);
+  assert.strictEqual(bad.ok, false);
+  assert.ok(!bad.error.includes('push-secret-123'));
+  assert.strictEqual((await pushResults({ results: [] }, async () => null, {})).ok, false);
+});

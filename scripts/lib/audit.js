@@ -16,12 +16,16 @@ function cleanerResult({ name, email, courses, error }) {
       inductions: [],
     };
   }
-  const inductions = (courses || []).map((course) => ({
-    slug: course.slug,
-    title: course.title,
-    status: course.status,
-    client: course.client,
-  }));
+  const inductions = (courses || []).map((course) => {
+    const item = { slug: course.slug, title: course.title, status: course.status, client: course.client };
+    // dates and progress straight from Mitti's own course/progress feeds (read-only)
+    if (course.dueAt) item.dueAt = course.dueAt;
+    if (course.completedDate) item.completedAt = course.completedDate;
+    if (course.certificateExpiresAt) item.expiresAt = course.certificateExpiresAt;
+    if (course.percentageCompleted != null && course.percentageCompleted !== '') item.percent = Number(course.percentageCompleted) || 0;
+    if (course.overdueFlag) item.overdue = true;
+    return item;
+  });
   const outstanding = inductions.filter((course) => course.status !== 'completed');
   const counts = inductions.reduce((acc, course) => {
     acc[course.status] = (acc[course.status] || 0) + 1;
@@ -128,6 +132,8 @@ async function auditLogins(filePath, deps = {}) {
   const verdict = auditSummary(results);
   const text = `${results.map(formatCleaner).join('\n')}`;
   let telegram = { sent: false, skipped: true };
+  // notify === false (--no-notify / MITTI_NOTIFY=0): scheduled portal sync, never message anyone
+  if (deps.notify === false) return { ...verdict, text, results, telegram: { sent: false, skipped: true, disabled: true } };
   const config = deps.telegramConfig ? deps.telegramConfig() : telegramConfig();
   if (config) {
     try {
