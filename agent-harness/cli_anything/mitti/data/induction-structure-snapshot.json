@@ -1,0 +1,1186 @@
+{
+ "exploredAt": "2026-11-18",
+ "account": "Abhi Abhi",
+ "inductions": [
+  {
+   "courseId": "6a6955bdaf3858bfb35dffb4",
+   "title": "Dimeo Induction for Service Partners",
+   "lessonCount": 13,
+   "slideCount": 96,
+   "stepBuckets": {
+    "reading": 50,
+    "interactive": 27,
+    "exit": 13,
+    "quiz": 6
+   },
+   "templates": {
+    "image-slider/vertical series": 15,
+    "comparison/comparison": 12,
+    "text-sequence/sequence": 15,
+    "image-gallery/horizontal series": 13,
+    "categorise/categorize": 5,
+    "reveal/reveal": 4,
+    "expandable-list/expandable list": 3,
+    "exit/exit lesson": 13,
+    "game-true-or-false/left or right": 1,
+    "multiple-choice-game/multiple choice": 3,
+    "connect/connect": 1,
+    "image-collection/image collection": 4,
+    "scrolling-media/scrolling mix": 1,
+    "circle-the-answer/circle the answer": 2,
+    "scratch-to-reveal/scratch to reveal": 2,
+    "title/title": 1,
+    "scrollable/scrolling text": 1
+   },
+   "lessons": [
+    {
+     "id": "6a6955bdaf3858bfb35dffc1",
+     "title": "Code of Conduct",
+     "slideCount": 14,
+     "kinds": {
+      "reading": 6,
+      "comparison": 4,
+      "categorise": 1,
+      "reveal": 1,
+      "expandable-list": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "6a6955bdaf3858bfb35dffb5",
+     "title": "Emergency Safety and Evacuation",
+     "slideCount": 7,
+     "kinds": {
+      "reading": 3,
+      "comparison": 1,
+      "reveal": 1,
+      "game-true-or-false": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "6a6955bdaf3858bfb35dffb9",
+     "title": "Incident Reporting",
+     "slideCount": 6,
+     "kinds": {
+      "reading": 1,
+      "reveal": 1,
+      "quiz": 1,
+      "connect": 1,
+      "expandable-list": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "6a6955bdaf3858bfb35dffb7",
+     "title": "Hazard Identification",
+     "slideCount": 8,
+     "kinds": {
+      "reading": 5,
+      "comparison": 1,
+      "reveal": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "6a6955bdaf3858bfb35dffbb",
+     "title": "Personal Protective Equipment",
+     "slideCount": 6,
+     "kinds": {
+      "reading": 3,
+      "expandable-list": 1,
+      "categorise": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "6a6955bdaf3858bfb35dffb6",
+     "title": "Safe Lifting",
+     "slideCount": 9,
+     "kinds": {
+      "reading": 6,
+      "categorise": 1,
+      "comparison": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "6a6955bdaf3858bfb35dffbc",
+     "title": "Site and Staff Security",
+     "slideCount": 6,
+     "kinds": {
+      "reading": 3,
+      "comparison": 1,
+      "circle-the-answer": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "6a6955bdaf3858bfb35dffbd",
+     "title": "Customer Courtesy",
+     "slideCount": 4,
+     "kinds": {
+      "reading": 2,
+      "quiz": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "6a6955bdaf3858bfb35dffba",
+     "title": "Harassment and Bullying Procedure",
+     "slideCount": 12,
+     "kinds": {
+      "reading": 5,
+      "scratch-to-reveal": 2,
+      "comparison": 2,
+      "categorise": 1,
+      "circle-the-answer": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "6a6955bdaf3858bfb35dffb8",
+     "title": "Grievance Reporting Procedure",
+     "slideCount": 7,
+     "kinds": {
+      "reading": 4,
+      "categorise": 1,
+      "comparison": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "6a6955bdaf3858bfb35dffbe",
+     "title": "Modern Slavery Toolbox",
+     "slideCount": 6,
+     "kinds": {
+      "reading": 5,
+      "exit": 1
+     }
+    },
+    {
+     "id": "6a6955bdaf3858bfb35dffc0",
+     "title": "Speak Up (Whistleblower) Policy",
+     "slideCount": 6,
+     "kinds": {
+      "reading": 3,
+      "quiz": 1,
+      "comparison": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "6a6955bdaf3858bfb35dffbf",
+     "title": "Labour and Employment Policy",
+     "slideCount": 5,
+     "kinds": {
+      "reading": 4,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "69fd2a9947619751d1586b74",
+   "title": "JLL - Modern Slavery Express Training",
+   "lessonCount": 1,
+   "slideCount": 4,
+   "stepBuckets": {
+    "reading": 3,
+    "exit": 1
+   },
+   "templates": {
+    "title/title": 1,
+    "scrollable/scrolling text": 1,
+    "image-gallery/horizontal series": 1,
+    "exit/exit lesson": 1
+   },
+   "lessons": [
+    {
+     "id": "69fd2b47c22b9abd9a0a240b",
+     "title": "Modern Slavery Express Training for JLL & Supply Partners",
+     "slideCount": 4,
+     "kinds": {
+      "reading": 3,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "698528fed15869c6ef83ccdb",
+   "title": "Code of Conduct 2026",
+   "lessonCount": 1,
+   "slideCount": 17,
+   "stepBuckets": {
+    "reading": 6,
+    "interactive": 10,
+    "exit": 1
+   },
+   "templates": {
+    "image-slider/vertical series": 1,
+    "comparison/comparison": 4,
+    "text-sequence/sequence": 2,
+    "image-gallery/horizontal series": 3,
+    "drag-to-match/drag to match": 1,
+    "list/bulleted list": 2,
+    "categorise/categorize": 1,
+    "reveal/reveal": 1,
+    "expandable-list/expandable list": 1,
+    "exit/exit lesson": 1
+   },
+   "lessons": [
+    {
+     "id": "698528fed15869c6ef83ccdc",
+     "title": "Code of Conduct",
+     "slideCount": 17,
+     "kinds": {
+      "reading": 6,
+      "comparison": 4,
+      "drag-to-match": 1,
+      "list": 2,
+      "categorise": 1,
+      "reveal": 1,
+      "expandable-list": 1,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "698528f4050108d1b9e698c0",
+   "title": "Policies and Procedures 2026",
+   "lessonCount": 7,
+   "slideCount": 60,
+   "stepBuckets": {
+    "reading": 33,
+    "interactive": 10,
+    "quiz": 10,
+    "exit": 7
+   },
+   "templates": {
+    "image-slider/vertical series": 10,
+    "comparison/comparison": 6,
+    "image-gallery/horizontal series": 10,
+    "text-sequence/sequence": 10,
+    "circle-the-answer/circle the answer": 3,
+    "exit/exit lesson": 7,
+    "chat/chat": 1,
+    "multiple-choice-game/multiple choice": 5,
+    "scratch-to-reveal/scratch to reveal": 2,
+    "categorise/categorize": 1,
+    "image-collection/image collection": 2,
+    "missing-word/missing words": 1,
+    "multiple-choice-survey/survey": 1,
+    "scrollable/scrolling text": 1
+   },
+   "lessons": [
+    {
+     "id": "698528f4050108d1b9e698c1",
+     "title": "Site and Staff Security",
+     "slideCount": 6,
+     "kinds": {
+      "reading": 3,
+      "comparison": 1,
+      "circle-the-answer": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "698528f4050108d1b9e698c2",
+     "title": "Customer Courtesy",
+     "slideCount": 6,
+     "kinds": {
+      "reading": 2,
+      "circle-the-answer": 1,
+      "chat": 1,
+      "quiz": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "698528f4050108d1b9e698c3",
+     "title": "Harassment and Bullying Procedure",
+     "slideCount": 12,
+     "kinds": {
+      "reading": 5,
+      "scratch-to-reveal": 2,
+      "comparison": 2,
+      "categorise": 1,
+      "circle-the-answer": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "698528f4050108d1b9e698c4",
+     "title": "Grievance Reporting Procedure",
+     "slideCount": 7,
+     "kinds": {
+      "reading": 4,
+      "comparison": 1,
+      "quiz": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "698528f4050108d1b9e698c5",
+     "title": "Modern Slavery",
+     "slideCount": 8,
+     "kinds": {
+      "reading": 5,
+      "quiz": 2,
+      "exit": 1
+     }
+    },
+    {
+     "id": "698528f4050108d1b9e698c6",
+     "title": "Speak Up (Whistleblower) Policy",
+     "slideCount": 6,
+     "kinds": {
+      "reading": 2,
+      "comparison": 1,
+      "missing-word": 1,
+      "quiz": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "698528f4050108d1b9e698c7",
+     "title": "Labour and Employment Policy",
+     "slideCount": 15,
+     "kinds": {
+      "reading": 12,
+      "quiz": 1,
+      "comparison": 1,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "698528c4ec32f96e1019e423",
+   "title": "Safety Induction Modules 2026",
+   "lessonCount": 4,
+   "slideCount": 43,
+   "stepBuckets": {
+    "reading": 22,
+    "interactive": 16,
+    "exit": 4,
+    "quiz": 1
+   },
+   "templates": {
+    "image-slider/vertical series": 6,
+    "image-gallery/horizontal series": 5,
+    "comparison/comparison": 7,
+    "reveal/reveal": 3,
+    "text-sequence/sequence": 3,
+    "exit/exit lesson": 4,
+    "image-collection/image collection": 3,
+    "expandable-list/expandable list": 3,
+    "categorise/categorize": 2,
+    "scrolling-media/scrolling mix": 3,
+    "title/title": 1,
+    "scratch-to-reveal/scratch to reveal": 1,
+    "image-waypoints/image waypoints": 1,
+    "multiple-choice-game/multiple choice": 1
+   },
+   "lessons": [
+    {
+     "id": "698528c4ec32f96e1019e424",
+     "title": "Emergency Safety and Evacuation",
+     "slideCount": 7,
+     "kinds": {
+      "reading": 4,
+      "comparison": 1,
+      "reveal": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "698528c4ec32f96e1019e425",
+     "title": "Personal Protective Equipment",
+     "slideCount": 6,
+     "kinds": {
+      "reading": 3,
+      "expandable-list": 1,
+      "categorise": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "698528c4ec32f96e1019e426",
+     "title": "Safe Lifting",
+     "slideCount": 16,
+     "kinds": {
+      "reading": 7,
+      "categorise": 1,
+      "comparison": 5,
+      "expandable-list": 1,
+      "scratch-to-reveal": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "698528c4ec32f96e1019e427",
+     "title": "Hazard Identification and Incident Reporting",
+     "slideCount": 14,
+     "kinds": {
+      "reading": 8,
+      "comparison": 1,
+      "reveal": 2,
+      "quiz": 1,
+      "expandable-list": 1,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "66f5f716427988d56b07e76d",
+   "title": "Staff Attendance System - Cleaner",
+   "lessonCount": 1,
+   "slideCount": 9,
+   "stepBuckets": {
+    "reading": 8,
+    "exit": 1
+   },
+   "templates": {
+    "title/title": 1,
+    "image-gallery/horizontal series": 6,
+    "speech-bubble/quote": 1,
+    "exit/exit lesson": 1
+   },
+   "lessons": [
+    {
+     "id": "66f5f718b17c82d0c8a46e34",
+     "title": "Staff Attendance System",
+     "slideCount": 9,
+     "kinds": {
+      "reading": 8,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "65d67f1a3220435db03fa6cb",
+   "title": "Dental Syringe Disposal",
+   "lessonCount": 1,
+   "slideCount": 6,
+   "stepBuckets": {
+    "reading": 3,
+    "interactive": 1,
+    "quiz": 1,
+    "exit": 1
+   },
+   "templates": {
+    "title/title": 1,
+    "scrolling-media/scrolling mix": 1,
+    "list/bulleted list": 1,
+    "multiple-choice-game/multiple choice": 1,
+    "speech-bubble/quote": 1,
+    "exit/exit lesson": 1
+   },
+   "lessons": [
+    {
+     "id": "65d67f1a3220435db03fa6e1",
+     "title": "Proper disposal of flowable composite syringes",
+     "slideCount": 6,
+     "kinds": {
+      "reading": 3,
+      "list": 1,
+      "quiz": 1,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "6541d40d1f5c9f0823629ad6",
+   "title": "JLL INDUCTION",
+   "lessonCount": 1,
+   "slideCount": 23,
+   "stepBuckets": {
+    "reading": 22,
+    "exit": 1
+   },
+   "templates": {
+    "title/title": 1,
+    "scrollable/scrolling text": 10,
+    "text-sequence/sequence": 3,
+    "scrolling-media/scrolling mix": 7,
+    "speech-bubble/quote": 1,
+    "exit/exit lesson": 1
+   },
+   "lessons": [
+    {
+     "id": "6541d43d2415a71aba81451a",
+     "title": "JLL Induction",
+     "slideCount": 23,
+     "kinds": {
+      "reading": 22,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "6a94f20eaf4f72de581c2f1e",
+   "title": "BATTERY-OPERATED EQUIPMENT",
+   "lessonCount": 1,
+   "slideCount": 10,
+   "stepBuckets": {
+    "reading": 7,
+    "interactive": 2,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "6a94f2105e735312712a0c68",
+     "title": "BATTERY-OPERATED EQUIPMENT",
+     "slideCount": 10,
+     "kinds": {
+      "reading": 7,
+      "interactive": 2,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "68b52c86194a563b36f11427",
+   "title": "Bathroom and Shower Cleaning",
+   "lessonCount": 3,
+   "slideCount": 12,
+   "stepBuckets": {
+    "reading": 4,
+    "interactive": 5,
+    "exit": 3
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "68b52c86194a563b36f1142a",
+     "title": "Bathroom Cleaning",
+     "slideCount": 4,
+     "kinds": {
+      "reading": 2,
+      "interactive": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "68b52c86194a563b36f11428",
+     "title": "Bathroom Refresh",
+     "slideCount": 4,
+     "kinds": {
+      "reading": 1,
+      "interactive": 2,
+      "exit": 1
+     }
+    },
+    {
+     "id": "68b52c86194a563b36f11429",
+     "title": "Shower Cleaning",
+     "slideCount": 4,
+     "kinds": {
+      "reading": 1,
+      "interactive": 2,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "695b2d2bde4b0f774d82fb1b",
+   "title": "Battery Operated Machines",
+   "lessonCount": 1,
+   "slideCount": 6,
+   "stepBuckets": {
+    "reading": 2,
+    "interactive": 3,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "695b2d2bde4b0f774d82fb1c",
+     "title": "Battery Operated Machines",
+     "slideCount": 6,
+     "kinds": {
+      "reading": 2,
+      "interactive": 3,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "6a8d37a8c358a25ee2196387",
+   "title": "Bendigo Bank - Branch Security and Safety, Arming and Disarming",
+   "lessonCount": 1,
+   "slideCount": 10,
+   "stepBuckets": {
+    "reading": 3,
+    "interactive": 3,
+    "quiz": 3,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "6a8d37a8c358a25ee2196388",
+     "title": "Branch Security and Safety, Arming and Disarming",
+     "slideCount": 10,
+     "kinds": {
+      "reading": 3,
+      "interactive": 3,
+      "quiz": 3,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "65c5a7a1d07870439ea29071",
+   "title": "Carpet Spot Cleaning",
+   "lessonCount": 1,
+   "slideCount": 4,
+   "stepBuckets": {
+    "reading": 2,
+    "interactive": 1,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "65c5a7a1d07870439ea29072",
+     "title": "Carpet Spot Cleaning",
+     "slideCount": 4,
+     "kinds": {
+      "reading": 2,
+      "interactive": 1,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "65c5a7e0d44119b60c3186a3",
+   "title": "Chemical and Hazardous Substance Handling",
+   "lessonCount": 1,
+   "slideCount": 8,
+   "stepBuckets": {
+    "reading": 2,
+    "interactive": 4,
+    "quiz": 1,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "65c5a7e0d44119b60c3186a4",
+     "title": "Chemical and Hazardous Substance Handling",
+     "slideCount": 8,
+     "kinds": {
+      "reading": 2,
+      "interactive": 4,
+      "quiz": 1,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "695b2dac5b4e705e896ed9b8",
+   "title": "Cleaning Trolley Set-up",
+   "lessonCount": 1,
+   "slideCount": 6,
+   "stepBuckets": {
+    "reading": 3,
+    "interactive": 2,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "695b2dac5b4e705e896ed9b9",
+     "title": "Cleaning Trolley Set-up",
+     "slideCount": 6,
+     "kinds": {
+      "reading": 3,
+      "interactive": 2,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "6890029a3734f0ec44824ea3",
+   "title": "Dusting",
+   "lessonCount": 1,
+   "slideCount": 4,
+   "stepBuckets": {
+    "reading": 1,
+    "interactive": 2,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "6890029a3734f0ec44824ea4",
+     "title": "Dusting",
+     "slideCount": 4,
+     "kinds": {
+      "reading": 1,
+      "interactive": 2,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "68636b20343896f194bf4606",
+   "title": "Electrical Safety",
+   "lessonCount": 3,
+   "slideCount": 16,
+   "stepBuckets": {
+    "reading": 8,
+    "interactive": 5,
+    "exit": 3
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "68636b20343896f194bf4607",
+     "title": "General Practices",
+     "slideCount": 5,
+     "kinds": {
+      "reading": 3,
+      "interactive": 1,
+      "exit": 1
+     }
+    },
+    {
+     "id": "68636b20343896f194bf4608",
+     "title": "RCD Testing Procedure",
+     "slideCount": 6,
+     "kinds": {
+      "reading": 2,
+      "interactive": 3,
+      "exit": 1
+     }
+    },
+    {
+     "id": "68636b20343896f194bf4609",
+     "title": "Cord Safety",
+     "slideCount": 5,
+     "kinds": {
+      "reading": 3,
+      "interactive": 1,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "62a97d15f2259f00b17bb2bb",
+   "title": "Elevator and Lift Cleaning",
+   "lessonCount": 1,
+   "slideCount": 6,
+   "stepBuckets": {
+    "reading": 1,
+    "interactive": 3,
+    "quiz": 1,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "62a97dd37720339719894a5e",
+     "title": "Elevator and Lift Cleaning",
+     "slideCount": 6,
+     "kinds": {
+      "reading": 1,
+      "interactive": 3,
+      "quiz": 1,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "62aa7a88e371b2c45aa8ab9b",
+   "title": "External areas with Air Blower & Manual equipment",
+   "lessonCount": 1,
+   "slideCount": 8,
+   "stepBuckets": {
+    "reading": 1,
+    "interactive": 6,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "62aa7addcb62c45cce5e02fd",
+     "title": "External areas with Air Blower & Manual equipment.",
+     "slideCount": 8,
+     "kinds": {
+      "reading": 1,
+      "interactive": 6,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "692e1aef02526dc4b2334461",
+   "title": "Green Cleaning 2025",
+   "lessonCount": 1,
+   "slideCount": 4,
+   "stepBuckets": {
+    "reading": 1,
+    "interactive": 2,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "692e1aef02526dc4b2334462",
+     "title": "Green Cleaning",
+     "slideCount": 4,
+     "kinds": {
+      "reading": 1,
+      "interactive": 2,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "678daf5d7416ada0141b7048",
+   "title": "Heights and Ladders",
+   "lessonCount": 1,
+   "slideCount": 5,
+   "stepBuckets": {
+    "reading": 1,
+    "interactive": 3,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "678daf5d7416ada0141b7049",
+     "title": "Heights and Ladders",
+     "slideCount": 5,
+     "kinds": {
+      "reading": 1,
+      "interactive": 3,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "6890025d2b0bcb77443ab9bd",
+   "title": "How to wear the vacuum backpack correctly",
+   "lessonCount": 1,
+   "slideCount": 9,
+   "stepBuckets": {
+    "reading": 2,
+    "interactive": 6,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "6890025d2b0bcb77443ab9be",
+     "title": "Wearing a vacuum backpack correctly",
+     "slideCount": 9,
+     "kinds": {
+      "reading": 2,
+      "interactive": 6,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "62aa8f9c5241bfa26fb89702",
+   "title": "Internal and Fire Stair Cleaning",
+   "lessonCount": 1,
+   "slideCount": 6,
+   "stepBuckets": {
+    "reading": 2,
+    "interactive": 3,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "62aa90fe5241bfa26fb93fc4",
+     "title": "Internal and Fire Stair Cleaning",
+     "slideCount": 6,
+     "kinds": {
+      "reading": 2,
+      "interactive": 3,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "68b52c11815fc442456c5df2",
+   "title": "Maintenance Reporting Practices",
+   "lessonCount": 1,
+   "slideCount": 4,
+   "stepBuckets": {
+    "reading": 1,
+    "interactive": 2,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "68b52c11815fc442456c5df3",
+     "title": "Maintenance Reporting Practices",
+     "slideCount": 4,
+     "kinds": {
+      "reading": 1,
+      "interactive": 2,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "689002c0e5533fb2e9afb951",
+   "title": "Office and Tenant",
+   "lessonCount": 1,
+   "slideCount": 4,
+   "stepBuckets": {
+    "reading": 2,
+    "interactive": 1,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "689002c0e5533fb2e9afb952",
+     "title": "Office & Tenant",
+     "slideCount": 4,
+     "kinds": {
+      "reading": 2,
+      "interactive": 1,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "692e1affb12dfb0d4c5f9efe",
+   "title": "Sharps Handling",
+   "lessonCount": 1,
+   "slideCount": 6,
+   "stepBuckets": {
+    "reading": 2,
+    "interactive": 3,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "692e1affb12dfb0d4c5f9eff",
+     "title": "Sharps Handling",
+     "slideCount": 6,
+     "kinds": {
+      "reading": 2,
+      "interactive": 3,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "689002f3db7d1c62c4456e4f",
+   "title": "Slip, Trip and Fall",
+   "lessonCount": 1,
+   "slideCount": 6,
+   "stepBuckets": {
+    "reading": 1,
+    "interactive": 4,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "689002f3db7d1c62c4456e50",
+     "title": "Slips, Trips and Falls",
+     "slideCount": 6,
+     "kinds": {
+      "reading": 1,
+      "interactive": 4,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "692e1ad90e3b7c4d5ca7297f",
+   "title": "Spill Response",
+   "lessonCount": 1,
+   "slideCount": 6,
+   "stepBuckets": {
+    "reading": 1,
+    "interactive": 4,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "692e1ad90e3b7c4d5ca72980",
+     "title": "Spill Response",
+     "slideCount": 6,
+     "kinds": {
+      "reading": 1,
+      "interactive": 4,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "65c5a7bc74264dae2147b5dc",
+   "title": "Stainless Steel Cleaning",
+   "lessonCount": 1,
+   "slideCount": 4,
+   "stepBuckets": {
+    "reading": 1,
+    "interactive": 2,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "65c5a7bc74264dae2147b5dd",
+     "title": "Stainless Steel Cleaning",
+     "slideCount": 4,
+     "kinds": {
+      "reading": 1,
+      "interactive": 2,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "67abdd05656ac7a680d5240b",
+   "title": "Use of Microfibre",
+   "lessonCount": 1,
+   "slideCount": 7,
+   "stepBuckets": {
+    "reading": 3,
+    "interactive": 3,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "67abdd05656ac7a680d5240c",
+     "title": "Use of Microfibre",
+     "slideCount": 7,
+     "kinds": {
+      "reading": 3,
+      "interactive": 3,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "686372b5f93591c8568bded8",
+   "title": "Use of Microfibre (Reoccurring Courses DE)",
+   "lessonCount": 1,
+   "slideCount": 7,
+   "stepBuckets": {
+    "reading": 3,
+    "interactive": 3,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "686372b5f93591c8568bded9",
+     "title": "Use of Microfibre",
+     "slideCount": 7,
+     "kinds": {
+      "reading": 3,
+      "interactive": 3,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "68eee92d57166b1617a2e847",
+   "title": "Waste Management",
+   "lessonCount": 1,
+   "slideCount": 7,
+   "stepBuckets": {
+    "reading": 2,
+    "interactive": 3,
+    "quiz": 1,
+    "exit": 1
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "68eee92d57166b1617a2e848",
+     "title": "Waste Management",
+     "slideCount": 7,
+     "kinds": {
+      "reading": 2,
+      "interactive": 3,
+      "quiz": 1,
+      "exit": 1
+     }
+    }
+   ]
+  },
+  {
+   "courseId": "68b52c30815fc442456c6625",
+   "title": "Wet Mopping and Wet Weather Cleaning",
+   "lessonCount": 2,
+   "slideCount": 10,
+   "stepBuckets": {
+    "reading": 3,
+    "interactive": 5,
+    "exit": 2
+   },
+   "templates": null,
+   "lessons": [
+    {
+     "id": "68b52c30815fc442456c6627",
+     "title": "Wet Mopping of Floors",
+     "slideCount": 6,
+     "kinds": {
+      "reading": 2,
+      "interactive": 3,
+      "exit": 1
+     }
+    },
+    {
+     "id": "68b52c30815fc442456c6626",
+     "title": "Wet Weather Cleaning",
+     "slideCount": 4,
+     "kinds": {
+      "reading": 1,
+      "interactive": 2,
+      "exit": 1
+     }
+    }
+   ]
+  }
+ ]
+}

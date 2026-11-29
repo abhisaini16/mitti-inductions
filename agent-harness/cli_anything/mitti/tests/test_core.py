@@ -1,0 +1,197 @@
+"""Offline unit tests for cli-anything-mitti (no network). Run: pytest -q cli_anything/mitti/tests"""
+import json
+
+import pytest
+from click.testing import CliRunner
+
+from cli_anything.mitti import mitti_cli
+from cli_anything.mitti.core import client as cl, flows, guard, inductions, logins as lg, protowire as pw, redact, training
+
+FAKE_PW = "Sup3rSecret!pw"
+FAKE = [{"name": "Abhi", "email": "abhiaus980@gmail.com", "password": FAKE_PW},
+        {"name": "Shikha Saini", "email": "shikha@example.com", "password": "Another#pw1"},
+        {"name": "Rajkumar Saini", "email": "raj@example.com", "password": "Third#pw2"}]
+
+
+@pytest.fixture
+def logins_file(tmp_path, monkeypatch):
+    p = tmp_path / "logins.json"
+    p.write_text(json.dumps(FAKE))
+    monkeypatch.setattr(lg, "_cache", None)
+    monkeypatch.setenv("MITTI_LOGINS_FILE", str(p))
+    mitti_cli.STATE.update({"as": None, "logins": None})
+    return p
+
+
+# ── protowire ────────────────────────────────────────────────────────────
+def test_protowire_roundtrip():
+    msg = pw.encode([(1, "8160e855-dfd9-4500-0000-000000000000"), (4, [(2, 11)])])
+    framed = pw.grpc_web_frame(msg)
+    assert framed[0] == 0 and int.from_bytes(framed[1:5], "big") == len(msg)
+    data, trailers = pw.grpc_web_unframe(framed)
+    assert data == msg and trailers == {}
+    d = pw.decode(data)
+    assert "8160e855-dfd9-4500-0000-000000000000" in pw.strings(d)
+
+
+def test_protowire_varint_large():
+    assert pw.decode(pw.encode([(2, 300)]))[2] in (300, [300])
+
+
+# ── redact ───────────────────────────────────────────────────────────────
+def test_redact_keys_and_values():
+    redact.remember("tok_abcdef123456")
+    out = redact.scrub({"access_token": "x", "password": "p", "kustomer_hash": "h", "intercom_jwt": "j",
+                        "note": "bearer tok_abcdef123456", "url": "https://cdn.safetyculture.com/a.pdf?X-Amz-Signature=abc&Expires=1"})
+    s = json.dumps(out)
+    for bad in ("tok_abcdef123456", "X-Amz-Signature", '"p"', '"h"', '"j"'):
+        assert bad not in s
+    assert "?[signed]" in s
+
+
+# ── guard ────────────────────────────────────────────────────────────────
+H = "https://app.au.safetyculture.com/api/v3/training/hippo/api/"
+
+
+@pytest.mark.parametrize("method,url", [
+    ("POST", H + "Interactions/batch"), ("POST", H + "lesson-progress"), ("POST", H + "lesson-progress/abc/attempt"),
+    ("POST", H + "slide-progress"), ("POST", H + "game"), ("POST", H + "brainboost/sessions"), ("PUT", H + "stars/1"),
+    ("DELETE", "https://app.mitti.com/api/v2/user/logout"), ("POST", "https://api.knock.app/v1/channels/x/messages/bulk/seen"),
+    ("PUT", "https://api.knock.app/v1/users/u"), ("POST", "https://api.safetyculture.io/users/abc"), ("PATCH", "https://api.safetyculture.io/users/abc"),
+])
+def test_guard_blocks_writes(method, url):
+    with pytest.raises(guard.ReadOnlyError):
+        guard.allow(method, url)
+
+
+@pytest.mark.parametrize("rpc", ["s12.foo.v1.X/DeleteThing", "s12.a.v1.B/UpdateUser", "s12.t.v1.T/StartCourse", "s12.a.v1.B/SetPassword",
+                                 "s12.notifications.v1.KnockUserTokenService/GetKnockUserToken", "s12.x.v1.P/GenerateToken",
+                                 "s12.assets.v1.AssetsService/SubscribeAssetHierarchyOperations"])
+def test_guard_blocks_write_rpcs(rpc):
+    with pytest.raises(guard.ReadOnlyError):
+        guard.allow("POST", "https://app.au.safetyculture.com/api/v3/" + rpc, rpc)
+
+
+def test_guard_allows_reads():
+    guard.allow("GET", H + "courseprogress/sync")
+    guard.allow("GET", H + "lesson-progress/attempts")
+    guard.allow("POST", "https://api.safetyculture.io/auth")
+    guard.allow("POST", "https://app.mitti.com/api/v2/passwordreset")
+    guard.allow("POST", "x", "s12.permissions.v1.PermissionsService/GetAssignedPermissionSets")
+    guard.allow("POST", "x", "s12.notifications.v1.KnockUserTokenService/GetKnockUserToken", internal=True)
+
+
+# ── logins ───────────────────────────────────────────────────────────────
+def test_pick(logins_file):
+    ls = lg.load()
+    assert lg.pick(ls, None).email == "abhiaus980@gmail.com"
+    assert lg.pick(ls, "shikha").name == "Shikha Saini"
+    assert lg.pick(ls, "raj@example.com").name == "Rajkumar Saini"
+    with pytest.raises(lg.LoginError):
+        lg.pick(ls, "saini")  # ambiguous
+    with pytest.raises(lg.LoginError):
+        lg.pick(ls, "nobody")
+    assert "password" not in json.dumps(ls[0].public())
+
+
+# ── training state ───────────────────────────────────────────────────────
+def test_course_state():
+    assert training.course_state({"completed": True}) == "done"
+    assert training.course_state({"completed": True, "expiresAt": "2001-01-01T00:00:00Z"}) == "expired"
+    assert training.course_state({"dueAt": "2001-01-01T00:00:00Z"}) == "overdue"
+    assert training.course_state({"percent": 40, "dueAt": "2999-01-01"}) == "in-progress"
+    assert training.course_state({}) == "not-started"
+
+
+# ── inductions.types ─────────────────────────────────────────────────────
+def _course(cid, title, state, **kw):
+    return {"courseId": cid, "title": title, "state": state, "slug": training.slug(title), **kw}
+
+
+def test_types_counts_and_rules():
+    scan = {"accounts": [
+        {"ok": True, "name": "A", "email": "a@x", "courses": [_course("c1", "JLL INDUCTION", "done", completedAt="2026-01-01T00:00:00Z", expiresAt="2026-12-27T00:00:00Z"), _course("c2", "Code of Conduct 2026", "overdue", dueAt="2026-10-18T00:00:00Z")]},
+        {"ok": True, "name": "B", "email": "b@x", "courses": [_course("c1", "JLL INDUCTION", "not-started")]},
+        {"ok": False, "name": "C", "email": "c@x"},
+    ]}
+    lib = {"c2": {"id": "c2", "title": "Code of Conduct 2026", "dueBy": {"type": "relative", "days": 30}, "isMandatory": True, "isRecurring": False}}
+    rows = {r["title"]: r for r in inductions.types(scan, lib)}
+    j = rows["JLL INDUCTION"]
+    assert (j["assigned"], j["done"], j["owed"]) == (2, 1, 1)
+    assert j["expiryRule"].startswith("expires ~360 days")
+    assert j["client"].startswith("JLL")
+    c = rows["Code of Conduct 2026"]
+    assert c["overdue"] == 1 and c["dueRule"].startswith("due 30 days after assignment") and c["mandatory"]
+    assert inductions.find_type(list(rows.values()), "conduct")["courseId"] == "c2"
+
+
+# ── flows ────────────────────────────────────────────────────────────────
+def test_slide_step_never_includes_answers():
+    slide = {"type": "multiple-choice-game", "data": {"title": "Why report hazards?", "questions": [
+        {"content": "Q1", "answers": [{"content": "Because", "correct": True}, {"content": "No", "correct": False}]},
+        {"content": "Q2", "answers": [{"content": "A", "correct": True}]}], "doneText": "Continue"}}
+    st = flows.slide_step(slide)
+    assert st["kind"] == "quiz" and st.get("questions") == 2
+    s = json.dumps(st)
+    assert "correct" not in s.lower() and "Because" not in s
+
+
+def test_bucket():
+    assert flows.bucket("video") == "video"
+    assert flows.bucket("multiple-choice-game") == "quiz"
+    assert flows.bucket("exit") == "exit"
+
+
+# ── password reset ───────────────────────────────────────────────────────
+def test_reset_dry_run_sends_nothing():
+    class Boom:
+        def post(self, *a, **k):
+            raise AssertionError("network used in dry run")
+    r = cl.request_password_reset("abhiaus980@gmail.com", http=Boom(), dry_run=True)
+    assert r["dryRun"] and r["request"]["url"].endswith("/api/v2/passwordreset")
+
+
+# ── CLI (Click runner, no network) ───────────────────────────────────────
+def test_cli_reset_requires_yes(logins_file, monkeypatch):
+    monkeypatch.setattr(cl, "request_password_reset", lambda *a, **k: pytest.fail("must not send"))
+    monkeypatch.setattr(mitti_cli, "request_password_reset", lambda *a, **k: pytest.fail("must not send"))
+    r = CliRunner().invoke(mitti_cli.cli, ["reset-password", "Shikha"])
+    assert r.exit_code != 0 and "--yes" in r.output
+
+
+def test_cli_reset_dry_run_json(logins_file):
+    r = CliRunner().invoke(mitti_cli.cli, ["--json", "reset-password", "Abhi", "--dry-run"])
+    assert r.exit_code == 0, r.output
+    assert json.loads(r.output)["dryRun"] is True
+
+
+def test_cli_accounts_list_never_prints_passwords(logins_file):
+    r = CliRunner().invoke(mitti_cli.cli, ["--json", "accounts", "list"])
+    assert r.exit_code == 0, r.output
+    for f in FAKE:
+        assert f["password"] not in r.output
+    assert "abhiaus980@gmail.com" in r.output
+
+
+def test_cli_rpc_blocks_writes(logins_file):
+    r = CliRunner().invoke(mitti_cli.cli, ["rpc", "s12.training.v1.CourseService/CompleteCourse"])
+    assert r.exit_code != 0 and "read-only" in r.output
+
+
+def test_cli_status_json(logins_file, monkeypatch):
+    from cli_anything.mitti.core import reads
+
+    class FakeClient:
+        def __init__(self, login):
+            self.login = login
+    monkeypatch.setattr(mitti_cli, "MittiClient", FakeClient)
+    courses = [{"title": "JLL INDUCTION", "state": "done", "completed": True, "certificate": True}, {"title": "Code of Conduct 2026", "state": "overdue"}]
+    monkeypatch.setattr(training, "assigned_courses", lambda c: courses)
+    monkeypatch.setattr(reads, "profile", lambda c: {"name": "Abhi Abhi", "email": "abhiaus980@gmail.com", "organisation": "Dimeo", "permissionSets": [{"name": "Cleaner"}], "groups": ["G"], "token": "should-vanish"})
+    monkeypatch.setattr(reads, "heads_up", lambda c: [1, 2])
+    monkeypatch.setattr(reads, "counts", lambda c: {"actionsInOrg": 5})
+    r = CliRunner().invoke(mitti_cli.cli, ["--json", "status"])
+    assert r.exit_code == 0, r.output
+    d = json.loads(r.output)
+    assert d["overdue"] == ["Code of Conduct 2026"] and d["headsUps"] == 2
+    assert FAKE_PW not in r.output and "should-vanish" not in r.output

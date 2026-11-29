@@ -1,0 +1,170 @@
+{
+ "source": "tests/data/induction-catalog.json (explored 2026-11-18)",
+ "inductions": [
+  {
+   "courseId": "6a6955bdaf3858bfb35dffb4",
+   "title": "Dimeo Induction for Service Partners",
+   "client": "Dimeo Cleaning Services (service partners)"
+  },
+  {
+   "courseId": "69fd2a9947619751d1586b74",
+   "title": "JLL - Modern Slavery Express Training",
+   "client": "JLL, assigned by Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "698528fed15869c6ef83ccdb",
+   "title": "Code of Conduct 2026",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "698528f4050108d1b9e698c0",
+   "title": "Policies and Procedures 2026",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "698528c4ec32f96e1019e423",
+   "title": "Safety Induction Modules 2026",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "66f5f716427988d56b07e76d",
+   "title": "Staff Attendance System - Cleaner",
+   "client": "Dimeo Cleaning Services (internal)"
+  },
+  {
+   "courseId": "65d67f1a3220435db03fa6cb",
+   "title": "Dental Syringe Disposal",
+   "client": "Dimeo Cleaning Services (site not named on the course)"
+  },
+  {
+   "courseId": "6541d40d1f5c9f0823629ad6",
+   "title": "JLL INDUCTION",
+   "client": "JLL, assigned by Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "6a94f20eaf4f72de581c2f1e",
+   "title": "BATTERY-OPERATED EQUIPMENT",
+   "client": "Dimeo Cleaning Services (pre-use and post-use inspection)"
+  },
+  {
+   "courseId": "68b52c86194a563b36f11427",
+   "title": "Bathroom and Shower Cleaning",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "695b2d2bde4b0f774d82fb1b",
+   "title": "Battery Operated Machines",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "6a8d37a8c358a25ee2196387",
+   "title": "Bendigo Bank - Branch Security and Safety, Arming and Disarming",
+   "client": "Bendigo Bank, assigned by Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "65c5a7a1d07870439ea29071",
+   "title": "Carpet Spot Cleaning",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "65c5a7e0d44119b60c3186a3",
+   "title": "Chemical and Hazardous Substance Handling",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "695b2dac5b4e705e896ed9b8",
+   "title": "Cleaning Trolley Set-up",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "6890029a3734f0ec44824ea3",
+   "title": "Dusting",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "68636b20343896f194bf4606",
+   "title": "Electrical Safety",
+   "client": "Dimeo Cleaning Services (general practices, RCD testing, cord safety)"
+  },
+  {
+   "courseId": "62a97d15f2259f00b17bb2bb",
+   "title": "Elevator and Lift Cleaning",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "62aa7a88e371b2c45aa8ab9b",
+   "title": "External areas with Air Blower & Manual equipment",
+   "client": "Dimeo Cleaning Services (toolbox talk)"
+  },
+  {
+   "courseId": "692e1aef02526dc4b2334461",
+   "title": "Green Cleaning 2025",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "678daf5d7416ada0141b7048",
+   "title": "Heights and Ladders",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "6890025d2b0bcb77443ab9bd",
+   "title": "How to wear the vacuum backpack correctly",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "62aa8f9c5241bfa26fb89702",
+   "title": "Internal and Fire Stair Cleaning",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "68b52c11815fc442456c5df2",
+   "title": "Maintenance Reporting Practices",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "689002c0e5533fb2e9afb951",
+   "title": "Office and Tenant",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "692e1affb12dfb0d4c5f9efe",
+   "title": "Sharps Handling",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "689002f3db7d1c62c4456e4f",
+   "title": "Slip, Trip and Fall",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "692e1ad90e3b7c4d5ca7297f",
+   "title": "Spill Response",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "65c5a7bc74264dae2147b5dc",
+   "title": "Stainless Steel Cleaning",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "67abdd05656ac7a680d5240b",
+   "title": "Use of Microfibre",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "686372b5f93591c8568bded8",
+   "title": "Use of Microfibre (Reoccurring Courses DE)",
+   "client": "Dimeo Cleaning Services, Reoccurring Courses (DE)"
+  },
+  {
+   "courseId": "68eee92d57166b1617a2e847",
+   "title": "Waste Management",
+   "client": "Dimeo Cleaning Services"
+  },
+  {
+   "courseId": "68b52c30815fc442456c6625",
+   "title": "Wet Mopping and Wet Weather Cleaning",
+   "client": "Dimeo Cleaning Services"
+  }
+ ]
+}
