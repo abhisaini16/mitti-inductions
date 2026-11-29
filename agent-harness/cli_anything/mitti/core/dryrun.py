@@ -30,25 +30,56 @@ def _button(step: dict, roles=("done button", "button")) -> str | None:
     return None
 
 
+import re
+
+_MD = re.compile(r"(\*\*|__|^#{1,6}\s*|(?<!\w)\*(?=\S)|(?<=\S)\*(?!\w))")
+
+
+def _clean(t: str | None) -> str:
+    return re.sub(r"\s+", " ", _MD.sub("", t or "")).strip()
+
+
+def _title(step: dict) -> str:
+    """Readable slide name: the slide title, else its first visible text line (never a raw URL or template id)."""
+    t = _clean(step.get("title"))
+    if t and not re.match(r"^https?://", t) and t != step.get("type"):
+        return t
+    c = step.get("content") or {}
+    for ln in (c.get("questions") or []) + (c.get("text") or []):
+        ln = _clean(ln)
+        if ln and ln != "[image]" and not ln.startswith("http"):
+            return ln[:90] + ("…" if len(ln) > 90 else "")
+    return step.get("template") or step.get("type") or "slide"
+
+
 def step_lines(step: dict) -> list[str]:
     kind = step.get("kind")
-    title = step.get("title") or step.get("type")
+    title = _title(step)
     btn = _button(step)
     instr = _button(step, ("instruction",))
     c = step.get("content") or {}
     qz = c.get("quiz")
     if qz:
         lines = [f"would: answer {step.get('template') or step.get('type')} — {title}"]
+        shown = set(_clean(x) for x in (qz.get("left") or []))
         for q in c.get("questions") or []:
-            lines.append(f"    question: {q}")
+            q = _clean(q)
+            if q and q != "[image]" and q not in shown and q.lower() != _clean(qz.get("instruction")).lower():
+                lines.append(f"    question: {q}")
         if qz.get("instruction"):
             lines.append(f"    instruction: {qz['instruction']}")
+        if qz.get("chat"):
+            lines.append(f"    chat message: {_clean(qz['chat'].get('message'))}")
+        if qz.get("card"):
+            lines.append(f"    statement card: {_clean(qz['card'])}")
+        if qz.get("blanks"):
+            lines.append(f"    blanks to fill: {qz['blanks']}")
         for key, label in (("statements", "statement"), ("items", "item"), ("left", "term")):
             for x in qz.get(key) or []:
-                lines.append(f"    {label}: {x}")
+                lines.append(f"    {label}: {_clean(x)}")
         if qz.get("options"):
             lines.append(f"    options ({qz.get('selection')}; {qz.get('optionsOrder')}):")
-            lines += [f"      - {o}" for o in qz["options"]]
+            lines += [f"      - {_clean(o)}" for o in qz["options"]]
         lines.append(f"    would: select an answer → submit → feedback → '{btn or 'Continue'}'  (no answer chosen in simulation)")
         return lines
     if kind == "exit":
@@ -58,7 +89,7 @@ def step_lines(step: dict) -> list[str]:
         return [f"would: answer declaration/survey — {title}"] + [f"      - {o}" for o in opts] + [f"    would: select an option → '{btn or 'Continue'}'  (no option chosen in simulation)"]
     verb = {"reading": "read", "interactive": "interact with", "video": "watch", "document": "open document", "upload": "upload", "signature": "sign"}.get(kind, "view")
     extra = f" ({instr})" if instr else ""
-    return [f"would: {verb} '{title}'{extra} — button '{btn or 'next'}'"]
+    return [f"would: {verb} '{title}'{extra} — " + (f"button '{btn}'" if btn else "advance to next slide (no button label in metadata)")]
 
 
 def simulate_course(course: dict) -> dict:
@@ -66,7 +97,9 @@ def simulate_course(course: dict) -> dict:
     flow = course.get("flow") or {}
     lessons_out = []
     tot = {"lessons": 0, "slides": 0, "quizzes": 0, "seconds": 0.0, "unmapped": 0}
-    for l in flow.get("lessons") or []:
+    all_lessons = flow.get("lessons") or []
+    resume = None
+    for li, l in enumerate(all_lessons, 1):
         if (l.get("progress") or {}).get("completed"):
             continue
         steps = l.get("steps") or []
@@ -81,6 +114,9 @@ def simulate_course(course: dict) -> dict:
             if s.get("slideId") in seen:
                 start = i + 1
         start = min(start, len(steps) - 1)
+        if resume is None:
+            resume = {"lesson": li, "of": len(all_lessons), "lessonTitle": l.get("title"), "slide": start + 1, "slides": len(steps),
+                      "basis": "current attempt in lesson-progress/attempts" if seen else ("earlier lessons completed (lesson-progress)" if li > 1 else "nothing completed yet")}
         remaining = steps[start:]
         lines = [f"(resume at slide {start + 1} of {len(steps)})" if start else f"(start at slide 1 of {len(steps)})"]
         for n, s in enumerate(remaining, start + 1):
@@ -92,7 +128,7 @@ def simulate_course(course: dict) -> dict:
         tot["seconds"] += sum(_seconds(s) for s in remaining)
         lessons_out.append({"lesson": l.get("title"), "start": start + 1, "slides": len(remaining), "lines": lines})
     return {"courseId": course.get("courseId"), "title": course.get("title"), "status": course.get("status"), "state": course.get("state"),
-            "dueAt": course.get("dueAt"), "coverage": flow.get("coverage"), "lessons": lessons_out,
+            "dueAt": course.get("dueAt"), "coverage": flow.get("coverage"), "resumeAt": resume, "lessons": lessons_out,
             "summary": {"remainingLessons": tot["lessons"], "remainingSlides": tot["slides"], "remainingQuizzes": tot["quizzes"],
                         "estimatedMinutes": round(tot["seconds"] / 60, 1), "unmappedLessons": tot["unmapped"]}}
 
@@ -119,6 +155,9 @@ def render(rep: dict) -> str:
     for s in rep["incomplete"]:
         out.append("")
         out.append(f"▶ {s['title']} — {s['status']} ({s['state']}{', due ' + s['dueAt'][:10] if s.get('dueAt') else ''}) · map: {s.get('coverage')}")
+        r = s.get("resumeAt")
+        if r:
+            out.append(f"  Resume point: lesson {r['lesson']} of {r['of']} ('{r['lessonTitle']}'), slide {r['slide']} of {r['slides']} — basis: {r['basis']}")
         for l in s["lessons"]:
             out.append(f"  Lesson: {l['lesson']}")
             out += [f"    {x}" for x in l["lines"]]

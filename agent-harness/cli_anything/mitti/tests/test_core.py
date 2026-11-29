@@ -367,3 +367,16 @@ def test_strict_mode_blocks_every_write():
 def test_run_has_no_live_flag():
     names = {p.name for p in mitti_cli.run_cmd.params}
     assert names == {"all_accounts", "course_filter", "workers"}
+
+
+def test_dryrun_resume_point_and_titles():
+    from cli_anything.mitti.core import dryrun
+    st = lambda i, t, kind="reading", title=None, text=None: {"slideId": f"s{i}", "type": t, "kind": kind, "title": title, "controls": [{"role": "done button", "label": "Continue"}], "content": {"text": text or []}}
+    course = {"title": "SP", "status": "part-way", "state": "in-progress", "flow": {"lessons": [
+        {"title": "L1", "progress": {"completed": True}, "steps": [st(1, "title", title="Hi")]},
+        {"title": "L2", "progress": {"completed": False}, "attemptSlides": [], "steps": [st(2, "image-slider", text=["[image]", "MODULE 2"]), st(3, "scrollable", title="# **Big** heading"), st(4, "exit", "exit", "That's it")]},
+    ]}}
+    sim = dryrun.simulate_course(course)
+    assert sim["resumeAt"]["lesson"] == 2 and sim["resumeAt"]["slide"] == 1 and "earlier lessons completed" in sim["resumeAt"]["basis"]
+    text = "\n".join(sim["lessons"][0]["lines"])
+    assert "'MODULE 2'" in text and "'Big heading'" in text and "image-slider'" not in text
