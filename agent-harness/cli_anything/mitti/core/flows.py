@@ -105,6 +105,108 @@ ANSWER_FIELDS = {"answer", "answers", "categories", "pairs", "words", "statement
 SAFE_SURVEY = {"multiple-choice-survey"}  # declarations/surveys: options are not graded
 
 
+
+def _az(xs: list[str]) -> list[str]:
+    out = []
+    for x in xs:
+        if x and x not in out:
+            out.append(x)
+    return sorted(out, key=lambda v: v.lower())
+
+
+def _flat(v: Any) -> str:
+    return " ".join(_plain(v)) if isinstance(v, str) else ""
+
+
+# How each scored template is operated, from the template itself (EdApp/SafetyCulture Training player).
+# The post-submit screen layout is not in lesson metadata, so it is described generically and marked "not observed".
+QUIZ_TEMPLATES = {
+    "multiple-choice-game": ("single or multi select (tap options)", "{how}"),
+    "circle-the-answer": ("circle one (tap the phrase to circle it)", "Tap one phrase to circle it; the choice is checked straight away (not observed)"),
+    "chat": ("pick one reply (chat bubbles)", "Read the incoming chat message, then tap one reply bubble; it is checked straight away (not observed)"),
+    "categorise": ("drag into a category", "Drag the statement card into one of the categories; checked on drop (not observed)"),
+    "drag-to-match": ("drag each item into a bin", "Drag every item into one of the bins; checked as items are dropped or when all are placed (not observed)"),
+    "connect": ("draw lines between pairs", "Draw a line from each left-hand term to a right-hand description; checked when all are connected (not observed)"),
+    "game-true-or-false": ("swipe left/right per statement (timed)", "Tap to start, then swipe each statement card to the left or right label before the timer runs out"),
+    "missing-word": ("fill blanks from a word pool", "Drag words from the pool into each blank in the sentence; checked when all blanks are filled (not observed)"),
+}
+
+
+def quiz_detail(slide: dict, lesson: dict | None = None) -> dict:
+    """Everything a learner sees and does on a scored slide — options in display order where the metadata fixes it,
+    otherwise A–Z — and never which option is correct, scoring keys, or explanation text."""
+    d = slide.get("data") if isinstance(slide.get("data"), dict) else {}
+    t = slide.get("type") or ""
+    sel, how = QUIZ_TEMPLATES.get(t, ("interactive", "Interact with the slide as instructed (not observed)"))
+    q: dict[str, Any] = {"selection": sel, "instruction": _flat(d.get("prompt")) or None}
+    note = None
+    if t == "multiple-choice-game":
+        n = d.get("selectable") or 1
+        nopt = len([a for a in d.get("answers") or [] if isinstance(a, dict)])
+        q["selection"] = "single select" if n == 1 else (f"multi select (any that apply, up to {min(n, nopt)})")
+        opts = [_flat(a.get("content")) or ("[image]" if a.get("content") else "") for a in d.get("answers") or [] if isinstance(a, dict)]
+        if d.get("randomize"):
+            q["options"], note = _az(opts), "the player shuffles these on screen (randomize=on); listed A–Z"
+        else:
+            q["options"], note = [o for o in opts if o], "fixed display order (randomize=off)"
+        how = ("Tap one option; a single-select answer is checked as soon as it is tapped (template behaviour, not observed)" if n == 1
+               else "Tap every option that applies (tap again to deselect), then confirm with the player's submit control — its label is not in the metadata (not observed)")
+    elif t in ("circle-the-answer", "chat"):
+        a = d.get("answers") or {}
+        opts = ([a.get("correct")] if isinstance(a, dict) and a.get("correct") else []) + (list(a.get("incorrect") or []) if isinstance(a, dict) else [])
+        q["options"], note = _az([_flat(o) for o in opts if isinstance(o, str)]), "display order is set by the player, not stored; listed A–Z"
+        if t == "chat" and isinstance(d.get("message"), dict):
+            m = d["message"]
+            q["chat"] = {"sender": _flat(m.get("sender")), "responder": _flat(m.get("responder")), "message": _flat(m.get("content"))}
+    elif t == "categorise":
+        q["options"] = [_flat(c.get("text")) for c in d.get("categories") or [] if isinstance(c, dict) and _flat(c.get("text"))]
+        note = "categories in on-screen order"
+        if _flat(d.get("buttonText")):
+            q["card"] = _flat(d.get("buttonText"))
+    elif t == "drag-to-match":
+        q["items"] = _az([_flat((mq.get("question") or {}).get("content")) for mq in (slide.get("metadata") or {}).get("questions") or []])
+        q["options"], note = [_flat(x.get("name")) for x in d.get("list") or [] if isinstance(x, dict) and _flat(x.get("name"))], "bins in on-screen order; items listed A–Z (player order not stored)"
+        q["wrongDropsBounceBack"] = bool(d.get("reject"))
+    elif t == "connect":
+        pairs = [p for p in d.get("pairs") or [] if isinstance(p, dict)]
+        q["left"] = [_flat(p.get("left")) for p in pairs]
+        q["options"], note = _az([_flat(p.get("right")) for p in pairs]), "right-hand descriptions listed A–Z (on-screen order not stored)"
+    elif t == "game-true-or-false":
+        q["swipeLabels"] = [x for x in (_flat(d.get("falseText")), _flat(d.get("trueText"))) if x]
+        q["statements"] = [_flat(x.get("text")) for x in d.get("statements") or [] if isinstance(x, dict)]
+        q["intro"] = _flat(d.get("description")) or None
+        q["options"], note = q["swipeLabels"], "each statement card is swiped to one of these labels"
+    elif t == "missing-word":
+        mq = (slide.get("metadata") or {}).get("questions") or []
+        q["blanks"] = len(mq) or None
+        q["options"], note = _az([_flat(w) for w in d.get("words") or [] if isinstance(w, str)]), "word pool listed A–Z (includes distractors)"
+    q["optionsOrder"] = note
+    g = d.get("game") or {}
+    tm = (g.get("timer") or {}) if isinstance(g, dict) else {}
+    lim = tm.get("limit")
+    q["timer"] = "none" if lim in (None, -1, -1.0) or tm.get("isDisabled") else f"{int(lim) // 1000}s" + (f" (then '{_flat(tm.get('out-of-time-prompt'))}')" if tm.get("out-of-time-prompt") else "")
+    if isinstance(g, dict) and isinstance(g.get("stars"), dict):
+        q["starsPoints"] = f"{g['stars'].get('min')}–{g['stars'].get('max')} points by speed"
+    cc = d.get("challenge_configuration") or {}
+    if cc.get("weighting") is not None:
+        q["weighting"] = cc.get("weighting")
+    fb = d.get("answer") if isinstance(d.get("answer"), dict) else {}
+    heads = [x for x in (_flat(fb.get("correct")), _flat(fb.get("incorrect"))) if x]
+    q["feedback"] = {
+        "headings": {"right": _flat(fb.get("correct")) or None, "wrong": _flat(fb.get("incorrect")) or None} if heads else None,
+        "explanation": "an explanation/takeaway panel exists (text withheld: it reveals the answer)" if (_flat(fb.get("text")) or _flat(fb.get("takeaway"))) else "none in metadata",
+    }
+    done = _flat(d.get("doneText")) or "Continue"
+    q["sequence"] = [
+        f"1. Read the question{(' and instruction “' + q['instruction'] + '”') if q.get('instruction') else ''}.",
+        f"2. {how}.",
+        "3. Feedback screen: " + (f"heading “{q['feedback']['headings']['right']}” when right / “{q['feedback']['headings']['wrong']}” when wrong" if heads else "right/wrong indication") + ("; explanation panel shown (withheld here)" if q["feedback"]["explanation"].startswith("an") else "") + " — exact layout not observed (no attempt was made).",
+        f"4. Tap “{done}” to go to the next slide (right or wrong).",
+    ]
+    q["retry"] = "No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed."
+    return q
+
+
 def slide_content(slide: dict) -> dict:
     """Full learner-visible text of a slide. Quiz/game slides: question text only — never options' correctness,
     answer keys, feedback or explanations."""
@@ -123,15 +225,16 @@ def slide_content(slide: dict) -> dict:
             sentence = " ".join(head)
             for w in sorted(set(meta_q) | set(x for x in (d.get("words") or []) if isinstance(x, str)), key=len, reverse=True):
                 sentence = re.sub(rf"\b{re.escape(w)}\b", "____", sentence, flags=re.I)
-            return {"questions": [sentence] if sentence else []}
+            return {"questions": [sentence] if sentence else [], "quiz": quiz_detail(slide)}
         qs = list(head)
         if t in ("game-true-or-false", "drag-to-match", "chat", "connect"):
             items = [x for m in meta_q for x in _plain(m)]
             if t in ("game-true-or-false", "drag-to-match"):
-                items = sorted(set(items), key=items.index)
-                return {"questions": qs, "statements": items}
+                return {"questions": qs, "quiz": quiz_detail(slide)}
+            if t == "chat":
+                items = []
             qs += [x for x in items if x not in qs]
-        return {"questions": [q for q in qs if q]}
+        return {"questions": [q for q in qs if q], "quiz": quiz_detail(slide)}
     out: list[str] = list(head)
     c = d.get("content")
     if isinstance(c, str):
@@ -218,7 +321,7 @@ def record_observed(flow: dict) -> None:
     import datetime as _dt
     data = _observed()
     data[flow["courseId"]] = {"title": flow.get("title"), "observedAs": flow.get("account"), "observedAt": _dt.date.today().isoformat(),
-                              "lessons": [{k: v for k, v in l.items() if k in ("lessonId", "title", "type", "scoring", "containsSurvey", "steps")} for l in flow["lessons"]]}
+                              "lessons": [{k: v for k, v in l.items() if k in ("lessonId", "title", "type", "scoring", "containsSurvey", "rules", "steps")} for l in flow["lessons"]]}
     with open(OBSERVED_FILE, "w", encoding="utf-8") as fh:
         json.dump(data, fh, indent=1, ensure_ascii=False)
 
@@ -243,11 +346,16 @@ def course_flow(c: MittiClient, course_id: str, title: str | None = None, librar
             item = None
         if item:
             slides = sorted((item.get("configuration") or {}).get("slides") or [], key=lambda s: s.get("displayIndex") or 0)
-            entry.update({"source": "live lesson metadata", "scoring": item.get("isScoringEnabled"), "containsSurvey": item.get("doesContainSurvey"), "steps": [slide_step(s) for s in slides]})
+            ar = (item.get("features") or {}).get("attemptRestrictionApiResource") or {}
+            entry.update({"source": "live lesson metadata", "scoring": item.get("isScoringEnabled"), "containsSurvey": item.get("doesContainSurvey"),
+                          "rules": {"scoringEnabled": item.get("isScoringEnabled"), "totalStars": item.get("totalStars"), "starsEnabled": (item.get("features") or {}).get("areStarsEnabled"),
+                                    "resetCourseAfterAttempts": ar.get("resetCourseOnNumberAttempts"), "lockOnCompletion": ar.get("shouldLockOnCompletion"), "lockIntervalMin": ar.get("lockIntervalMin"),
+                                    "prerequisites": [p.get("title") for p in item.get("prerequisitesWithTitle") or [] if isinstance(p, dict)]},
+                          "steps": [slide_step(s) for s in slides]})
             observed += 1
         elif rec_lessons.get(l.get("lessonId"), {}).get("steps"):
             r = rec_lessons[l.get("lessonId")]
-            entry.update({"source": f"live lesson metadata read as {rec.get('observedAs')} on {rec.get('observedAt')} (course assigned to that login)", "scoring": r.get("scoring"), "containsSurvey": r.get("containsSurvey"), "steps": r["steps"]})
+            entry.update({"source": f"live lesson metadata read as {rec.get('observedAs')} on {rec.get('observedAt')} (course assigned to that login)", "scoring": r.get("scoring"), "containsSurvey": r.get("containsSurvey"), "rules": r.get("rules"), "steps": r["steps"]})
             observed += 1
         else:
             sl = next((x for x in (snap or {}).get("lessons", []) if x.get("id") == l.get("lessonId")), None)
@@ -279,6 +387,9 @@ def flow_markdown(f: dict) -> str:
         out.append("- Rules: " + ", ".join(f"{k}={v}" for k, v in f["rules"].items()))
     for i, l in enumerate(f.get("lessons", []), 1):
         out.append(f"\n**Lesson {i}: {l.get('title')}** — {l.get('source')}")
+        if l.get("rules"):
+            r = l["rules"]
+            out.append(f"- Lesson rules: scoring {'on' if r.get('scoringEnabled') else 'off (isScoringEnabled=false)'} · stars {r.get('totalStars')} · attempts: " + ("unlimited replays (no reset/lock configured)" if not r.get("resetCourseAfterAttempts") and not r.get("lockOnCompletion") and not r.get("lockIntervalMin") else f"reset after {r.get('resetCourseAfterAttempts')}, lock on completion {r.get('lockOnCompletion')}, lock interval {r.get('lockIntervalMin')} min") + (f" · prerequisites: {', '.join(r['prerequisites'])}" if r.get("prerequisites") else ""))
         if l.get("steps"):
             for n, s in enumerate(l["steps"], 1):
                 ctl = "; ".join(f"{c['role']}: \"{c['label']}\"" for c in s.get("controls", [])) or "-"
@@ -289,9 +400,31 @@ def flow_markdown(f: dict) -> str:
                     out.append(f"    > {ln}")
                 for ln in cn.get("questions") or []:
                     out.append(f"    > **Question:** {ln}")
-                if cn.get("statements"):
-                    out.append("    > Statements shown (learner judges each; answers not recorded):")
-                    out += [f"    > - {x}" for x in cn["statements"]]
+                qz = cn.get("quiz")
+                if qz:
+                    out.append(f"    > *Selection:* {qz['selection']}" + (f" · *instruction:* “{qz['instruction']}”" if qz.get("instruction") else "") + f" · *timer:* {qz.get('timer')}" + (f" · *weighting:* {qz['weighting']}" if qz.get("weighting") is not None else "") + (f" · *points:* {qz['starsPoints']}" if qz.get("starsPoints") else ""))
+                    if qz.get("chat"):
+                        out.append(f"    > *Chat:* {qz['chat'].get('sender') or 'Sender'}: “{qz['chat'].get('message')}”")
+                    if qz.get("intro"):
+                        out.append(f"    > *Intro:* {qz['intro']}")
+                    if qz.get("card"):
+                        out.append(f"    > *Statement card:* {qz['card']}")
+                    if qz.get("left"):
+                        out.append("    > *Left-hand terms:* " + " · ".join(qz["left"]))
+                    if qz.get("items"):
+                        out.append("    > *Items to place:* " + " · ".join(qz["items"]))
+                    if qz.get("statements"):
+                        out.append("    > *Statements (one card each):*")
+                        out += [f"    > - {x}" for x in qz["statements"]]
+                    if qz.get("blanks"):
+                        out.append(f"    > *Blanks:* {qz['blanks']}")
+                    if qz.get("options"):
+                        out.append(f"    > *Options* ({qz.get('optionsOrder')}; no correctness shown):")
+                        out += [f"    > - {x}" for x in qz["options"]]
+                    if "wrongDropsBounceBack" in qz:
+                        out.append(f"    > *Wrong drops bounce back:* {'yes' if qz['wrongDropsBounceBack'] else 'no'}")
+                    out.append("    > *Sequence:* " + " ".join(qz["sequence"]))
+                    out.append(f"    > *Retry:* {qz['retry']}")
                 if cn.get("options"):
                     out.append("    > Options (declaration/survey, not graded):")
                     out += [f"    > - {x}" for x in cn["options"]]

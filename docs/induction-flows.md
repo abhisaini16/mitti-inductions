@@ -5,6 +5,7 @@
 - Rules: isMandatory=True, isRecurring=True, dueBy={'type': 'relative', 'days': 14}, status=Published
 
 **Lesson 1: Code of Conduct** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 1 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "let's go" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 1
@@ -70,6 +71,12 @@
     > Poor Performance or Unacceptable Behaviour may result in you being removed from servicing Dimeo contracts and potentially cause the loss of the Dimeo contract with your Service Provider.
 9. `categorise` (Categorize) — interactive. Not Required for SP's · controls: instruction: "Drag to the correct category"; done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
     > **Question:** Not Required for SP's
+    > *Selection:* drag into a category · *instruction:* “Drag to the correct category” · *timer:* none · *weighting:* 1.0
+    > *Options* (categories in on-screen order; no correctness shown):
+    > - Not required for SP's
+    > - Not required for SP's
+    > *Sequence:* 1. Read the question and instruction “Drag to the correct category”. 2. Drag the statement card into one of the categories; checked on drop (not observed). 3. Feedback screen: right/wrong indication — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 10. `image-gallery` (Horizontal series) — reading. Bullying and Harassment Policy Dimeo is committed to ensuring that the working environmen… · controls: instruction: "Swipe to continue"; done button: "Continue" · records via api/Interactions/batch (view events)
     > [image]
     > Bullying and Harassment Policy
@@ -99,6 +106,7 @@
 14. `exit` (Exit Lesson) — exit.  · controls: button: "Exit Lesson" · records via api/lesson-progress, api/slide-progress, api/stars
 
 **Lesson 2: Emergency Safety and Evacuation** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 1 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "let's go" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 2
@@ -144,7 +152,9 @@
     > Do not attempt to extinguish fires or retrieve personal items from the site
 6. `game-true-or-false` (Left or right) — quiz · 11 question(s). What should you do in an emergency evacuation? · controls: instruction: "Swipe to answer"; done button: "Move on" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
     > **Question:** What should you do in an emergency evacuation?
-    > Statements shown (learner judges each; answers not recorded):
+    > *Selection:* swipe left/right per statement (timed) · *instruction:* “Swipe to answer” · *timer:* 20s · *weighting:* 1.0 · *points:* 1000–10000 points by speed
+    > *Intro:* Swipe the incorrect statements to the left and the true statements to the right.
+    > *Statements (one card each):*
     > - Raise the alarm and dial 000
     > - Leave the workplace via the nearest safe exit
     > - Stay inside the workplace
@@ -156,11 +166,17 @@
     > - Wait at the assembly point for further instruction from the fire wardens
     > - Leave the premise and return home
     > - Wait for the all-clear before returning back to your workplace
+    > *Options* (each statement card is swiped to one of these labels; no correctness shown):
+    > - False
+    > - True
+    > *Sequence:* 1. Read the question and instruction “Swipe to answer”. 2. Tap to start, then swipe each statement card to the left or right label before the timer runs out. 3. Feedback screen: right/wrong indication — exact layout not observed (no attempt was made). 4. Tap “Move on” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 7. `exit` (Exit Lesson) — exit. Nice work! · controls: button: "Exit Lesson" · records via api/lesson-progress, api/slide-progress, api/stars
     > Nice work!
     > You've completed this lesson.
 
 **Lesson 3: Incident Reporting** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 2 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "let's go" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 3
@@ -183,10 +199,23 @@
     > • Provide copies to the Dimeo  WHS representative
 3. `multiple-choice-game` (Multiple Choice) — quiz · 1 question(s). Why is it important to report incidents and hazards? · controls: instruction: "Select all the correct answers"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
     > **Question:** Why is it important to report incidents and hazards?
+    > *Selection:* multi select (any that apply, up to 2) · *instruction:* “Select all the correct answers” · *timer:* none · *weighting:* 1.0
+    > *Options* (the player shuffles these on screen (randomize=on); listed A–Z; no correctness shown):
+    > - Prevent re-occurrence of an incident
+    > - Provide data allowing trends to be measured and programs designed to reduce risk
+    > *Sequence:* 1. Read the question and instruction “Select all the correct answers”. 2. Tap every option that applies (tap again to deselect), then confirm with the player's submit control — its label is not in the metadata (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 4. `connect` (Connect) — interactive. How well do you know these terms? · controls: instruction: "Draw a line between each pair"; done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
     > **Question:** How well do you know these terms?
     > **Question:** **Near-miss incident**
     > **Question:** **Loss / damage incident**
+    > *Selection:* draw lines between pairs · *instruction:* “Draw a line between each pair” · *timer:* none · *weighting:* 1.0
+    > *Left-hand terms:* **Near-miss incident** · **Loss / damage incident**
+    > *Options* (right-hand descriptions listed A–Z (on-screen order not stored); no correctness shown):
+    > - a narrowly avoided incident
+    > - harm or injury to person or damage to property
+    > *Sequence:* 1. Read the question and instruction “Draw a line between each pair”. 2. Draw a line from each left-hand term to a right-hand description; checked when all are connected (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 5. `expandable-list` (Expandable list) — interactive. Incident Management · controls: instruction: "Select an item to see more"; done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
     > Incident Management
     > • Incident Reporting
@@ -207,6 +236,7 @@
     > You've completed this lesson.
 
 **Lesson 4: Hazard Identification** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 0 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "let's go" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 4
@@ -271,6 +301,7 @@
     > You've completed this lesson.
 
 **Lesson 5: Personal Protective Equipment** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 1 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "let's go" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 5
@@ -309,6 +340,13 @@
     >   Contact your Supervisor &/or Dimeo WHS representative to supply
 4. `categorise` (Categorize) — interactive. Is the following statement true or false? · controls: instruction: "Drag to the correct category"; button: "Wearing PPE when handling chemicals is optional"; done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
     > **Question:** Is the following statement true or false?
+    > *Selection:* drag into a category · *instruction:* “Drag to the correct category” · *timer:* none · *weighting:* 1.0
+    > *Statement card:* Wearing PPE when handling chemicals is optional
+    > *Options* (categories in on-screen order; no correctness shown):
+    > - True
+    > - False
+    > *Sequence:* 1. Read the question and instruction “Drag to the correct category”. 2. Drag the statement card into one of the categories; checked on drop (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 5. `text-sequence` (Sequence) — reading. Summary · controls: instruction: "Read more"; done button: "Continue"; go to previous step: "Back" · records via api/Interactions/batch (view events)
     > Summary
     > Employees is responsible for following the requirements of the PPE policies. This involves:
@@ -322,6 +360,7 @@
     > You've completed this lesson.
 
 **Lesson 6: Safe Lifting** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 1 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "let's go" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 6
@@ -343,6 +382,13 @@
     > 5. Keep the arms and elbows close to the body
 3. `categorise` (Categorize) — interactive. Is the following statement true or false? · controls: instruction: "Drag to the correct category"; button: "Always plan before you start lifting any object"; done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
     > **Question:** Is the following statement true or false?
+    > *Selection:* drag into a category · *instruction:* “Drag to the correct category” · *timer:* none · *weighting:* 1.0
+    > *Statement card:* Always plan before you start lifting any object
+    > *Options* (categories in on-screen order; no correctness shown):
+    > - True
+    > - False
+    > *Sequence:* 1. Read the question and instruction “Drag to the correct category”. 2. Drag the statement card into one of the categories; checked on drop (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 4. `image-gallery` (Horizontal series) — reading.  · controls: instruction: "Swipe to continue"; done button: "Continue" · records via api/Interactions/batch (view events)
     > [image]
     > Know your limits.
@@ -401,6 +447,7 @@
     > You've completed this lesson.
 
 **Lesson 7: Site and Staff Security** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 1 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "let's go" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 7
@@ -447,10 +494,18 @@
     > 2. Never accompany anyone who does not have a valid security clearance to enter the building.
 5. `circle-the-answer` (Circle the answer) — quiz · 1 question(s). What would happen to an employee who is seen to have left a secure door propped open? · controls: instruction: "Circle the correct answer"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
     > **Question:** What would happen to an employee who is seen to have left a secure door propped open?
+    > *Selection:* circle one (tap the phrase to circle it) · *instruction:* “Circle the correct answer” · *timer:* none · *weighting:* 1.0
+    > *Options* (display order is set by the player, not stored; listed A–Z; no correctness shown):
+    > - Nothing, this is allowed
+    > - They may be immediately dismissed
+    > - They will be given a warning and reported to their supervisor
+    > *Sequence:* 1. Read the question and instruction “Circle the correct answer”. 2. Tap one phrase to circle it; the choice is checked straight away (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 6. `exit` (Exit Lesson) — exit. Well done!! · controls: button: "Exit Lesson" · records via api/lesson-progress, api/slide-progress, api/stars
     > Well done!!
 
 **Lesson 8: Customer Courtesy** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 1 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "let's go" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 8
@@ -490,10 +545,20 @@
     > **Question:** [image]
     > **Question:** Which actions **should you do** at work?
     > **Question:** *Select **all** correct answers.*
+    > *Selection:* multi select (any that apply, up to 5) · *instruction:* “Select all correct answers” · *timer:* none · *weighting:* 1.0
+    > *Options* (the player shuffles these on screen (randomize=on); listed A–Z; no correctness shown):
+    > - Maintain a clean uniform
+    > - Maintain good personal hygiene
+    > - Make yourself known to others in the area
+    > - Smile and acknowledge all persons within the area
+    > - Use personal devices
+    > *Sequence:* 1. Read the question and instruction “Select all correct answers”. 2. Tap every option that applies (tap again to deselect), then confirm with the player's submit control — its label is not in the metadata (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 4. `exit` (Exit Lesson) — exit. That's it for Customer Courtesy. · controls: button: "Exit Lesson" · records via api/lesson-progress, api/slide-progress, api/stars
     > That's it for Customer Courtesy.
 
 **Lesson 9: Harassment and Bullying Procedure** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 2 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "Continue" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 9
@@ -527,6 +592,13 @@
     > It will automatically result in a **formal investigation**, which if proven, may result in disciplinary action being taken against the perpetrator, which may include **dismissal**.
 6. `categorise` (Categorize) — interactive. Is the following statement true or false? · controls: instruction: "Drag to the correct category"; button: "Employees who experience bullying can seek to resolve the s…"; done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
     > **Question:** Is the following statement true or false?
+    > *Selection:* drag into a category · *instruction:* “Drag to the correct category” · *timer:* none · *weighting:* 1.0
+    > *Statement card:* Employees who experience bullying can seek to resolve the situation informally or formally.
+    > *Options* (categories in on-screen order; no correctness shown):
+    > - True
+    > - False
+    > *Sequence:* 1. Read the question and instruction “Drag to the correct category”. 2. Drag the statement card into one of the categories; checked on drop (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 7. `comparison` (Comparison) — interactive. Informal Complaints Procedure · controls: instruction: "Drag to reveal the content"; done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
     > Informal Complaints Procedure
     > SP Staff should contact their SP Supervisor or nominated HR support representative to discuss an informal complaint procedure.
@@ -543,6 +615,13 @@
     > All parties will be given a **right of appeal**.
 9. `circle-the-answer` (Circle the answer) — quiz · 1 question(s). Who should you make an informal complaint to? · controls: instruction: "Circle the correct answer"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
     > **Question:** Who should you make an informal complaint to?
+    > *Selection:* circle one (tap the phrase to circle it) · *instruction:* “Circle the correct answer” · *timer:* none · *weighting:* 1.0
+    > *Options* (display order is set by the player, not stored; listed A–Z; no correctness shown):
+    > - Dimeo Compliance
+    > - SP Supervisor or thier nominated HR contact or Dimeo WHS representative or Area Manager
+    > - The Client
+    > *Sequence:* 1. Read the question and instruction “Circle the correct answer”. 2. Tap one phrase to circle it; the choice is checked straight away (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 10. `text-sequence` (Sequence) — reading. Principles · controls: instruction: "Read more"; done button: "Continue"; label: "Step"; go to previous step: "Back" · records via api/Interactions/batch (view events)
     > Principles
     > The principles which apply to the workplace harassment and bullying complaints procedure are:
@@ -567,6 +646,7 @@
     > Nice work. You've completed this lesson.
 
 **Lesson 10: Grievance Reporting Procedure** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 1 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "Continue" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 10
@@ -586,6 +666,13 @@
     > Step 5 - If unresolved after the above the Dimeo representative or external mediator will inform as to the appropriate available options.
 3. `categorise` (Categorize) — interactive. Is the following statement true or false? · controls: instruction: "Drag to the correct category"; button: "Employees who have a grievance can seek to resolve the situ…"; done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
     > **Question:** Is the following statement true or false?
+    > *Selection:* drag into a category · *instruction:* “Drag to the correct category” · *timer:* none · *weighting:* 1.0
+    > *Statement card:* Employees who have a grievance can seek to resolve the situation informally or formally.
+    > *Options* (categories in on-screen order; no correctness shown):
+    > - True
+    > - False
+    > *Sequence:* 1. Read the question and instruction “Drag to the correct category”. 2. Drag the statement card into one of the categories; checked on drop (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 4. `text-sequence` (Sequence) — reading. Informal Grievance or Complaints Procedure · controls: instruction: "Read more"; done button: "Continue"; go to previous step: "Back" · records via api/Interactions/batch (view events)
     > Informal Grievance or Complaints Procedure
     > SP Staff should contact their Supervisor or nominated HR support representative to discuss an informal grievance or complaint procedure.
@@ -614,6 +701,7 @@
     > Nice work. You've completed this lesson.
 
 **Lesson 11: Modern Slavery Toolbox** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 0 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "Continue" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 11
@@ -663,6 +751,7 @@
     > You've completed this lesson.
 
 **Lesson 12: Speak Up (Whistleblower) Policy** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 1 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "Continue" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 12
@@ -683,6 +772,17 @@
 3. `multiple-choice-game` (Multiple Choice) — quiz · 1 question(s). Who should you report incidents to? · controls: instruction: "Select the correct answers"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
     > **Question:** Who should you report incidents to?
     > **Question:** *Select the all that apply*
+    > *Selection:* multi select (any that apply, up to 7) · *instruction:* “Select the correct answers” · *timer:* none · *weighting:* 1.0
+    > *Options* (fixed display order (randomize=off); no correctness shown):
+    > - Dimeo WHS Representative or Area Manager
+    > - Dimeo Compliance Manager -Whistleblower Protection Officer
+    > - CEO, CFO or Director
+    > - Dimeo’s auditor (PWC)
+    > - the Chair or another Board member
+    > - Law enforcement authorities
+    > - Independent workplace consultants (Rehab Options)
+    > *Sequence:* 1. Read the question and instruction “Select the correct answers”. 2. Tap every option that applies (tap again to deselect), then confirm with the player's submit control — its label is not in the metadata (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 4. `comparison` (Comparison) — interactive. Dimeo Stakeholder Protection · controls: instruction: "Drag to reveal the content"; done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
     > Dimeo Stakeholder Protection
     > [image]
@@ -703,6 +803,7 @@
     > Nice work. You've completed this lesson.
 
 **Lesson 13: Labour and Employment Policy** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 0 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "Continue" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 13
@@ -745,6 +846,7 @@
 - Rules: isMandatory=True, isRecurring=False, dueBy={'type': 'relative', 'days': 30}, status=Published
 
 **Lesson 1: Modern Slavery Express Training for JLL & Supply Partners** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 0 · attempts: unlimited replays (no reset/lock configured)
 1. `title` (Title) — reading. Modern Slavery Express Training for JLL & Supply Partners · controls: button: "Ok, let's go!" · records via api/Interactions/batch (view events)
     > Modern Slavery Express Training for JLL & Supply Partners
 2. `scrollable` (Scrolling text) — reading. Modern Slavery Express Training for JLL & Supply Partners · controls: instruction: "Scroll to see more"; done button: "Continue" · records via api/Interactions/batch (view events)
@@ -776,6 +878,7 @@
 - Rules: isMandatory=True, isRecurring=False, dueBy={'type': 'relative', 'days': 30}, status=Published
 
 **Lesson 1: Code of Conduct ** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 2 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "let's go" · records via api/Interactions/batch (view events)
     > [image]
     > Module 1 - Code of Conduct
@@ -837,11 +940,16 @@
     > You must report any accidents, hazards or problems immediately to a supervisor
 8. `drag-to-match` (Drag to match) — interactive. ## Which of the following actions can you do while working at Dimeo? · controls: instruction: "DRAG THE ACTIONS INTO YES OR NO"; done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
     > **Question:** Which of the following actions can you do while working at Dimeo?
-    > Statements shown (learner judges each; answers not recorded):
-    > - Consume alcohol or smoke on Dimeo or client premises
-    > - Only place rubbish in designated rubbish bins or bins clearly marked as "rubbish"
-    > - Use Dimeo's equipment for gambling purposes
-    > - Leave all confidential material locked away
+    > *Selection:* drag each item into a bin · *instruction:* “DRAG THE ACTIONS INTO YES OR NO” · *timer:* none · *weighting:* 1.0
+    > *Items to place:* Consume alcohol or smoke on Dimeo or client premises · Leave all confidential material locked away · Only place rubbish in designated rubbish bins or bins clearly marked as "rubbish" · Use Dimeo's equipment for gambling purposes
+    > *Options* (bins in on-screen order; items listed A–Z (player order not stored); no correctness shown):
+    > - No
+    > - Yes
+    > - No
+    > - Yes
+    > *Wrong drops bounce back:* no
+    > *Sequence:* 1. Read the question and instruction “DRAG THE ACTIONS INTO YES OR NO”. 2. Drag every item into one of the bins; checked as items are dropped or when all are placed (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 9. `comparison` (Comparison) — interactive. Employee Performance Management Policy · controls: instruction: "Drag to reveal the content"; done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
     > Employee Performance Management Policy
     > [image]
@@ -854,6 +962,13 @@
 11. `categorise` (Categorize) — interactive. Time for a quick review... Is the following statement true or false about Dimeo's Employe… · controls: instruction: "Drag to the correct category"; button: "Poor performance may lead to your employment status being r…"; done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
     > **Question:** Time for a quick review...
     > **Question:** Is the following statement true or false about Dimeo's Employee Performance Management Policy?
+    > *Selection:* drag into a category · *instruction:* “Drag to the correct category” · *timer:* none · *weighting:* 1.0
+    > *Statement card:* Poor performance may lead to your employment status being reviewed
+    > *Options* (categories in on-screen order; no correctness shown):
+    > - Yes, that's true
+    > - No, that's not right
+    > *Sequence:* 1. Read the question and instruction “Drag to the correct category”. 2. Drag the statement card into one of the categories; checked on drop (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 12. `image-gallery` (Horizontal series) — reading. # Bullying and Harassment Policy ## Dimeo is committed to ensuring that the working envir… · controls: instruction: "Swipe to continue"; done button: "Continue" · records via api/Interactions/batch (view events)
     > [image]
     > Bullying and Harassment Policy
@@ -899,6 +1014,7 @@
 - Rules: isMandatory=True, isRecurring=False, dueBy={'type': 'relative', 'days': 30}, status=Published
 
 **Lesson 1: Site and Staff Security** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 1 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "let's go" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 6
@@ -946,10 +1062,18 @@
     > 2. Never accompany anyone who does not have a valid security clearance to enter the building.
 5. `circle-the-answer` (Circle the answer) — quiz · 1 question(s). What would happen to an employee who is seen to have left a secure door propped open? · controls: instruction: "Circle the correct answer"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
     > **Question:** What would happen to an employee who is seen to have left a secure door propped open?
+    > *Selection:* circle one (tap the phrase to circle it) · *instruction:* “Circle the correct answer” · *timer:* none · *weighting:* 1.0
+    > *Options* (display order is set by the player, not stored; listed A–Z; no correctness shown):
+    > - Nothing, this is allowed
+    > - They may be immediately dismissed
+    > - They will be given a warning and reported to their supervisor
+    > *Sequence:* 1. Read the question and instruction “Circle the correct answer”. 2. Tap one phrase to circle it; the choice is checked straight away (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 6. `exit` (Exit Lesson) — exit. Well done!! You have completed Module 6 · controls: button: "Exit Lesson" · records via api/lesson-progress, api/slide-progress, api/stars
     > Well done!! You have completed Module 6
 
 **Lesson 2: Customer Courtesy** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 3 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "let's go" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 7
@@ -988,17 +1112,40 @@
     > You **must not** use personal devices at work this includes using them to listen to music.
 3. `circle-the-answer` (Circle the answer) — quiz · 1 question(s). What should you do if the workspace you are trying to clean is busy? · controls: instruction: "Circle the correct answer"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
     > **Question:** What should you do if the workspace you are trying to clean is busy?
+    > *Selection:* circle one (tap the phrase to circle it) · *instruction:* “Circle the correct answer” · *timer:* none · *weighting:* 1.0
+    > *Options* (display order is set by the player, not stored; listed A–Z; no correctness shown):
+    > - Advise your supervisor immediately
+    > - Come back another time
+    > - I'm not sure
+    > *Sequence:* 1. Read the question and instruction “Circle the correct answer”. 2. Tap one phrase to circle it; the choice is checked straight away (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 4. `chat` (Chat) — interactive. What should you do in this situation? · controls: instruction: "Select the correct answer"; done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
     > **Question:** What should you do in this situation?
-    > **Question:** You cannot clean this area today, as we are holding an all-day seminar in this room.
+    > *Selection:* pick one reply (chat bubbles) · *instruction:* “Select the correct answer” · *timer:* none · *weighting:* 1.0
+    > *Chat:* The customer says: “You cannot clean this area today, as we are holding an all-day seminar in this room.”
+    > *Options* (display order is set by the player, not stored; listed A–Z; no correctness shown):
+    > - Advise the customer that another employee will come back during the night to clean it.
+    > - Advise the customer you are leaving and report that the area has not been attended to your supervisor.
+    > *Sequence:* 1. Read the question and instruction “Select the correct answer”. 2. Read the incoming chat message, then tap one reply bubble; it is checked straight away (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 5. `multiple-choice-game` (Multiple Choice) — quiz · 1 question(s). https://media.edapp.com/image/upload/v1652680418/ringo-uploads/5cd4c72ca57da617efff2a76/c… · controls: instruction: "Select all correct answers"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
     > **Question:** [image]
     > **Question:** Which actions **should you do** at work?
     > **Question:** *Select **all** correct answers.*
+    > *Selection:* multi select (any that apply, up to 5) · *instruction:* “Select all correct answers” · *timer:* none · *weighting:* 1.0
+    > *Options* (the player shuffles these on screen (randomize=on); listed A–Z; no correctness shown):
+    > - Maintain a clean uniform
+    > - Maintain good personal hygiene
+    > - Make yourself known to others in the area
+    > - Smile and acknowledge all persons within the area
+    > - Use personal devices
+    > *Sequence:* 1. Read the question and instruction “Select all correct answers”. 2. Tap every option that applies (tap again to deselect), then confirm with the player's submit control — its label is not in the metadata (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 6. `exit` (Exit Lesson) — exit. That's it for Customer Courtesy · controls: button: "Exit Lesson" · records via api/lesson-progress, api/slide-progress, api/stars
     > That's it for Customer Courtesy
 
 **Lesson 3: Harassment and Bullying Procedure** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 2 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "Continue" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 8
@@ -1034,6 +1181,13 @@
     > It will automatically result in a **formal investigation**, which if proven, may result in disciplinary action being taken against the perpetrator, which may include **dismissal**.
 6. `categorise` (Categorize) — interactive. Is the following statement true or false? · controls: instruction: "Drag to the correct category"; button: "Employees who experience bullying can seek to resolve the s…"; done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
     > **Question:** Is the following statement true or false?
+    > *Selection:* drag into a category · *instruction:* “Drag to the correct category” · *timer:* none · *weighting:* 1.0
+    > *Statement card:* Employees who experience bullying can seek to resolve the situation informally or formally.
+    > *Options* (categories in on-screen order; no correctness shown):
+    > - True
+    > - False
+    > *Sequence:* 1. Read the question and instruction “Drag to the correct category”. 2. Drag the statement card into one of the categories; checked on drop (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 7. `comparison` (Comparison) — interactive. Informal Complaints Procedure · controls: instruction: "Drag to reveal the content"; done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
     > Informal Complaints Procedure
     > Employees should contact their **Supervisor** or **nominated HR support representative** to discuss an informal complaint procedure.
@@ -1050,6 +1204,13 @@
     > All parties will be given a **right of appeal**.
 9. `circle-the-answer` (Circle the answer) — quiz · 1 question(s). Who should you make an informal complaint to? · controls: instruction: "Circle the correct answer"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
     > **Question:** Who should you make an informal complaint to?
+    > *Selection:* circle one (tap the phrase to circle it) · *instruction:* “Circle the correct answer” · *timer:* none · *weighting:* 1.0
+    > *Options* (display order is set by the player, not stored; listed A–Z; no correctness shown):
+    > - Executive Manager
+    > - General Manager
+    > - Supervisor or nominated HR support representative
+    > *Sequence:* 1. Read the question and instruction “Circle the correct answer”. 2. Tap one phrase to circle it; the choice is checked straight away (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 10. `text-sequence` (Sequence) — reading. Principles · controls: instruction: "Read more"; done button: "Continue"; label: "Step"; go to previous step: "Back" · records via api/Interactions/batch (view events)
     > Principles
     > The principles which apply to the workplace harassment and bullying complaints procedure are:
@@ -1074,6 +1235,7 @@
     > Nice work. You've completed this lesson.
 
 **Lesson 4: Grievance Reporting Procedure** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 1 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "Continue" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 9
@@ -1117,11 +1279,20 @@
 6. `multiple-choice-game` (Multiple Choice) — quiz · 1 question(s). Who should you contact to lodge an informal complaint? · controls: instruction: "Select the correct answer"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
     > **Question:** Who should you contact to lodge an informal complaint?
     > **Question:** Select the two correct options
+    > *Selection:* multi select (any that apply, up to 2) · *instruction:* “Select the correct answer” · *timer:* none · *weighting:* 1.0
+    > *Options* (fixed display order (randomize=off); no correctness shown):
+    > - Supervisor
+    > - Nominated HR support representative
+    > - Executive Manager
+    > - Executive General Manager
+    > *Sequence:* 1. Read the question and instruction “Select the correct answer”. 2. Tap every option that applies (tap again to deselect), then confirm with the player's submit control — its label is not in the metadata (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 7. `exit` (Exit Lesson) — exit. That's it! · controls: button: "Exit Lesson" · records via api/lesson-progress, api/slide-progress, api/stars
     > That's it!
     > Nice work. You've completed this lesson.
 
 **Lesson 5: Modern Slavery ** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 2 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "Continue" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 10
@@ -1161,6 +1332,13 @@
     > **Question:** [image]
     > **Question:** **True or False?**
     > **Question:** The  **cleaning industry** is a sector that has the **potential to pose modern slavery risks**
+    > *Selection:* single select · *instruction:* “Select the correct answer” · *timer:* none · *weighting:* 1.0
+    > *Options* (the player shuffles these on screen (randomize=on); listed A–Z; no correctness shown):
+    > - I'm not sure
+    > - No, that's incorrect
+    > - Yes, that's correct
+    > *Sequence:* 1. Read the question and instruction “Select the correct answer”. 2. Tap one option; a single-select answer is checked as soon as it is tapped (template behaviour, not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 6. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "Continue" · records via api/Interactions/batch (view events)
     > Remediation Process
     > Dimeo supports the **UN Guiding Principle**’s approach to **remediation of adverse human rights impacts**, such as modern slavery.
@@ -1171,11 +1349,20 @@
     > If this is unsuccessful, Dimeo will **end our supply/contract relationship** with the entity that caused the impact.
 7. `multiple-choice-game` (Multiple Choice) — quiz · 1 question(s). What will Dimeo do if an instance of Modern Slavery is discovered? · controls: instruction: "Select the correct answers"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
     > **Question:** What will Dimeo do if an instance of Modern Slavery is discovered?
+    > *Selection:* single select · *instruction:* “Select the correct answers” · *timer:* none · *weighting:* 1.0
+    > *Options* (the player shuffles these on screen (randomize=on); listed A–Z; no correctness shown):
+    > - **Rectify the anomaly** that enabled the situation to occur, and to **prevent its recurrence**
+    > - **Work with the supply chain entity to prevent or mitigate the harm and its recurrence.**
+    > - All of the above
+    > - Remediating the adverse impact by cause to the victim
+    > *Sequence:* 1. Read the question and instruction “Select the correct answers”. 2. Tap one option; a single-select answer is checked as soon as it is tapped (template behaviour, not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 8. `exit` (Exit Lesson) — exit. Nice work! · controls: button: "Exit Lesson" · records via api/lesson-progress, api/slide-progress, api/stars
     > Nice work!
     > You've completed this lesson.
 
 **Lesson 6: Speak Up (Whistleblower) Policy** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 1 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "Continue" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 11
@@ -1208,6 +1395,15 @@
     > • Threats of any of the above.
 4. `missing-word` (Missing words) — quiz · 2 question(s). A Dimeo Stakeholder who intentionally makes a ____ report may be subjected to disciplinar… · controls: instruction: "Drag in the missing words"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
     > **Question:** A Dimeo Stakeholder who intentionally makes a ____ report may be subjected to disciplinary proceedings, including ____.
+    > *Selection:* fill blanks from a word pool · *instruction:* “Drag in the missing words” · *timer:* none · *weighting:* 1.0
+    > *Blanks:* 2
+    > *Options* (word pool listed A–Z (includes distractors); no correctness shown):
+    > - charges
+    > - dismissal
+    > - false
+    > - true
+    > *Sequence:* 1. Read the question and instruction “Drag in the missing words”. 2. Drag words from the pool into each blank in the sentence; checked when all blanks are filled (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 5. `multiple-choice-survey` (Survey) — survey.  · controls: instruction: "Select the best response"; done button: "Continue" · records via api/Interactions/batch
     > **Employee Declaration**
     > You have completed the lesson on Speak Up (Whistleblower) Policy.
@@ -1220,6 +1416,7 @@
     > Nice work. You've completed this lesson.
 
 **Lesson 7: Labour and Employment Policy** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 1 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "Continue" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 12
@@ -1283,6 +1480,14 @@
 9. `multiple-choice-game` (Multiple Choice) — quiz · 1 question(s). Time to test what you've learnt so far. · controls: instruction: "Select all the correct answer"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
     > **Question:** Time to test what you've learnt so far.
     > **Question:** Select three documents below which will regulate your work at Dimeo?
+    > *Selection:* multi select (any that apply, up to 3) · *instruction:* “Select all the correct answer” · *timer:* none · *weighting:* 1.0
+    > *Options* (the player shuffles these on screen (randomize=on); listed A–Z; no correctness shown):
+    > - Cleaning Service Award 2020
+    > - Fair Work Information Statement
+    > - Job Description
+    > - Pay Slip
+    > *Sequence:* 1. Read the question and instruction “Select all the correct answer”. 2. Tap every option that applies (tap again to deselect), then confirm with the player's submit control — its label is not in the metadata (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 10. `image-gallery` (Horizontal series) — reading. # Annual Wage Reviews · controls: instruction: "Swipe to continue"; done button: "Continue" · records via api/Interactions/batch (view events)
     > Annual Wage Reviews
     > [image]
@@ -1344,6 +1549,7 @@
 - Rules: isMandatory=True, isRecurring=False, dueBy={'type': 'relative', 'days': 30}, status=Published
 
 **Lesson 1: Emergency Safety and Evacuation ** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 0 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "let's go" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 2
@@ -1396,6 +1602,7 @@
     > You've completed this lesson.
 
 **Lesson 2: Personal Protective Equipment ** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 1 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "let's go" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 3
@@ -1433,6 +1640,13 @@
     >   All PPE must be kept clean and properly maintained. PPE must not be shared.
 4. `categorise` (Categorize) — interactive. Is the following statement true or false? · controls: instruction: "Drag to the correct category"; button: "Wearing PPE when handling chemicals is optional"; done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
     > **Question:** Is the following statement true or false?
+    > *Selection:* drag into a category · *instruction:* “Drag to the correct category” · *timer:* none · *weighting:* 1.0
+    > *Statement card:* Wearing PPE when handling chemicals is optional
+    > *Options* (categories in on-screen order; no correctness shown):
+    > - True
+    > - False
+    > *Sequence:* 1. Read the question and instruction “Drag to the correct category”. 2. Drag the statement card into one of the categories; checked on drop (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 5. `text-sequence` (Sequence) — reading. Summary · controls: instruction: "Read more"; done button: "Continue"; go to previous step: "Back" · records via api/Interactions/batch (view events)
     > Summary
     > Employees is responsible for following the requirements of the PPE policies. This involves:
@@ -1446,6 +1660,7 @@
     > You've completed this lesson.
 
 **Lesson 3: Safe Lifting ** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 1 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "let's go" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 4
@@ -1468,6 +1683,13 @@
     > 5. Keep the arms and elbows close to the body
 3. `categorise` (Categorize) — interactive. Is the following statement true or false? · controls: instruction: "Drag to the correct category"; button: "Always plan before you start lifting any object"; done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
     > **Question:** Is the following statement true or false?
+    > *Selection:* drag into a category · *instruction:* “Drag to the correct category” · *timer:* none · *weighting:* 1.0
+    > *Statement card:* Always plan before you start lifting any object
+    > *Options* (categories in on-screen order; no correctness shown):
+    > - True
+    > - False
+    > *Sequence:* 1. Read the question and instruction “Drag to the correct category”. 2. Drag the statement card into one of the categories; checked on drop (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 4. `image-gallery` (Horizontal series) — reading.  · controls: instruction: "Swipe to continue"; done button: "Continue" · records via api/Interactions/batch (view events)
     > [image]
     > Know your limits.
@@ -1563,6 +1785,7 @@
     > You've completed this lesson.
 
 **Lesson 4: Hazard Identification and Incident Reporting ** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 1 · attempts: unlimited replays (no reset/lock configured)
 1. `image-slider` (Vertical series) — reading.  · controls: instruction: "Swipe up to see more"; done button: "let's go" · records via api/Interactions/batch (view events)
     > [image]
     > MODULE 5
@@ -1647,6 +1870,12 @@
     > • Provide copies to WHS representative
 12. `multiple-choice-game` (Multiple Choice) — quiz · 1 question(s). Why is it important to report incidents and hazards? · controls: instruction: "Select all the correct answers"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
     > **Question:** Why is it important to report incidents and hazards?
+    > *Selection:* multi select (any that apply, up to 2) · *instruction:* “Select all the correct answers” · *timer:* none · *weighting:* 1.0
+    > *Options* (the player shuffles these on screen (randomize=on); listed A–Z; no correctness shown):
+    > - Prevent re-occurrence of an incident
+    > - Provide data allowing trends to be measured and programs designed to reduce risk
+    > *Sequence:* 1. Read the question and instruction “Select all the correct answers”. 2. Tap every option that applies (tap again to deselect), then confirm with the player's submit control — its label is not in the metadata (not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 13. `expandable-list` (Expandable list) — interactive. Incident Management · controls: instruction: "Select an item to see more"; done button: "Continue" · records via api/Interactions/batch, api/game (scored games)
     > Incident Management
     > • Incident Reporting
@@ -1677,6 +1906,7 @@
 - Rules: isMandatory=True, isRecurring=False, dueBy={'type': 'relative', 'days': 7}, status=Published
 
 **Lesson 1: Staff Attendance System** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 0 · attempts: unlimited replays (no reset/lock configured)
 1. `title` (Title) — reading. Dimeo Staff Attendance System · controls: button: "Ok, let's go!" · records via api/Interactions/batch (view events)
     > Dimeo Staff Attendance System
     > • Accessing Your Account
@@ -1806,6 +2036,7 @@
 - Rules: isMandatory=False, isRecurring=False, dueBy=None, status=Published
 
 **Lesson 1: Proper disposal of flowable composite syringes** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 1 · attempts: unlimited replays (no reset/lock configured)
 1. `title` (Title) — reading. Dental Syringe Disposal · controls: button: "OK, let's go!" · records via api/Interactions/batch (view events)
     > Dental Syringe Disposal
 2. `scrolling-media` (Scrolling mix) — reading. Understanding the dental syringe · controls: - · records via api/Interactions/batch (view events)
@@ -1821,6 +2052,12 @@
     > • Proper disposal helps maintain a safe and clean dental clinic environment
 4. `multiple-choice-game` (Multiple Choice) — quiz · 1 question(s). Where should flowable composite syringes be disposed of? · controls: instruction: "Select the correct answer"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
     > **Question:** Where should flowable composite syringes be disposed of?
+    > *Selection:* single select · *instruction:* “Select the correct answer” · *timer:* none · *weighting:* 1.0
+    > *Options* (the player shuffles these on screen (randomize=on); listed A–Z; no correctness shown):
+    > - General waste bin
+    > - Sharps container
+    > *Sequence:* 1. Read the question and instruction “Select the correct answer”. 2. Tap one option; a single-select answer is checked as soon as it is tapped (template behaviour, not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 5. `speech-bubble` (Quote) — reading · ACKNOWLEDGEMENT. By completing this course, you acknowledge you have understood and agree to the contents. · controls: done button: "Continue" · records via api/Interactions/batch (view events)
     > By completing this course, you acknowledge you have understood and agree to the contents.
 6. `exit` (Exit Lesson) — exit. That's it! · controls: button: "Exit Lesson" · records via api/lesson-progress, api/slide-progress, api/stars
@@ -1839,6 +2076,7 @@
 - Rules: isMandatory=False, isRecurring=False, dueBy=None, status=Published
 
 **Lesson 1: JLL Induction** — live lesson metadata
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 0 · attempts: unlimited replays (no reset/lock configured)
 1. `title` (Title) — reading. JLL Induction- Bupa · controls: button: "OK, let's go!" · records via api/Interactions/batch (view events)
     > JLL Induction- Bupa
 2. `scrollable` (Scrolling text) — reading. JLL Induction · controls: instruction: "Scroll to see more" · records via api/Interactions/batch (view events)
@@ -2042,6 +2280,7 @@
 - Rules: isMandatory=True, isRecurring=False, dueBy={'type': 'relative', 'days': 30}, status=Published
 
 **Lesson 1: BATTERY-OPERATED EQUIPMENT** — live lesson metadata read as Chencho Pelzom on 2026-11-30 (course assigned to that login)
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 0 · attempts: unlimited replays (no reset/lock configured)
 1. `title` (Title) — reading. BATTERY-OPERATED EQUIPMENT · controls: button: "Ok, let's go!" · records via api/Interactions/batch (view events)
     > BATTERY-OPERATED EQUIPMENT
     > Pre-Use & Post-Use Safety Inspection
@@ -2162,6 +2401,7 @@
 - Rules: isMandatory=True, isRecurring=False, dueBy={'type': 'relative', 'days': 30}, status=Published
 
 **Lesson 1: Branch Security and Safety, Arming and Disarming ** — live lesson metadata read as Rinzin Wangmo on 2026-11-30 (course assigned to that login)
+- Lesson rules: scoring off (isScoringEnabled=false) · stars 3 · attempts: unlimited replays (no reset/lock configured)
 1. `title` (Title) — reading. Bendigo Bank - Branch Security and Safety, Arming and Disarming · controls: button: "Ok, let's go!" · records via api/Interactions/batch (view events)
     > Bendigo Bank - Branch Security and Safety, Arming and Disarming
     > The safety of yourself and others lies with you to ensure you are always securing the bank branch when arriving, entering, and exiting.
@@ -2181,6 +2421,12 @@
     > • You can not attend site outside of these times, failure to comply with this requirement may result in your employment being terminated.
 4. `multiple-choice-game` (Multiple Choice) — quiz · 1 question(s). Is it ok to leave a Branch unsecured to get cleaning equipment? · controls: instruction: "Select the correct answer"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
     > **Question:** Is it ok to leave a Branch unsecured to get cleaning equipment?
+    > *Selection:* single select · *instruction:* “Select the correct answer” · *timer:* none · *weighting:* 1.0
+    > *Options* (fixed display order (randomize=off); no correctness shown):
+    > - True
+    > - False
+    > *Sequence:* 1. Read the question and instruction “Select the correct answer”. 2. Tap one option; a single-select answer is checked as soon as it is tapped (template behaviour, not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 5. `image-gallery` (Horizontal series) — reading. Failure to follow the above processes and procedures may result in immediate termination … · controls: instruction: "Swipe to continue"; done button: "Continue" · records via api/Interactions/batch (view events)
     > [image]
     > Failure to follow the above processes and procedures may result in immediate termination of employment.
@@ -2205,8 +2451,22 @@
     > Insurance implications: Security breaches resulting from negligence (e.g. key left in lock) may void insurance claims for theft or damage.
 8. `multiple-choice-game` (Multiple Choice) — quiz · 1 question(s). When should you give your branch key to another cleaner? · controls: instruction: "Select the correct answer"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
     > **Question:** When should you give your branch key to another cleaner?
+    > *Selection:* single select · *instruction:* “Select the correct answer” · *timer:* none · *weighting:* 1.0
+    > *Options* (the player shuffles these on screen (randomize=on); listed A–Z; no correctness shown):
+    > - Before going on annual leave
+    > - Never
+    > - On weekends
+    > *Sequence:* 1. Read the question and instruction “Select the correct answer”. 2. Tap one option; a single-select answer is checked as soon as it is tapped (template behaviour, not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 9. `multiple-choice-game` (Multiple Choice) — quiz · 1 question(s). What should you do if you are unable to securely lock the branch when exiting? · controls: instruction: "Select the correct answer"; done button: "Continue" · records via api/Interactions/batch, api/game, api/lesson-progress/{id}/attempt
     > **Question:** What should you do if you are unable to securely lock the branch when exiting?
+    > *Selection:* single select · *instruction:* “Select the correct answer” · *timer:* none · *weighting:* 1.0
+    > *Options* (the player shuffles these on screen (randomize=on); listed A–Z; no correctness shown):
+    > - Call the Bendigo Bank Security team
+    > - Call the police
+    > - Call your Dimeo Area Manager
+    > *Sequence:* 1. Read the question and instruction “Select the correct answer”. 2. Tap one option; a single-select answer is checked as soon as it is tapped (template behaviour, not observed). 3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made). 4. Tap “Continue” to go to the next slide (right or wrong).
+    > *Retry:* No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed.
 10. `exit` (Exit Lesson) — exit. Lesson Complete · controls: button: "Exit Lesson" · records via api/lesson-progress, api/slide-progress, api/stars
     > Lesson Complete
     > You've completed Branch Security and Safety training. Remember: every door locked, every key accounted for, and every procedure followed keeps your branch, your colleagues, and your customers safe.

@@ -218,15 +218,57 @@ def test_slide_content_quiz_has_question_only():
                                      {"question": {"content": "dismissal"}, "answers": [{"content": "dismissal", "correct": True}]}]}}
     st = flows.slide_step(mw)
     blob = json.dumps(st)
-    assert "dismissal" not in blob and "explanation" not in blob and "____" in blob
+    assert "explanation reveals" not in blob and "____" in blob
+    assert "dismissal" not in st["title"] and "dismissal" not in json.dumps(st["content"]["questions"])
+    assert st["content"]["quiz"]["options"] == ["dismissal", "false", "true"]  # whole pool A–Z, incl. distractors
+    _no_correctness(st)
     mc = {"type": "multiple-choice-game", "data": {"title": "<p>Where do syringes go?</p>", "answers": [{"content": "General waste", "correct": True}],
                                                     "answer": {"text": "General waste because", "correct": "That's correct!"}, "game": {}},
           "metadata": {"questions": [{"question": {"content": "Where do syringes go?"}, "answers": [{"content": "General waste", "correct": True}]}]}}
     st = flows.slide_step(mc)
-    assert st["content"] == {"questions": ["Where do syringes go?"]}
-    assert "General waste" not in json.dumps(st)
+    assert st["content"]["questions"] == ["Where do syringes go?"]
+    assert st["content"]["quiz"]["options"] == ["General waste"]  # option text shown, never its correct flag
+    assert "General waste because" not in json.dumps(st)
+    _no_correctness(st)
 
 
 def test_slide_content_reading_full_text():
     sl = {"type": "list", "data": {"title": "Securing", "list": ["Lock the door", "Arm the alarm"]}}
     assert flows.slide_step(sl)["content"]["text"] == ["Securing", "• Lock the door", "• Arm the alarm"]
+
+
+def _no_correctness(obj):
+    s = json.dumps(obj)
+    for k in ('"correct"', '"isCorrect"', '"true":', '"takeaway"', '"answer"', '"answers"', '"category"'):
+        assert k not in s, k
+
+
+def test_quiz_options_without_correctness():
+    circle = {"type": "circle-the-answer", "data": {"title": "Q?", "prompt": "Circle the correct answer", "doneText": "Continue",
+              "answers": {"correct": "Zebra right", "incorrect": ["Apple wrong", "Mango wrong"]},
+              "answer": {"correct": "That's correct!", "incorrect": "Not quite...", "text": "Because Zebra right is the rule"}, "game": {"timer": {"limit": -1}}}}
+    st = flows.slide_step(circle)
+    qz = st["content"]["quiz"]
+    assert qz["options"] == ["Apple wrong", "Mango wrong", "Zebra right"]  # A–Z, correct one not singled out
+    assert "Because" not in json.dumps(st)
+    _no_correctness(st)
+    mc = {"type": "multiple-choice-game", "data": {"title": "Pick", "selectable": 1, "randomize": False,
+          "answers": [{"content": "B", "correct": False}, {"content": "A", "correct": True}], "answer": {"text": "A because"}, "game": {}}}
+    st = flows.slide_step(mc)
+    assert st["content"]["quiz"]["options"] == ["B", "A"]  # fixed display order kept
+    _no_correctness(st)
+    tf = {"type": "game-true-or-false", "data": {"title": "Evac", "trueText": "True", "falseText": "False",
+          "statements": [{"text": "Use stairs", "true": True}, {"text": "Use lift", "true": False}], "game": {"timer": {"limit": 20000}, "stars": {"min": 1, "max": 9}}}}
+    st = flows.slide_step(tf)
+    assert st["content"]["quiz"]["statements"] == ["Use stairs", "Use lift"]
+    _no_correctness(st)
+    cat = {"type": "categorise", "data": {"title": "T or F?", "buttonText": "PPE optional", "categories": [{"text": "True", "correct": False}, {"text": "False", "correct": True}], "game": {}}}
+    st = flows.slide_step(cat)
+    assert st["content"]["quiz"]["options"] == ["True", "False"]
+    _no_correctness(st)
+
+
+def test_observed_file_no_correctness():
+    import os
+    if os.path.exists(flows.OBSERVED_FILE):
+        _no_correctness(json.load(open(flows.OBSERVED_FILE, encoding="utf-8")))

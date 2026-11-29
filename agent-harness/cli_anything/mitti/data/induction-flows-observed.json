@@ -10,6 +10,15 @@
     "type": "Lesson",
     "scoring": false,
     "containsSurvey": false,
+    "rules": {
+     "scoringEnabled": false,
+     "totalStars": 0,
+     "starsEnabled": true,
+     "resetCourseAfterAttempts": null,
+     "lockOnCompletion": false,
+     "lockIntervalMin": 0,
+     "prerequisites": []
+    },
     "steps": [
      {
       "type": "title",
@@ -327,6 +336,15 @@
     "type": "Lesson",
     "scoring": false,
     "containsSurvey": false,
+    "rules": {
+     "scoringEnabled": false,
+     "totalStars": 3,
+     "starsEnabled": true,
+     "resetCourseAfterAttempts": null,
+     "lockOnCompletion": false,
+     "lockIntervalMin": 0,
+     "prerequisites": []
+    },
     "steps": [
      {
       "type": "title",
@@ -436,7 +454,32 @@
       "content": {
        "questions": [
         "Is it ok to leave a Branch unsecured to get cleaning equipment?"
-       ]
+       ],
+       "quiz": {
+        "selection": "single select",
+        "instruction": "Select the correct answer",
+        "options": [
+         "True",
+         "False"
+        ],
+        "optionsOrder": "fixed display order (randomize=off)",
+        "timer": "none",
+        "weighting": 1.0,
+        "feedback": {
+         "headings": {
+          "right": "That's correct!",
+          "wrong": "Not quite..."
+         },
+         "explanation": "an explanation/takeaway panel exists (text withheld: it reveals the answer)"
+        },
+        "sequence": [
+         "1. Read the question and instruction “Select the correct answer”.",
+         "2. Tap one option; a single-select answer is checked as soon as it is tapped (template behaviour, not observed).",
+         "3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made).",
+         "4. Tap “Continue” to go to the next slide (right or wrong)."
+        ],
+        "retry": "No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed."
+       }
       }
      },
      {
@@ -554,7 +597,33 @@
       "content": {
        "questions": [
         "When should you give your branch key to another cleaner?"
-       ]
+       ],
+       "quiz": {
+        "selection": "single select",
+        "instruction": "Select the correct answer",
+        "options": [
+         "Before going on annual leave",
+         "Never",
+         "On weekends"
+        ],
+        "optionsOrder": "the player shuffles these on screen (randomize=on); listed A–Z",
+        "timer": "none",
+        "weighting": 1.0,
+        "feedback": {
+         "headings": {
+          "right": "That's correct!",
+          "wrong": "Not quite..."
+         },
+         "explanation": "an explanation/takeaway panel exists (text withheld: it reveals the answer)"
+        },
+        "sequence": [
+         "1. Read the question and instruction “Select the correct answer”.",
+         "2. Tap one option; a single-select answer is checked as soon as it is tapped (template behaviour, not observed).",
+         "3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made).",
+         "4. Tap “Continue” to go to the next slide (right or wrong)."
+        ],
+        "retry": "No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed."
+       }
       }
      },
      {
@@ -583,7 +652,33 @@
       "content": {
        "questions": [
         "What should you do if you are unable to securely lock the branch when exiting?"
-       ]
+       ],
+       "quiz": {
+        "selection": "single select",
+        "instruction": "Select the correct answer",
+        "options": [
+         "Call the Bendigo Bank Security team",
+         "Call the police",
+         "Call your Dimeo Area Manager"
+        ],
+        "optionsOrder": "the player shuffles these on screen (randomize=on); listed A–Z",
+        "timer": "none",
+        "weighting": 1.0,
+        "feedback": {
+         "headings": {
+          "right": "That's correct!",
+          "wrong": "Not quite..."
+         },
+         "explanation": "an explanation/takeaway panel exists (text withheld: it reveals the answer)"
+        },
+        "sequence": [
+         "1. Read the question and instruction “Select the correct answer”.",
+         "2. Tap one option; a single-select answer is checked as soon as it is tapped (template behaviour, not observed).",
+         "3. Feedback screen: heading “That's correct!” when right / “Not quite...” when wrong; explanation panel shown (withheld here) — exact layout not observed (no attempt was made).",
+         "4. Tap “Continue” to go to the next slide (right or wrong)."
+        ],
+        "retry": "No per-question retry in metadata; a wrong answer still moves on (template behaviour, not observed). The whole lesson can be replayed."
+       }
       }
      },
      {
