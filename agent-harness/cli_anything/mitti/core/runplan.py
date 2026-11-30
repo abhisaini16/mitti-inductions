@@ -5,7 +5,9 @@ Returns plain data; the simulation itself (core/dryrun.py) never sees a client.
 """
 from __future__ import annotations
 
+import copy
 import datetime as dt
+import threading
 from typing import Any
 
 from cli_anything.mitti.core import flows, guard, training
@@ -26,6 +28,24 @@ def _attempt_position(att: Any) -> list[str]:
     return ids
 
 
+_FLOW_CACHE: dict[str, dict] = {}
+_LOCK = threading.Lock()
+
+
+def _flow(c: MittiClient, course_id: str, title: str) -> dict:
+    """Course flow map; a fully observed map is reused for other accounts in the same process (slide content is
+    the same for everyone — only progress is per-account)."""
+    with _LOCK:
+        hit = _FLOW_CACHE.get(course_id)
+    if hit:
+        return copy.deepcopy(hit)
+    f = flows.course_flow(c, course_id, title)
+    if str(f.get("coverage", "")).startswith("full"):
+        with _LOCK:
+            _FLOW_CACHE[course_id] = copy.deepcopy(f)
+    return f
+
+
 def collect(c: MittiClient, course_filter: str | None = None) -> dict:
     with guard.strict_read_only():
         c.authenticate()
@@ -34,12 +54,12 @@ def collect(c: MittiClient, course_filter: str | None = None) -> dict:
         for co in courses:
             if course_filter and course_filter.lower() not in co["title"].lower() and course_filter != co["courseId"]:
                 continue
-            entry: dict[str, Any] = {k: co.get(k) for k in ("courseId", "title", "state", "percent", "lessonsCompleted", "lessonsTotal", "dueAt", "completedAt", "expiresAt")}
+            entry: dict[str, Any] = {k: co.get(k) for k in ("courseId", "title", "collection", "state", "percent", "lessonsCompleted", "lessonsTotal", "dueAt", "completedAt", "expiresAt")}
             if co.get("completed") and co.get("state") != "expired":
                 entry["status"] = "done"
                 out["courses"].append(entry)
                 continue
-            flow = flows.course_flow(c, co["courseId"], co["title"])
+            flow = _flow(c, co["courseId"], co["title"])
             ids = [l.get("lessonId") for l in flow["lessons"] if l.get("lessonId")]
             lp: dict[str, dict] = {}
             att: dict[str, Any] = {}

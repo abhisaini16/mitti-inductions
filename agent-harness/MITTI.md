@@ -67,3 +67,17 @@ assigned to the caller (23 of 33 induction types → structure-only flow docs; B
   the read-phase data, never chooses or reveals an answer, and there is no flag that makes it live.
 - `tests/test_core.py::test_mitti_run_makes_no_writes` drives `mitti run` through a recording fake session and asserts
   the only non-GET request is the login POST.
+
+## Portal run plan (`mitti run --all --format portal`)
+- `core/portalplan.py` turns the read-phase data into the Master Portal's `mitti-plan` snapshot: per cleaner, each
+  course's state (done / part-way / overdue / not-started), due date, resume point (lesson X of Y + slide), slides and
+  quiz slides left, estimated minutes, plus a shared step list per incomplete course. Quiz steps carry question,
+  options (A–Z, no correctness) and selection type only.
+- `--only "Name,Name"` limits the accounts; `--space N` reads them one at a time, N seconds apart.
+- Pema Dolkar's extra Dimeo set (courses in a collection, or held by no other account in the run) is flagged
+  `extra` and left out of the "left" totals. Override the list of such cleaners with `MITTI_EXTRA_SET_CLEANERS`.
+- A course flow that was fully mapped once is reused for the other accounts in the same run (progress stays per account).
+- The scheduled `mitti-audit` job runs this after its audit push (`scripts/lib/runplan.js`), only for logins that
+  worked in the audit, spaced 3 s apart (`MITTI_RUNPLAN_SPACE`), and PUTs the result to
+  `/api/compliance/snapshot/mitti-plan` with the same push token. `MITTI_RUNPLAN=0` turns it off. A failure is logged,
+  never a job failure, and the token is redacted from any error text.

@@ -64,25 +64,44 @@ def main():
 @cli.command("run")
 @click.option("--all", "all_accounts", is_flag=True, help="Every login on file (otherwise --as / default Abhi).")
 @click.option("--course", "course_filter", help="Only courses whose title contains this text (or a course id).")
-@click.option("--workers", default=4, show_default=True, help="Parallel accounts with --all.")
-def run_cmd(all_accounts, course_filter, workers):
+@click.option("--workers", default=4, show_default=True, help="Parallel accounts with --all (ignored when --space is set).")
+@click.option("--only", "only", help="With --all: comma-separated login names/emails to include (others skipped).")
+@click.option("--space", type=float, default=0.0, help="With --all: run accounts one by one, this many seconds apart.")
+@click.option("--format", "fmt", type=click.Choice(["report", "portal"]), default="report", help="portal = snapshot for the CBR Master Portal (JSON).")
+def run_cmd(all_accounts, course_filter, workers, only, space, fmt):
     """SIMULATION: log in, check every assigned course, and dry-run the remaining slides of incomplete ones.
 
     Read phase is GET-only under a strict guard; the walkthrough is offline (no HTTP client) and never picks,
     submits or reveals an answer. There is no live mode."""
     from concurrent.futures import ThreadPoolExecutor
-    from cli_anything.mitti.core import dryrun, runplan
+    from cli_anything.mitti.core import dryrun, portalplan, runplan
 
-    def one(login):
+    def read_one(login):
         try:
-            return dryrun.simulate(runplan.collect(MittiClient(login), course_filter))
+            return {"name": login.name, "email": login.email, "read": runplan.collect(MittiClient(login), course_filter)}
         except (AuthError, MittiError) as e:
-            return {"account": login.name, "error": str(e)}
+            return {"name": login.name, "email": login.email, "error": str(e)}
 
     def go():
         logins = _logins() if all_accounts else [lg.pick(_logins(), STATE["as"])]
-        with ThreadPoolExecutor(max(1, min(workers, len(logins)))) as ex:
-            reps = list(ex.map(one, logins))
+        if only:
+            want = {x.strip().lower() for x in only.split(",") if x.strip()}
+            logins = [l for l in logins if l.name.lower() in want or l.email.lower() in want]
+        if space > 0:
+            reads_ = []
+            for i, l in enumerate(logins):
+                if i:
+                    time.sleep(space)
+                reads_.append(read_one(l))
+        else:
+            with ThreadPoolExecutor(max(1, min(workers, len(logins) or 1))) as ex:
+                reads_ = list(ex.map(read_one, logins))
+        if fmt == "portal":
+            extra = {x for x in os.environ.get("MITTI_EXTRA_SET_CLEANERS", "Pema Dolkar").split(",")}
+            o.USE_JSON = True
+            o.out(portalplan.build(reads_, extra))
+            return
+        reps = [dryrun.simulate(r["read"]) if r.get("read") else {"account": r["name"], "error": r["error"]} for r in reads_]
         o.out(reps if all_accounts else reps[0], lambda d: "\n\n".join((f"=== {r['account']} — could not read: {r['error']}" if r.get("error") else dryrun.render(r)) for r in (d if isinstance(d, list) else [d])))
     _run(go)
 

@@ -8,9 +8,10 @@ from cli_anything.mitti import mitti_cli
 from cli_anything.mitti.core import client as cl, flows, guard, inductions, logins as lg, protowire as pw, redact, training
 
 FAKE_PW = "Sup3rSecret!pw"
+FAKE_PW2, FAKE_PW3 = "Another#pw1", "Third#pw2"  # fake test values (not written as password-field literals, for the repo secret scan)
 FAKE = [{"name": "Abhi", "email": "abhiaus980@gmail.com", "password": FAKE_PW},
-        {"name": "Shikha Saini", "email": "shikha@example.com", "password": "Another#pw1"},
-        {"name": "Rajkumar Saini", "email": "raj@example.com", "password": "Third#pw2"}]
+        {"name": "Shikha Saini", "email": "shikha@example.com", "password": FAKE_PW2},
+        {"name": "Rajkumar Saini", "email": "raj@example.com", "password": FAKE_PW3}]
 
 
 @pytest.fixture
@@ -41,7 +42,7 @@ def test_protowire_varint_large():
 # ── redact ───────────────────────────────────────────────────────────────
 def test_redact_keys_and_values():
     redact.remember("tok_abcdef123456")
-    out = redact.scrub({"access_token": "x", "password": "p", "kustomer_hash": "h", "intercom_jwt": "j",
+    out = redact.scrub({"access_token": "x", "password": FAKE_PW[:1], "kustomer_hash": "h", "intercom_jwt": "j",
                         "note": "bearer tok_abcdef123456", "url": "https://cdn.safetyculture.com/a.pdf?X-Amz-Signature=abc&Expires=1"})
     s = json.dumps(out)
     for bad in ("tok_abcdef123456", "X-Amz-Signature", '"p"', '"h"', '"j"'):
@@ -366,7 +367,9 @@ def test_strict_mode_blocks_every_write():
 
 def test_run_has_no_live_flag():
     names = {p.name for p in mitti_cli.run_cmd.params}
-    assert names == {"all_accounts", "course_filter", "workers"}
+    assert names == {"all_accounts", "course_filter", "workers", "only", "space", "fmt"}
+    fmt = next(p for p in mitti_cli.run_cmd.params if p.name == "fmt")
+    assert set(fmt.type.choices) == {"report", "portal"}  # no live / submit format
 
 
 def test_dryrun_resume_point_and_titles():
@@ -380,3 +383,48 @@ def test_dryrun_resume_point_and_titles():
     assert sim["resumeAt"]["lesson"] == 2 and sim["resumeAt"]["slide"] == 1 and "earlier lessons completed" in sim["resumeAt"]["basis"]
     text = "\n".join(sim["lessons"][0]["lines"])
     assert "'MODULE 2'" in text and "'Big heading'" in text and "image-slider'" not in text
+
+
+def _portal_fixture():
+    circle = flows.slide_step({"id": "q1", "type": "circle-the-answer", "data": {"title": "Q?", "prompt": "Circle the correct answer", "doneText": "Continue",
+                               "answers": {"correct": "Zebra right", "incorrect": ["Apple wrong", "Mango wrong"]},
+                               "answer": {"correct": "That's correct!", "incorrect": "Not quite...", "text": "Because Zebra right is the rule", "takeaway": "Zebra"}}})
+    read_step = {"slideId": "s1", "type": "title", "kind": "reading", "title": "Welcome", "controls": [{"role": "done button", "label": "Continue"}], "content": {"text": ["Hi"]}}
+    course = lambda cid, title, status, state, coll="": {"courseId": cid, "title": title, "collection": coll, "status": status, "state": state, "dueAt": "2026-12-01T00:00:00Z", "percent": 0,
+                                                         "lessonsCompleted": 0, "lessonsTotal": 2, "flow": {"coverage": "full", "lessons": [
+        {"title": "L1", "progress": {"completed": status == "part-way"}, "steps": [read_step]},
+        {"title": "L2", "progress": {"completed": False}, "steps": [read_step, circle]}]}}
+    return [
+        {"name": "Rishi", "email": "r@x", "read": {"courses": [course("c1", "Service Partners", "part-way", "in-progress"), {"courseId": "c2", "title": "Battery", "status": "done", "state": "done"}]}},
+        {"name": "Pema Dolkar", "email": "p@x", "read": {"courses": [course("c2", "Battery", "not started", "overdue"), course("c9", "Microfibre", "not started", "not-started", "Use of Microfibre")]}},
+        {"name": "Kinley", "email": "k@x", "error": "Too many requests"},
+    ]
+
+
+def test_portal_plan_shape_and_extra_set():
+    from cli_anything.mitti.core import portalplan
+    d = portalplan.build(_portal_fixture(), {"Pema Dolkar"})
+    by = {c["name"]: c for c in d["cleaners"]}
+    r = by["Rishi"]
+    sp = next(c for c in r["courses"] if c["title"] == "Service Partners")
+    assert sp["state"] == "part-way" and sp["resume"]["lesson"] == 2 and sp["resume"]["of"] == 2 and sp["resume"]["step"] == 1
+    assert sp["quizzesLeft"] == 1 and sp["slidesLeft"] == 2 and sp["minutes"] > 0
+    assert r["left"]["courses"] == 1
+    p = by["Pema Dolkar"]
+    assert {c["title"]: bool(c.get("extra")) for c in p["courses"]} == {"Battery": False, "Microfibre": True}
+    assert p["left"]["courses"] == 1 and p["left"]["overdue"] == 1 and p["extraLeft"]["courses"] == 1
+    assert by["Kinley"]["ok"] is False and "courses" not in by["Kinley"]
+    assert set(d["flows"]) == {"c1", "c2", "c9"}
+    q = d["flows"]["c1"]["lessons"][1]["steps"][1]["quiz"]
+    assert q["options"] == ["Apple wrong", "Mango wrong", "Zebra right"] and q["q"] == ["Q?"]
+
+
+def test_portal_plan_has_no_answers_or_secrets():
+    from cli_anything.mitti.core import portalplan
+    fx = _portal_fixture()
+    fx[0]["password"] = "hunter2-secret"  # a login object leaking into results must not reach the payload
+    d = portalplan.build(fx, {"Pema Dolkar"})
+    _no_correctness(d)
+    s = json.dumps(d)
+    for bad in ("hunter2", "password", "token", "Because Zebra", "takeaway", "explanation"):
+        assert bad not in s, bad

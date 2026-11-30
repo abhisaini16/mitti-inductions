@@ -8,6 +8,7 @@ const { formatCertificates, formatCourse, formatList, formatPlan, formatProfile 
 const { buildRunPlan } = require('./lib/plan');
 const { fetchAssignedCourses, fetchLessonStructure, findCourse, whoAmI, withSession } = require('./lib/session');
 const { writeResult } = require('./lib/summary');
+const { buildAndPushPlan } = require('./lib/runplan');
 
 const HELP = `mitti — read-only CLI for the Mitti induction portal
 
@@ -190,15 +191,19 @@ async function dispatch(command, args, options) {
       ),
     });
     let push = null;
+    let plan = null;
     if (options.push) {
       push = await pushResults(report, options.fetch || globalThis.fetch);
+      // "what's left" run plan (read-only simulation) — a failure here is logged, not a job failure
+      plan = await (options.buildPlan || buildAndPushPlan)(report, options.loginsFile, { fetchImpl: options.fetch || globalThis.fetch });
     }
+    const planText = plan && !plan.skipped ? `run plan: ${plan.ok ? `pushed (${plan.read}/${plan.cleaners} cleaners read)` : `failed (${plan.error || (plan.push && plan.push.error)})`}\n` : '';
     return {
       // a failed login is reported in the data, not a job failure; a failed push is
       ok: push ? push.ok : report.ok,
-      summary: push ? `${report.summary}; portal push ${push.ok ? 'ok' : 'FAILED'}` : report.summary,
-      payload: { cleaners: report.results, telegram: report.telegram, push },
-      text: `${report.text}${push ? `portal push: ${push.ok ? 'ok' : `failed (${push.error})`}\n` : ''}`,
+      summary: push ? `${report.summary}; portal push ${push.ok ? 'ok' : 'FAILED'}${plan && !plan.skipped ? `; run plan ${plan.ok ? 'ok' : 'FAILED'}` : ''}` : report.summary,
+      payload: { cleaners: report.results, telegram: report.telegram, push, plan },
+      text: `${report.text}${push ? `portal push: ${push.ok ? 'ok' : `failed (${push.error})`}\n` : ''}${planText}`,
     };
   }
 
