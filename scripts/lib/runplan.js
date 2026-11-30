@@ -66,7 +66,7 @@ async function pushPlan(plan, fetchImpl, env = process.env) {
 }
 
 // Returns { ok, cleaners, push?, error? }. Never throws; never echoes the token.
-async function buildAndPushPlan(report, loginsFile, { fetchImpl = globalThis.fetch, env = process.env, run = runPython } = {}) {
+async function buildAndPushPlan(report, loginsFile, { fetchImpl = globalThis.fetch, env = process.env, run = runPython, partial = false } = {}) {
   if (env.MITTI_RUNPLAN === '0') return { ok: true, skipped: true };
   const names = okNames(report);
   if (!names.length) return { ok: true, skipped: true, cleaners: 0 };
@@ -79,6 +79,7 @@ async function buildAndPushPlan(report, loginsFile, { fetchImpl = globalThis.fet
     return { ok: false, error: 'run plan output was not JSON' };
   }
   if (!plan || plan.source !== 'mitti-plan' || !Array.isArray(plan.cleaners)) return { ok: false, error: 'run plan had an unexpected shape' };
+  if (partial) plan.partial = true;
   const push = await pushPlan(plan, fetchImpl, env);
   return { ok: push.ok, cleaners: plan.cleaners.length, read: plan.cleaners.filter((c) => c.ok).length, push };
 }

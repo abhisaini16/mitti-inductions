@@ -43,3 +43,12 @@ test('plan can be disabled and bad output is reported, not thrown', async () => 
   const r2 = await buildAndPushPlan(report, 'f', { env, run: async () => ({ code: 2, out: '', err: 'Traceback\nAuthError: x' }) });
   assert.match(r2.error, /exited 2/);
 });
+
+test('a one-account re-check marks the plan partial so the portal merges it', async () => {
+  let body = null;
+  const fetchImpl = async (url, init) => { body = JSON.parse(init.body); return { ok: true, status: 200, text: async () => '{}' }; };
+  const run = async () => ({ code: 0, out: JSON.stringify(plan), err: '' });
+  const r = await buildAndPushPlan({ results: [{ name: 'Ok One', outcome: 'needs' }] }, 'f', { fetchImpl, env, run, partial: true });
+  assert.strictEqual(r.ok, true);
+  assert.strictEqual(body.partial, true);
+});

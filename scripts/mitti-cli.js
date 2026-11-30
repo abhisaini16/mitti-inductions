@@ -70,11 +70,12 @@ function parseArgs(argv) {
 }
 
 // PUT the audit to the Master Portal. The token is never printed.
-async function pushResults(report, fetchImpl, env = process.env) {
+async function pushResults(report, fetchImpl, env = process.env, partial = false) {
   const url = env.MITTI_PUSH_URL;
   const token = env.MITTI_PUSH_TOKEN;
   if (!url || !token) return { ok: false, error: 'MITTI_PUSH_URL and MITTI_PUSH_TOKEN must be set for --push' };
-  const body = { source: 'mitti', syncedAt: new Date().toISOString(), ok: report.ok, summary: report.summary, results: report.results };
+  // partial = a one-account re-check: the portal merges these cleaners into the last full snapshot
+  const body = { source: 'mitti', syncedAt: new Date().toISOString(), ok: report.ok, summary: report.summary, results: report.results, ...(partial ? { partial: true } : {}) };
   try {
     const res = await fetchImpl(url, {
       method: 'PUT',
@@ -193,9 +194,9 @@ async function dispatch(command, args, options) {
     let push = null;
     let plan = null;
     if (options.push) {
-      push = await pushResults(report, options.fetch || globalThis.fetch);
+      push = await pushResults(report, options.fetch || globalThis.fetch, process.env, !!options.login);
       // "what's left" run plan (read-only simulation) — a failure here is logged, not a job failure
-      plan = await (options.buildPlan || buildAndPushPlan)(report, options.loginsFile, { fetchImpl: options.fetch || globalThis.fetch });
+      plan = await (options.buildPlan || buildAndPushPlan)(report, options.loginsFile, { fetchImpl: options.fetch || globalThis.fetch, partial: !!options.login });
     }
     const planText = plan && !plan.skipped ? `run plan: ${plan.ok ? `pushed (${plan.read}/${plan.cleaners} cleaners read)` : `failed (${plan.error || (plan.push && plan.push.error)})`}\n` : '';
     return {
