@@ -52,3 +52,13 @@ test('a one-account re-check marks the plan partial so the portal merges it', as
   assert.strictEqual(r.ok, true);
   assert.strictEqual(body.partial, true);
 });
+
+test('a plan with no courses for a login the audit saw courses on is flagged (API opened another organisation)', async () => {
+  let body = null;
+  const fetchImpl = async (url, init) => { body = JSON.parse(init.body); return { ok: true, status: 200, text: async () => '{}' }; };
+  const rep = { results: [{ name: 'B', email: 'b@x', outcome: 'needs', inductions: [{ title: 'Dimeo Induction' }, { title: 'Staff Attendance' }] }] };
+  const run = async () => ({ code: 0, out: JSON.stringify({ source: 'mitti-plan', cleaners: [{ name: 'B', email: 'b@x', ok: true, courses: [] }], flows: {} }), err: '' });
+  const r = await buildAndPushPlan(rep, 'f', { fetchImpl, env, run });
+  assert.strictEqual(r.otherOrg, 1);
+  assert.strictEqual(body.cleaners[0].apiOrgMismatch, true);
+});

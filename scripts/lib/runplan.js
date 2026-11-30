@@ -80,8 +80,19 @@ async function buildAndPushPlan(report, loginsFile, { fetchImpl = globalThis.fet
   }
   if (!plan || plan.source !== 'mitti-plan' || !Array.isArray(plan.cleaners)) return { ok: false, error: 'run plan had an unexpected shape' };
   if (partial) plan.partial = true;
+  // A login can belong to several Mitti organisations; the API token opens its default one (e.g. "<name>'s Team"),
+  // which can have no courses even though the browser audit (Mitti's Learn page) lists them. Flag these so the portal
+  // takes course status from the audit instead of reporting "all done".
+  const auditCourses = new Map((report.results || []).map((r) => [String(r.email || '').toLowerCase(), (r.inductions || r.courses || []).length]));
+  const otherOrg = [];
+  for (const c of plan.cleaners) {
+    if (c.ok && !(c.courses || []).length && (auditCourses.get(String(c.email || '').toLowerCase()) || 0) > 0) {
+      c.apiOrgMismatch = true;
+      otherOrg.push(c.name);
+    }
+  }
   const push = await pushPlan(plan, fetchImpl, env);
-  return { ok: push.ok, cleaners: plan.cleaners.length, read: plan.cleaners.filter((c) => c.ok).length, push };
+  return { ok: push.ok, cleaners: plan.cleaners.length, read: plan.cleaners.filter((c) => c.ok).length, otherOrg: otherOrg.length, push };
 }
 
 module.exports = { buildAndPushPlan, okNames, planArgs, planUrl, pushPlan };
