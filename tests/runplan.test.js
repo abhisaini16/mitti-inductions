@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { buildAndPushPlan, okNames, planArgs, planUrl } = require('../scripts/lib/runplan');
+const { buildAndPushPlan, okNames, isApiUnavailable, planArgs, planUrl } = require('../scripts/lib/runplan');
 
 const TOKEN = 'push-token-fake-123';
 const env = { MITTI_PUSH_URL: 'https://portal.example/api/compliance/snapshot/mitti', MITTI_PUSH_TOKEN: TOKEN };
@@ -60,5 +60,20 @@ test('a plan with no courses for a login the audit saw courses on is flagged (AP
   const run = async () => ({ code: 0, out: JSON.stringify({ source: 'mitti-plan', cleaners: [{ name: 'B', email: 'b@x', ok: true, courses: [] }], flows: {} }), err: '' });
   const r = await buildAndPushPlan(rep, 'f', { fetchImpl, env, run });
   assert.strictEqual(r.otherOrg, 1);
+  assert.strictEqual(body.cleaners[0].apiOrgMismatch, true);
+});
+
+test('a SafetyCulture eligible-subscription error is not a login failure; portal uses the audit courses', async () => {
+  assert.strictEqual(isApiUnavailable('Login failed for Gloria Gallard: Access to the SafetyCulture API requires an eligible subscription'), true);
+  assert.strictEqual(isApiUnavailable('Username and password did not authenticate.'), false);
+  let body = null;
+  const fetchImpl = async (url, init) => { body = JSON.parse(init.body); return { ok: true, status: 200, text: async () => '{}' }; };
+  const rep = { results: [{ name: 'Gloria', email: 'g@x', outcome: 'needs', inductions: [{ title: 'Dimeo Induction for Service Partners' }] }] };
+  const run = async () => ({ code: 0, out: JSON.stringify({ source: 'mitti-plan', cleaners: [{ name: 'Gloria', email: 'g@x', ok: false, error: 'Login failed for Gloria: Access to the SafetyCulture API requires an eligible subscription' }], flows: {} }), err: '' });
+  const r = await buildAndPushPlan(rep, 'f', { fetchImpl, env, run });
+  assert.strictEqual(r.ok, true);
+  assert.strictEqual(body.cleaners[0].ok, true);
+  assert.strictEqual(body.cleaners[0].apiUnavailable, true);
+  assert.strictEqual(body.cleaners[0].error, null);
   assert.strictEqual(body.cleaners[0].apiOrgMismatch, true);
 });

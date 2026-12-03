@@ -11,6 +11,7 @@ import datetime as dt
 from typing import Any
 
 from cli_anything.mitti.core import dryrun
+from cli_anything.mitti.core.client import is_api_unavailable
 
 MAX_STEPS = 250
 
@@ -71,7 +72,12 @@ def build(results: list[dict], extra_cleaners: set[str] | None = None, now: dt.d
     cleaners = []
     for r in results:
         if not r.get("read"):
-            cleaners.append({"name": r["name"], "email": r["email"], "ok": False, "error": (r.get("error") or "not read")[:200]})
+            # API subscription / no-API-access is not a bad password. Leave courses empty so the
+            # portal (and runplan.js) can fill them from the successful browser audit.
+            if r.get("apiUnavailable") or is_api_unavailable(message=r.get("error") or ""):
+                cleaners.append({"name": r["name"], "email": r["email"], "ok": True, "apiUnavailable": True, "error": None, "courses": [], "left": None})
+            else:
+                cleaners.append({"name": r["name"], "email": r["email"], "ok": False, "error": (r.get("error") or "not read")[:200]})
             continue
         rows = []
         for co in r["read"].get("courses") or []:

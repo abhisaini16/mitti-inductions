@@ -23,6 +23,26 @@ function okNames(report) {
   return (report.results || []).filter((r) => r.outcome !== 'login-failed').map((r) => r.name);
 }
 
+function isApiUnavailable(error) {
+  const t = String(error || '').toLowerCase();
+  return t.includes('eligible subscription') || t.includes('requires an eligible subscription')
+    || /\bapi\b.*\b(not (?:available|enabled|eligible)|no access|access (?:is )?denied)/.test(t);
+}
+
+/** Do not record a SafetyCulture "no API subscription" error as a login failure. */
+function recoverApiUnavailable(plan) {
+  if (!plan || !Array.isArray(plan.cleaners)) return plan;
+  for (const c of plan.cleaners) {
+    if (!c.ok && isApiUnavailable(c.error)) {
+      c.ok = true;
+      c.apiUnavailable = true;
+      c.error = null;
+      if (!Array.isArray(c.courses)) c.courses = [];
+    }
+  }
+  return plan;
+}
+
 function runPython(args, env = process.env, timeoutMs = 25 * 60 * 1000) {
   return new Promise((resolve) => {
     const python = env.MITTI_PYTHON || 'python3';
@@ -79,6 +99,7 @@ async function buildAndPushPlan(report, loginsFile, { fetchImpl = globalThis.fet
     return { ok: false, error: 'run plan output was not JSON' };
   }
   if (!plan || plan.source !== 'mitti-plan' || !Array.isArray(plan.cleaners)) return { ok: false, error: 'run plan had an unexpected shape' };
+  recoverApiUnavailable(plan);
   if (partial) plan.partial = true;
   // A login can belong to several Mitti organisations; the API token opens its default one (e.g. "<name>'s Team"),
   // which can have no courses even though the browser audit (Mitti's Learn page) lists them. Flag these so the portal
@@ -95,4 +116,4 @@ async function buildAndPushPlan(report, loginsFile, { fetchImpl = globalThis.fet
   return { ok: push.ok, cleaners: plan.cleaners.length, read: plan.cleaners.filter((c) => c.ok).length, otherOrg: otherOrg.length, push };
 }
 
-module.exports = { buildAndPushPlan, okNames, planArgs, planUrl, pushPlan };
+module.exports = { buildAndPushPlan, okNames, isApiUnavailable, recoverApiUnavailable, planArgs, planUrl, pushPlan };

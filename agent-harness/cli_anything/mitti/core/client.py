@@ -39,6 +39,26 @@ class AuthError(MittiError):
     pass
 
 
+class ApiAccessError(MittiError):
+    """The password was accepted or not applicable; this account/org cannot use the SafetyCulture HTTP API."""
+
+
+API_UNAVAILABLE_MARKERS = (
+    "requires an eligible subscription",
+    "eligible subscription",
+    "does not have access to the api",
+    "api access is not available",
+    "no api access",
+    "api is not enabled",
+)
+
+
+def is_api_unavailable(status: int | None = None, message: str | None = None) -> bool:
+    """True when SafetyCulture refused API access, not when the email/password is wrong."""
+    text = (message or "").lower()
+    return any(m in text for m in API_UNAVAILABLE_MARKERS)
+
+
 def _session_file(email: str) -> str:
     return os.path.join(SESSION_DIR, hashlib.sha256(email.lower().encode()).hexdigest()[:24] + ".json")
 
@@ -103,6 +123,11 @@ class MittiClient:
                 msg = j.get("error_description") or j.get("message") or j.get("error") or msg
             except ValueError:
                 pass
+            if is_api_unavailable(r.status_code, str(msg)):
+                raise ApiAccessError(
+                    f"SafetyCulture API is not available for {self.login.name}: {msg}",
+                    r.status_code,
+                )
             raise AuthError(f"Login failed for {self.login.name}: {msg}", r.status_code)
         tok = r.json().get("access_token")
         if not tok:

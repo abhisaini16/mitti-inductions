@@ -15,7 +15,7 @@ import click
 
 from cli_anything.mitti import __version__
 from cli_anything.mitti.core import flows, inductions as ind, logins as lg, reads, training
-from cli_anything.mitti.core.client import AuthError, MittiClient, MittiError, request_password_reset
+from cli_anything.mitti.core.client import ApiAccessError, AuthError, MittiClient, MittiError, is_api_unavailable, request_password_reset
 from cli_anything.mitti.core.guard import ReadOnlyError
 import cli_anything.mitti.utils.output as o
 
@@ -79,7 +79,11 @@ def run_cmd(all_accounts, course_filter, workers, only, space, fmt):
     def read_one(login):
         try:
             return {"name": login.name, "email": login.email, "read": runplan.collect(MittiClient(login), course_filter)}
+        except ApiAccessError as e:
+            return {"name": login.name, "email": login.email, "error": str(e), "apiUnavailable": True}
         except (AuthError, MittiError) as e:
+            if is_api_unavailable(getattr(e, "status", None), str(e)):
+                return {"name": login.name, "email": login.email, "error": str(e), "apiUnavailable": True}
             return {"name": login.name, "email": login.email, "error": str(e)}
 
     def go():
@@ -365,7 +369,11 @@ def accounts_check(workers):
             try:
                 c.authenticate(force=True)
                 return {"name": l.name, "email": l.email, "ok": True, "seconds": round(time.time() - s, 2)}
+            except ApiAccessError as e:
+                return {"name": l.name, "email": l.email, "ok": True, "apiUnavailable": True, "error": str(e).split(": ", 1)[-1], "seconds": round(time.time() - s, 2)}
             except AuthError as e:
+                if is_api_unavailable(getattr(e, "status", None), str(e)):
+                    return {"name": l.name, "email": l.email, "ok": True, "apiUnavailable": True, "error": str(e).split(": ", 1)[-1], "seconds": round(time.time() - s, 2)}
                 return {"name": l.name, "email": l.email, "ok": False, "error": str(e).split(": ", 1)[-1], "seconds": round(time.time() - s, 2)}
         with ThreadPoolExecutor(workers) as ex:
             rows = list(ex.map(one, _logins()))

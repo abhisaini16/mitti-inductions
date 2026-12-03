@@ -428,3 +428,21 @@ def test_portal_plan_has_no_answers_or_secrets():
     s = json.dumps(d)
     for bad in ("hunter2", "password", "token", "Because Zebra", "takeaway", "explanation"):
         assert bad not in s, bad
+
+
+def test_api_unavailable_is_not_a_login_failure():
+    from cli_anything.mitti.core.client import ApiAccessError, is_api_unavailable
+    from cli_anything.mitti.core import portalplan
+    msg = "Access to the SafetyCulture API requires an eligible subscription"
+    assert is_api_unavailable(403, msg) is True
+    assert is_api_unavailable(message=f"Login failed for Gloria Gallard: {msg}") is True
+    assert is_api_unavailable(401, "Username and password did not authenticate.") is False
+    d = portalplan.build([
+        {"name": "Gloria", "email": "g@x", "error": f"SafetyCulture API is not available for Gloria: {msg}", "apiUnavailable": True},
+        {"name": "Kinley", "email": "k@x", "error": "Username and password did not authenticate."},
+    ])
+    by = {c["name"]: c for c in d["cleaners"]}
+    assert by["Gloria"]["ok"] is True and by["Gloria"].get("apiUnavailable") is True
+    assert by["Gloria"].get("error") is None and by["Gloria"]["courses"] == []
+    assert by["Kinley"]["ok"] is False
+    assert issubclass(ApiAccessError, Exception)
